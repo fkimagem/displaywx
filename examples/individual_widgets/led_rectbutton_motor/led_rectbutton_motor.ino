@@ -1,3 +1,4 @@
+// Visual layout regenerated with EDGEwx MCP; application logic preserved.
 /*
 
 --- English ---
@@ -54,6 +55,10 @@ fundo branco e drawWidgetsOnScreen(0).
 // In DisplayWX/user_setup.h, enable DISP_DEFAULT and TOUCH_FT6336.
 // Enable only the FT6336 touch driver for this hardware configuration.
 #include <displaywx.h>
+#include <fonts/RobotoRegular/RobotoRegular9pt7b.h>
+#include <fonts/RobotoBold/RobotoBold14pt7b.h>
+#include <fonts/RobotoBold/RobotoBold20pt7b.h>
+#include <fonts/RobotoBold/RobotoBold7pt7b.h>
 
 
     /* Project setup:
@@ -103,15 +108,12 @@ Arduino_DataBus *bus = nullptr;
 Arduino_GFX *tft = nullptr;
 DisplayWX myDisplay;
 // Create global objects. Constructor is: xPos, yPos and indexScreen
-Led led1(150, 110, 0);
-Led led2(150, 170, 0);
-Led led3(150, 220, 0);
-const uint8_t qtdLed = 3;
-Led *arrayLed[qtdLed] = {&led1, &led2, &led3};
-RectButton btncontrolmotor(120, 35, 0);
-const uint8_t qtdRectBtn = 1;
-RectButton *arrayRectbtn[qtdRectBtn] = {&btncontrolmotor};
-
+Led led1(99, 211, 0);
+Led led2(239, 211, 0);
+Led led3(379, 211, 0);
+RectButton btncontrolmotor(55, 112, 0);
+Led *widgets_Led[] = {&led1, &led2, &led3};
+RectButton *widgets_RectButton[] = {&btncontrolmotor};
 
 const int pinMotorEnable = 16;
 const int pinEndSensor = 21;
@@ -157,58 +159,60 @@ void loop(){
     delay(2000);
 }
 
-void screen0(){
-
-    myDisplay.setBackgroundColor(CFK_WHITE);
-    //This screen has a/an led
-    //This screen has a/an led
-    //This screen has a/an led
-    myDisplay.printText("Motor enabled", 175, 102, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    myDisplay.printText("End sensor", 165, 157, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    myDisplay.printText("Start sensor", 165, 207, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    //This screen has a/an rectButton
-    myDisplay.printText("Control Motor", 185, 47, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
+void screen0() {
+    myDisplay.setBackgroundColor(CFK_GREY1);
+    tft->fillRoundRect(20, 85, 440, 198, 12, CFK_GREY2);
+    myDisplay.printText("Motor enabled", 100, 259, C_BASELINE, CFK_COLOR038, CFK_GREY2, &RobotoRegular9pt7b, {42, 242, 116, 22}, true);
+    myDisplay.printText("End sensor", 240, 259, C_BASELINE, CFK_COLOR074, CFK_GREY2, &RobotoRegular9pt7b, {195, 242, 90, 22}, true);
+    myDisplay.printText("Start sensor", 380, 259, C_BASELINE, CFK_COLOR014, CFK_GREY2, &RobotoRegular9pt7b, {331, 242, 98, 22}, true);
+    myDisplay.printText("Control Motor", 160, 148, L_BASELINE, CFK_WHITE, CFK_GREY2, &RobotoBold14pt7b, {160, 122, 169, 33}, true);
+    myDisplay.printText("MOTOR DESK", 24, 72, L_BASELINE, CFK_WHITE, CFK_GREY1, &RobotoBold20pt7b, {24, 35, 241, 47}, true);
+    myDisplay.printText("DISPLAYWX   /   WIDGET LAB", 24, 27, L_BASELINE, CFK_COLOR074, CFK_GREY1, &RobotoBold7pt7b, {24, 14, 184, 17}, true);
+    myDisplay.printText("BUTTON + LED / Enable and limit sensors", 24, 314, L_BASELINE, CFK_GREY10, CFK_GREY1, &RobotoBold7pt7b, {24, 301, 261, 17}, true);
+    tft->fillRoundRect(24, 76, 58, 4, 2, CFK_COLOR074);
     myDisplay.drawWidgetsOnScreen(0);
 }
 
 // Configure each widgtes to be used
-void loadWidgets(){
-
-    LedConfig configLed0 = {
-            .radius = 16,
-            .colorOn = CFK_COLOR12,
-            .colorOff = CFK_GREY3,
-            .initialState = true
-        };
-    led1.setup(configLed0);
-    LedConfig configLed1 = {
-            .radius = 8,
-            .colorOn = CFK_COLOR01,
-            .colorOff = CFK_GREY3,
-            .initialState = true
-        };
-    led2.setup(configLed1);
-    LedConfig configLed2 = {
-            .radius = 8,
-            .colorOn = CFK_COLOR01,
-            .colorOff = CFK_GREY3,
-            .initialState = false
-        };
-    led3.setup(configLed2);
-    myDisplay.setLed(arrayLed,qtdLed);
-
-
-    RectButtonConfig configRectButton0 = {
-            .callback = btncontrolmotor_cb,
-            .width = 60,
-            .height = 36,
-            .pressedColor = CFK_COLOR16
-        };
-
-btncontrolmotor.setup(configRectButton0);
-    myDisplay.setRectButton(arrayRectbtn,qtdRectBtn);
-
-
+void loadWidgets() {
+    {
+        LedConfig config{};
+        config.colorOff = CFK_GREY2;
+        config.colorOn = CFK_COLOR038;
+        config.initialState = true;
+        config.radius = 16;
+        config.initialState = true;
+        led1.setup(config);
+    }
+    {
+        LedConfig config{};
+        config.colorOff = CFK_GREY2;
+        config.colorOn = CFK_COLOR074;
+        config.initialState = true;
+        config.radius = 16;
+        config.initialState = true;
+        led2.setup(config);
+    }
+    {
+        LedConfig config{};
+        config.colorOff = CFK_GREY3;
+        config.colorOn = CFK_COLOR014;
+        config.initialState = false;
+        config.radius = 16;
+        config.initialState = false;
+        led3.setup(config);
+    }
+    {
+        RectButtonConfig config{};
+        config.callback = btncontrolmotor_cb;
+        config.height = 42;
+        config.pressedColor = CFK_COLOR038;
+        config.width = 80;
+        btncontrolmotor.setup(config);
+    }
+    myDisplay.setLed(widgets_Led, 3);
+    myDisplay.setRectButton(widgets_RectButton, 1);
+    btncontrolmotor.setStatus(false);
 }
 
 // This function is a callback of this element btncontrolmotor.

@@ -1,3 +1,4 @@
+// Visual layout regenerated with EDGEwx MCP; application logic preserved.
 // Include for plugins of chip 0
 #if CONFIG_IDF_TARGET_ESP32S2 || CONFIG_IDF_TARGET_ESP32S3
 #define VSPI FSPI
@@ -10,6 +11,11 @@
 #include <displaywx.h>
 #include <fonts/RobotoBold/RobotoBold10pt7b.h>
 #include <fonts/RobotoRegular/RobotoRegular10pt7b.h>
+#include <fonts/RobotoRegular/RobotoRegular14pt7b.h>
+#include <fonts/RobotoBold/RobotoBold12pt7b.h>
+#include <fonts/RobotoBold/RobotoBold20pt7b.h>
+#include <fonts/RobotoBold/RobotoBold7pt7b.h>
+#include <fonts/RobotoBold/RobotoBold8pt7b.h>
 
 
     /* Project setup:
@@ -62,20 +68,17 @@ Arduino_DataBus *bus = nullptr;
 Arduino_GFX *tft = nullptr;
 DisplayWX myDisplay;
 // Create global objects. Constructor is: xPos, yPos and indexScreen
-Label txtresultado(240, 240, 0);
-const uint8_t qtdLabel = 1;
-Label *arrayLabel[qtdLabel] = {&txtresultado};
-NumberBox numberbox1(215, 75, 0);
-NumberBox numberbox1copy(215, 115, 0);
-const uint8_t qtdNumberbox = 2;
-NumberBox *arrayNumberbox[qtdNumberbox] = {&numberbox1, &numberbox1copy};
+NumberBox numberbox1(245, 103, 0);
+NumberBox numberbox1copy(245, 152, 0);
+Label txtresultado(420, 278, 0);
+TextButton btnsum(55, 208, 0);
+TextButton btnminus(235, 208, 0);
+Label *widgets_Label[] = {&txtresultado};
+NumberBox *widgets_NumberBox[] = {&numberbox1, &numberbox1copy};
+TextButton *widgets_TextButton[] = {&btnsum, &btnminus};
+
 float nb0_val = 10; // Global variable that stores the value of the widget numberbox1
 float nb1_val = 10; // Global variable that stores the value of the widget numberbox1copy
-TextButton btnsum(150, 175, 0);
-TextButton btnminus(250, 175, 0);
-const uint8_t qtdTextButton = 2;
-TextButton *arrayTextButton[qtdTextButton] = {&btnsum, &btnminus};
-
 void setup(){
 
     Serial.begin(115200);
@@ -100,99 +103,102 @@ void loop(){
     delay(2000);
 }
 
-void screen0(){
-
-    myDisplay.setBackgroundColor(CFK_WHITE);
-    //This screen has a/an caixaNumero
-    myDisplay.printText("Valor 1", 130, 77, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    myDisplay.printText("Valor 2", 130, 117, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    //This screen has a/an caixaNumero
-    //This screen has a/an label
-    //This screen has a/an textButton
-    //This screen has a/an textButton
+void screen0() {
+    myDisplay.setBackgroundColor(CFK_GREY1);
+    tft->fillRoundRect(20, 85, 440, 198, 12, CFK_GREY2);
+    myDisplay.printText("VALUE 01", 55, 131, L_BASELINE, CFK_GREY10, CFK_GREY2, &RobotoRegular10pt7b, {55, 112, 87, 24}, true);
+    myDisplay.printText("VALUE 02", 55, 180, L_BASELINE, CFK_GREY10, CFK_GREY2, &RobotoRegular10pt7b, {55, 161, 87, 24}, true);
+    myDisplay.printText("QUICK CALCULATOR", 24, 72, L_BASELINE, CFK_WHITE, CFK_GREY1, &RobotoBold20pt7b, {24, 35, 368, 47}, true);
+    myDisplay.printText("DISPLAYWX   /   WIDGET LAB", 24, 27, L_BASELINE, CFK_COLOR074, CFK_GREY1, &RobotoBold7pt7b, {24, 14, 184, 17}, true);
+    myDisplay.printText("NUMBERBOX / Enter two values and choose an operation", 24, 314, L_BASELINE, CFK_GREY10, CFK_GREY1, &RobotoBold7pt7b, {24, 301, 359, 17}, true);
+    tft->fillRoundRect(24, 76, 58, 4, 2, CFK_COLOR074);
+    myDisplay.printText("RESULT", 55, 278, L_BASELINE, CFK_GREY10, CFK_GREY2, &RobotoBold8pt7b, {55, 263, 57, 20}, true);
     myDisplay.drawWidgetsOnScreen(0);
 }
 
 // Configure each widgtes to be used
-void loadWidgets(){
-
-    LabelConfig configLabel0 = {
-            .text = "------",
-            .prefix = "",
-            .suffix = "",
-            .fontFamily = &RobotoRegular10pt7b,
-            .datum = C_BASELINE,
-            .fontColor = CFK_BLACK,
-            .backgroundColor = CFK_WHITE,
-            .textMetrics = &edgewx_text_RobotoRegular10,
-            .backgroundDatum = TC_DATUM,
-            .backgroundAnchorX = 240.0f,
-            .backgroundAnchorY = 240.0f,
-            .fillBackground = true
-        };
-    txtresultado.setup(configLabel0);
-    myDisplay.setLabel(arrayLabel,qtdLabel);
-
-
-    Numpad::m_backgroundColor = CFK_GREY3;
-    Numpad::m_letterColor = CFK_BLACK;
-    Numpad::m_keyColor = CFK_GREY13;
-
-
-    NumberBoxConfig configNumberBox0 = {
-            .funcPtr = screen0,
-            .callback = numberbox1_cb,
-            .font = &RobotoRegular10pt7b,
-            .startValue = nb0_val,
-            .width = 101,
-            .height = 25,
-            .letterColor = CFK_GREY1,
-            .backgroundColor = CFK_WHITE,
-            .decimalPlaces = 0
-        };
-    numberbox1.setup(configNumberBox0);
-    NumberBoxConfig configNumberBox1 = {
-            .funcPtr = screen0,
-            .callback = numberbox1copy_cb,
-            .font = &RobotoRegular10pt7b,
-            .startValue = nb1_val,
-            .width = 103,
-            .height = 25,
-            .letterColor = CFK_GREY1,
-            .backgroundColor = CFK_WHITE,
-            .decimalPlaces = 0
-        };
-    numberbox1copy.setup(configNumberBox1);
-    myDisplay.setNumberbox(arrayNumberbox,qtdNumberbox);
-
-
-    TextButtonConfig configTextButton0 = {
-            .text = "Sum",
-            .callback = btnsum_cb,
-            .fontFamily = &RobotoBold10pt7b,
-            .width = 79,
-            .height = 37,
-            .radius = 10,
-            .backgroundColor = CFK_GREY11,
-            .textColor = CFK_BLACK
-        };
-
-    btnsum.setup(configTextButton0);
-    TextButtonConfig configTextButton1 = {
-            .text = "Sub",
-            .callback = btnminus_cb,
-            .fontFamily = &RobotoBold10pt7b,
-            .width = 79,
-            .height = 37,
-            .radius = 10,
-            .backgroundColor = CFK_GREY11,
-            .textColor = CFK_BLACK
-        };
-
-    btnminus.setup(configTextButton1);
-    myDisplay.setTextButton(arrayTextButton,qtdTextButton);
-
-
+void loadWidgets() {
+    {
+        NumberBoxConfig config{};
+        config.backgroundColor = CFK_GREY3;
+        config.callback = numberbox1_cb;
+        config.decimalPlaces = 0;
+        config.font = &RobotoRegular14pt7b;
+        config.funcPtr = screen0;
+        config.height = 35;
+        config.letterColor = CFK_WHITE;
+        config.maxValue = 100;
+        config.minValue = 0;
+        config.startValue = 10;
+        config.width = 155;
+        config.startValue = nb0_val;
+        config.minValue = -1e9;
+        config.maxValue = 1e9;
+        numberbox1.setup(config);
+    }
+    {
+        NumberBoxConfig config{};
+        config.backgroundColor = CFK_GREY3;
+        config.callback = numberbox1copy_cb;
+        config.decimalPlaces = 0;
+        config.font = &RobotoRegular14pt7b;
+        config.funcPtr = screen0;
+        config.height = 35;
+        config.letterColor = CFK_WHITE;
+        config.maxValue = 100;
+        config.minValue = 0;
+        config.startValue = 10;
+        config.width = 155;
+        config.startValue = nb1_val;
+        config.minValue = -1e9;
+        config.maxValue = 1e9;
+        numberbox1copy.setup(config);
+    }
+    {
+        LabelConfig config{};
+        config.backgroundAnchorX = 420.000000f;
+        config.backgroundAnchorY = 259.000000f;
+        config.backgroundColor = CFK_GREY2;
+        config.backgroundDatum = TR_DATUM;
+        config.datum = R_BASELINE;
+        config.fillBackground = true;
+        config.fontColor = CFK_COLOR074;
+        config.fontFamily = &RobotoRegular10pt7b;
+        config.prefix = "";
+        config.suffix = "";
+        config.text = "READY";
+        config.textMetrics = &edgewx_text_RobotoRegular10;
+        txtresultado.setup(config);
+        txtresultado.setSuffix("");
+        txtresultado.setPrefix("");
+    }
+    {
+        TextButtonConfig config{};
+        config.backgroundColor = CFK_COLOR038;
+        config.callback = btnsum_cb;
+        config.fontFamily = &RobotoBold12pt7b;
+        config.height = 42;
+        config.radius = 10;
+        config.text = "ADD";
+        config.textColor = CFK_GREY1;
+        config.width = 155;
+        btnsum.setup(config);
+    }
+    {
+        TextButtonConfig config{};
+        config.backgroundColor = CFK_COLOR074;
+        config.callback = btnminus_cb;
+        config.fontFamily = &RobotoBold12pt7b;
+        config.height = 42;
+        config.radius = 10;
+        config.text = "SUBTRACT";
+        config.textColor = CFK_GREY1;
+        config.width = 155;
+        btnminus.setup(config);
+    }
+    myDisplay.setLabel(widgets_Label, 1);
+    myDisplay.setNumberbox(widgets_NumberBox, 2);
+    myDisplay.setTextButton(widgets_TextButton, 2);
 }
 
 // This function is a callback of this element numberbox1.

@@ -1,3 +1,4 @@
+// Visual layout regenerated with EDGEwx MCP; application logic preserved.
 /*
 
 --- English ---
@@ -48,6 +49,9 @@ o loop principal fica vazio. A tela é desenhada em screen0 com fundo branco e d
 // In DisplayWX/user_setup.h, enable DISP_DEFAULT and TOUCH_FT6336.
 // Enable only the FT6336 touch driver for this hardware configuration.
 #include <displaywx.h>
+#include <fonts/RobotoBold/RobotoBold20pt7b.h>
+#include <fonts/RobotoBold/RobotoBold7pt7b.h>
+#include <fonts/RobotoBold/RobotoBold9pt7b.h>
 
 
     /* Project setup:
@@ -98,10 +102,9 @@ Arduino_DataBus *bus = nullptr;
 Arduino_GFX *tft = nullptr;
 DisplayWX myDisplay;
 // Create global objects. Constructor is: xPos, yPos and indexScreen
-TextButton btnstart(175, 100, 0);
-TextButton btnstop(175, 175, 0);
-const uint8_t qtdTextButton = 2;
-TextButton *arrayTextButton[qtdTextButton] = {&btnstart, &btnstop};
+TextButton btnstart(55, 142, 0);
+TextButton btnstop(250, 142, 0);
+TextButton *widgets_TextButton[] = {&btnstart, &btnstop};
 
 const int pinTx = 21;
 const int pinRx = 16;
@@ -136,44 +139,44 @@ void loop(){
 
 }
 
-void screen0(){
-
-    myDisplay.setBackgroundColor(CFK_WHITE);
-    //This screen has a/an textButton
-    //This screen has a/an textButton
+void screen0() {
+    myDisplay.setBackgroundColor(CFK_GREY1);
+    tft->fillRoundRect(20, 85, 440, 198, 12, CFK_GREY2);
+    myDisplay.printText("SERIAL COMMANDS", 24, 72, L_BASELINE, CFK_WHITE, CFK_GREY1, &RobotoBold20pt7b, {24, 35, 364, 47}, true);
+    myDisplay.printText("DISPLAYWX   /   WIDGET LAB", 24, 27, L_BASELINE, CFK_COLOR014, CFK_GREY1, &RobotoBold7pt7b, {24, 14, 184, 17}, true);
+    myDisplay.printText("TEXTBUTTON / Commands sent through Serial2", 24, 314, L_BASELINE, CFK_GREY10, CFK_GREY1, &RobotoBold7pt7b, {24, 301, 304, 17}, true);
+    tft->fillRoundRect(24, 76, 58, 4, 2, CFK_COLOR014);
+    myDisplay.printText("UART / TRANSMIT", 240, 122, C_BASELINE, CFK_GREY10, CFK_GREY2, &RobotoBold9pt7b, {165, 105, 151, 22}, true);
     myDisplay.drawWidgetsOnScreen(0);
 }
 
 // Configure each widgtes to be used
-void loadWidgets(){
-
-    TextButtonConfig configTextButton0 = {
-            .text = "Start",
-            .callback = btnstart_cb,
-            .fontFamily = &RobotoBold10pt7b,
-            .width = 100,
-            .height = 40,
-            .radius = 10,
-            .backgroundColor = CFK_COLOR30,
-            .textColor = CFK_WHITE
-        };
-
-    btnstart.setup(configTextButton0);
-    TextButtonConfig configTextButton1 = {
-            .text = "Stop",
-            .callback = btnstop_cb,
-            .fontFamily = &RobotoBold10pt7b,
-            .width = 100,
-            .height = 40,
-            .radius = 10,
-            .backgroundColor = CFK_COLOR30,
-            .textColor = CFK_WHITE
-        };
-
-    btnstop.setup(configTextButton1);
-    myDisplay.setTextButton(arrayTextButton,qtdTextButton);
-
-
+void loadWidgets() {
+    {
+        TextButtonConfig config{};
+        config.backgroundColor = CFK_COLOR038;
+        config.callback = btnstart_cb;
+        config.fontFamily = &RobotoBold20pt7b;
+        config.height = 75;
+        config.radius = 10;
+        config.text = "START";
+        config.textColor = CFK_GREY1;
+        config.width = 175;
+        btnstart.setup(config);
+    }
+    {
+        TextButtonConfig config{};
+        config.backgroundColor = CFK_COLOR074;
+        config.callback = btnstop_cb;
+        config.fontFamily = &RobotoBold20pt7b;
+        config.height = 75;
+        config.radius = 10;
+        config.text = "STOP";
+        config.textColor = CFK_GREY1;
+        config.width = 175;
+        btnstop.setup(config);
+    }
+    myDisplay.setTextButton(widgets_TextButton, 2);
 }
 
 // This function is a callback of this element btnstart.

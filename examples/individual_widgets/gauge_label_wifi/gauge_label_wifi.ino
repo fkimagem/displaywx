@@ -1,3 +1,4 @@
+// Visual layout regenerated with EDGEwx MCP; application logic preserved.
 /*
 
 --- English ---
@@ -59,6 +60,9 @@ const char *PASSWORD = "SUA_SENHA";
 #include <displaywx.h>
 #include <fonts/RobotoRegular/RobotoRegular10pt7b.h>
 #include <fonts/RobotoRegular/RobotoRegular8pt7b.h>
+#include <fonts/RobotoBold/RobotoBold15pt7b.h>
+#include <fonts/RobotoBold/RobotoBold20pt7b.h>
+#include <fonts/RobotoBold/RobotoBold7pt7b.h>
 
 /* Project setup:
  * MCU: ESP32S3
@@ -107,16 +111,12 @@ Arduino_DataBus *bus = nullptr;
 Arduino_GFX *tft = nullptr;
 DisplayWX myDisplay;
 // Create global objects. Constructor is: xPos, yPos and indexScreen
-GaugeSuper widget1(245, 165, 0);
-const uint8_t qtdGauge = 1;
-GaugeSuper *arrayGauge[qtdGauge] = {&widget1};
-const uint8_t qtdIntervalG0 = 4;
-int range0[qtdIntervalG0] = {-100, -85, -70, -50};
-uint16_t colors0[qtdIntervalG0] = {CFK_COLOR01, CFK_COLOR04, CFK_COLOR06,
-                                   CFK_COLOR12};
-Label txtforce(190, 195, 0);
-const uint8_t qtdLabel = 1;
-Label *arrayLabel[qtdLabel] = {&txtforce};
+GaugeSuper widget1(240, 251, 0);
+Label txtforce(240, 270, 0);
+static const int widget1_starts[] = {-100, -85, -70, -50};
+static const uint16_t widget1_colors[] = {CFK_COLOR007, CFK_COLOR013, CFK_COLOR019, CFK_COLOR031};
+GaugeSuper *widgets_GaugeSuper[] = {&widget1};
+Label *widgets_Label[] = {&txtforce};
 
 void connectWiFi() {
   WiFi.mode(WIFI_STA);
@@ -176,50 +176,59 @@ void loop() {
 }
 
 void screen0() {
-
-  myDisplay.setBackgroundColor(CFK_WHITE);
-  // This screen has a/an ponteiroAnalog
-  // This screen has a/an label
-  myDisplay.printText("WiFi force", 195, 17, TL_DATUM, CFK_BLACK, CFK_WHITE,
-                      &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-  myDisplay.drawWidgetsOnScreen(0);
+    myDisplay.setBackgroundColor(CFK_GREY1);
+    tft->fillRoundRect(20, 85, 440, 198, 12, CFK_GREY2);
+    myDisplay.printText("SIGNAL MONITOR", 24, 72, L_BASELINE, CFK_WHITE, CFK_GREY1, &RobotoBold20pt7b, {24, 35, 322, 47}, true);
+    myDisplay.printText("DISPLAYWX   /   WIDGET LAB", 24, 27, L_BASELINE, CFK_COLOR074, CFK_GREY1, &RobotoBold7pt7b, {24, 14, 184, 17}, true);
+    myDisplay.printText("GAUGE + LABEL / Live WiFi RSSI in dBm", 24, 314, L_BASELINE, CFK_GREY10, CFK_GREY1, &RobotoBold7pt7b, {24, 301, 252, 17}, true);
+    tft->fillRoundRect(24, 76, 58, 4, 2, CFK_COLOR074);
+    myDisplay.drawWidgetsOnScreen(0);
 }
 
 // Configure each widgtes to be used
 void loadWidgets() {
-
-  GaugeConfig configGauge0 = {.title = "Title",
-                              .intervals = range0,
-                              .colors = colors0,
-                              .fontFamily = &RobotoRegular8pt7b,
-                              .minValue = -100,
-                              .maxValue = 0,
-                              .width = 255,
-                              .height = 96,
-                              .borderColor = CFK_GREY3,
-                              .textColor = CFK_BLACK,
-                              .backgroundColor = CFK_WHITE,
-                              .titleColor = CFK_BLACK,
-                              .needleColor = CFK_RED,
-                              .markersColor = CFK_BLACK,
-                              .amountIntervals = qtdIntervalG0,
-                              .showLabels = true};
-  widget1.setup(configGauge0);
-  myDisplay.setGauge(arrayGauge, qtdGauge);
-
-  LabelConfig configLabel0 = {.text = "-----",
-                              .prefix = "RSSI: ",
-                              .suffix = " dBm",
-                              .fontFamily = &RobotoRegular10pt7b,
-                              .datum = L_BASELINE,
-                              .fontColor = CFK_BLACK,
-                              .backgroundColor = CFK_WHITE,
-                              .textMetrics = &edgewx_text_RobotoRegular10,
-                              .backgroundDatum = TL_DATUM,
-                              .backgroundAnchorX = 190.0f,
-                              .backgroundAnchorY = 195.0f,
-                              .fillBackground = true
-  };
-  txtforce.setup(configLabel0);
-  myDisplay.setLabel(arrayLabel, qtdLabel);
+    {
+        GaugeConfig config{};
+        config.amountIntervals = 4;
+        config.backgroundColor = CFK_GREY2;
+        config.borderColor = CFK_GREY2;
+        config.colors = widget1_colors;
+        config.fontFamily = &RobotoRegular8pt7b;
+        config.height = 146;
+        config.intervals = widget1_starts;
+        config.markersColor = CFK_GREY10;
+        config.maxValue = 0;
+        config.minValue = -100;
+        config.needleColor = CFK_WHITE;
+        config.showLabels = false;
+        config.textColor = CFK_WHITE;
+        config.title = "WiFi / dBm";
+        config.titleColor = CFK_WHITE;
+        config.width = 320;
+        config.minValue = -100;
+        config.maxValue = 0;
+        config.showLabels = true;
+        widget1.setup(config);
+    }
+    {
+        LabelConfig config{};
+        config.backgroundAnchorX = 240.000000f;
+        config.backgroundAnchorY = 242.000000f;
+        config.backgroundColor = CFK_GREY2;
+        config.backgroundDatum = TC_DATUM;
+        config.datum = C_BASELINE;
+        config.fillBackground = true;
+        config.fontColor = CFK_COLOR074;
+        config.fontFamily = &RobotoBold15pt7b;
+        config.prefix = "";
+        config.suffix = "";
+        config.text = "-- dBm";
+        config.textMetrics = &edgewx_text_RobotoBold15;
+        txtforce.setup(config);
+        txtforce.setSuffix(" dBm");
+        txtforce.setPrefix("RSSI: ");
+    }
+    myDisplay.setGauge(widgets_GaugeSuper, 1);
+    myDisplay.setLabel(widgets_Label, 1);
+    widget1.setValue(0);
 }

@@ -1,3 +1,4 @@
+// Visual layout regenerated with EDGEwx MCP; application logic preserved.
 /*
 
 --- English ---
@@ -52,6 +53,10 @@ de redesenho.
 // In DisplayWX/user_setup.h, enable DISP_DEFAULT and TOUCH_FT6336.
 // Enable only the FT6336 touch driver for this hardware configuration.
 #include <displaywx.h>
+#include <fonts/RobotoBold/RobotoBold12pt7b.h>
+#include <fonts/RobotoBold/RobotoBold20pt7b.h>
+#include <fonts/RobotoBold/RobotoBold7pt7b.h>
+#include <fonts/RobotoBold/RobotoBold8pt7b.h>
 
 
     /* Project setup:
@@ -108,11 +113,11 @@ Arduino_DataBus *bus = nullptr;
 Arduino_GFX *tft = nullptr;
 DisplayWX myDisplay;
 // Create global objects. Constructor is: xPos, yPos and indexScreen
-HSlider slider1(95, 40, 0);
-HSlider slider1copy(95, 95, 0);
-HSlider slider1copy2(95, 155, 0);
-const uint8_t qtdHSlider = 3;
-HSlider *arrayHslider[qtdHSlider] = {&slider1, &slider1copy, &slider1copy2};
+HSlider slider1(95, 95, 0);
+HSlider slider1copy(95, 145, 0);
+HSlider slider1copy2(95, 195, 0);
+HSlider *widgets_HSlider[] = {&slider1, &slider1copy, &slider1copy2};
+
 int hslider0_val = 0; // Global variable that stores the value of the widget slider1
 int hslider1_val = 0; // Global variable that stores the value of the widget slider1copy
 int hslider2_val = 0; // Global variable that stores the value of the widget slider1copy2
@@ -155,59 +160,73 @@ void loop(){
     delay(2000);
 }
 
-void screen0(){
-
-    myDisplay.setBackgroundColor(CFK_WHITE);
-    myDisplay.printText("R", 55, 42, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    myDisplay.printText("G", 55, 102, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    myDisplay.printText("B", 55, 162, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    //This screen has a/an slider
-    //This screen has a/an slider
-    //This screen has a/an slider
-    tft->fillCircle(circlePosX, circlePosY, circleRadius, colorCircle);
-    tft->drawCircle(circlePosX, circlePosY, circleRadius, CFK_BLACK);
+void screen0() {
+    myDisplay.setBackgroundColor(CFK_GREY1);
+    tft->fillRoundRect(20, 85, 440, 212, 12, CFK_GREY2);
+    myDisplay.printText("R", 55, 123, L_BASELINE, CFK_COLOR008, CFK_GREY2, &RobotoBold12pt7b, {55, 100, 16, 29}, true);
+    myDisplay.printText("G", 55, 173, L_BASELINE, CFK_COLOR038, CFK_GREY2, &RobotoBold12pt7b, {55, 150, 17, 29}, true);
+    myDisplay.printText("B", 55, 223, L_BASELINE, CFK_COLOR050, CFK_GREY2, &RobotoBold12pt7b, {55, 200, 16, 29}, true);
+    tft->fillCircle(220, 260, 30, CFK_GREY1);
+    myDisplay.printText("COLOR MIXER", 24, 72, L_BASELINE, CFK_WHITE, CFK_GREY1, &RobotoBold20pt7b, {24, 35, 252, 47}, true);
+    myDisplay.printText("DISPLAYWX   /   WIDGET LAB", 24, 27, L_BASELINE, CFK_COLOR014, CFK_GREY1, &RobotoBold7pt7b, {24, 14, 184, 17}, true);
+    myDisplay.printText("HSLIDER / Mix red, green and blue", 24, 314, L_BASELINE, CFK_GREY10, CFK_GREY1, &RobotoBold7pt7b, {24, 301, 216, 17}, true);
+    tft->fillRoundRect(24, 76, 58, 4, 2, CFK_COLOR014);
+    myDisplay.printText("PREVIEW", 275, 267, L_BASELINE, CFK_GREY10, CFK_GREY2, &RobotoBold8pt7b, {275, 252, 68, 20}, true);
+    tft->drawCircle(220, 260, 35, CFK_GREY10);
     myDisplay.drawWidgetsOnScreen(0);
 }
 
 // Configure each widgtes to be used
-void loadWidgets(){
-
-    HSliderConfig configHSlider0 = {
-            .callback = slider1_cb,
-            .subtitle = nullptr,
-            .minValue = 0,
-            .maxValue = 255,
-            .radius = 15,
-            .width = 254,
-            .pressedColor = CFK_COLOR01,
-            .backgroundColor = CFK_WHITE
-        };
-    slider1.setup(configHSlider0);
-    HSliderConfig configHSlider1 = {
-            .callback = slider1copy_cb,
-            .subtitle = nullptr,
-            .minValue = 0,
-            .maxValue = 255,
-            .radius = 15,
-            .width = 254,
-            .pressedColor = CFK_COLOR11,
-            .backgroundColor = CFK_WHITE
-        };
-    slider1copy.setup(configHSlider1);
-    HSliderConfig configHSlider2 = {
-            .callback = slider1copy2_cb,
-            .subtitle = nullptr,
-            .minValue = 0,
-            .maxValue = 255,
-            .radius = 15,
-            .width = 254,
-            .pressedColor = CFK_COLOR22,
-            .backgroundColor = CFK_WHITE
-        };
-    slider1copy2.setup(configHSlider2);
-    myDisplay.setHSlider(arrayHslider,qtdHSlider);
-
-
+void loadWidgets() {
+    {
+        HSliderConfig config{};
+        config.backgroundColor = CFK_GREY12;
+        config.callback = slider1_cb;
+        config.maxValue = 255;
+        config.minValue = 0;
+        config.pressedColor = CFK_COLOR008;
+        config.radius = 14;
+        config.startValue = 50;
+        config.subtitle = nullptr;
+        config.width = 254;
+        config.minValue = 0;
+        config.maxValue = 255;
+        config.startValue = 0;
+        slider1.setup(config);
+    }
+    {
+        HSliderConfig config{};
+        config.backgroundColor = CFK_GREY12;
+        config.callback = slider1copy_cb;
+        config.maxValue = 255;
+        config.minValue = 0;
+        config.pressedColor = CFK_COLOR038;
+        config.radius = 14;
+        config.startValue = 50;
+        config.subtitle = nullptr;
+        config.width = 254;
+        config.minValue = 0;
+        config.maxValue = 255;
+        config.startValue = 0;
+        slider1copy.setup(config);
+    }
+    {
+        HSliderConfig config{};
+        config.backgroundColor = CFK_GREY12;
+        config.callback = slider1copy2_cb;
+        config.maxValue = 255;
+        config.minValue = 0;
+        config.pressedColor = CFK_COLOR050;
+        config.radius = 14;
+        config.startValue = 100;
+        config.subtitle = nullptr;
+        config.width = 254;
+        config.minValue = 0;
+        config.maxValue = 255;
+        config.startValue = 0;
+        slider1copy2.setup(config);
+    }
+    myDisplay.setHSlider(widgets_HSlider, 3);
 }
 
 void updateColorCircle(){

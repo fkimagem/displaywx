@@ -1,3 +1,4 @@
+// Visual layout regenerated with EDGEwx MCP; application logic preserved.
 /*
 
 --- English ---
@@ -44,6 +45,10 @@ O display usa ST7796 e FT6336U no ESP32S3.
 // In DisplayWX/user_setup.h, enable DISP_DEFAULT and TOUCH_FT6336.
 // Enable only the FT6336 touch driver for this hardware configuration.
 #include <displaywx.h>
+#include <fonts/RobotoBold/RobotoBold20pt7b.h>
+#include <fonts/RobotoRegular/RobotoRegular10pt7b.h>
+#include <fonts/RobotoBold/RobotoBold7pt7b.h>
+#include <fonts/RobotoBold/RobotoBold8pt7b.h>
 
 
     /* Project setup:
@@ -93,9 +98,8 @@ Arduino_DataBus *bus = nullptr;
 Arduino_GFX *tft = nullptr;
 DisplayWX myDisplay;
 // Create global objects. Constructor is: xPos, yPos and indexScreen
-SpinBox spinbox1(125, 125, 0);
-const uint8_t qtdSpinbox = 1;
-SpinBox *arraySpinbox[qtdSpinbox] = {&spinbox1};
+SpinBox spinbox1(80, 153, 0);
+SpinBox *widgets_SpinBox[] = {&spinbox1};
 
 const int pinAdc = 16;
 int valueAdcAlarm = 1000;
@@ -135,33 +139,40 @@ void loop(){
     delay(1000);
 }
 
-void screen0(){
-
-    myDisplay.setBackgroundColor(CFK_WHITE);
-    myDisplay.printText("ADC Alarm", 185, 32, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    //This screen has a/an spinbox
-    myDisplay.printText("ADC mac value before alarm", 100, 92, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
+void screen0() {
+    myDisplay.setBackgroundColor(CFK_GREY1);
+    tft->fillRoundRect(20, 85, 440, 198, 12, CFK_GREY2);
+    myDisplay.printText("ALARM THRESHOLD", 24, 72, L_BASELINE, CFK_WHITE, CFK_GREY1, &RobotoBold20pt7b, {24, 35, 365, 47}, true);
+    myDisplay.printText("ADC TRIGGER LEVEL", 240, 129, C_BASELINE, CFK_GREY10, CFK_GREY2, &RobotoRegular10pt7b, {147, 110, 187, 24}, true);
+    myDisplay.printText("DISPLAYWX   /   WIDGET LAB", 24, 27, L_BASELINE, CFK_COLOR038, CFK_GREY1, &RobotoBold7pt7b, {24, 14, 184, 17}, true);
+    myDisplay.printText("SPINBOX / Adjust the ADC alarm level", 24, 314, L_BASELINE, CFK_GREY10, CFK_GREY1, &RobotoBold7pt7b, {24, 301, 239, 17}, true);
+    tft->fillRoundRect(24, 76, 58, 4, 2, CFK_COLOR038);
+    myDisplay.printText("0", 80, 257, L_BASELINE, CFK_GREY10, CFK_GREY2, &RobotoBold8pt7b, {80, 242, 10, 20}, true);
+    myDisplay.printText("4095", 400, 257, R_BASELINE, CFK_GREY10, CFK_GREY2, &RobotoBold8pt7b, {363, 242, 37, 20}, true);
     myDisplay.drawWidgetsOnScreen(0);
 }
 
 // Configure each widgtes to be used
-void loadWidgets(){
-
-    SpinBoxConfig configSpinBox0 = {
-            .callback = spinbox1_cb,
-            .minValue = 0,
-            .maxValue = 4095,
-            .startValue = valueAdcAlarm,
-            .width = 216,
-            .height = 62,
-            .step = 1,
-            .color = CFK_COLOR19,
-            .textColor = CFK_BLACK
-        };
-    spinbox1.setup(configSpinBox0);
-    myDisplay.setSpinbox(arraySpinbox,qtdSpinbox);
-
-
+void loadWidgets() {
+    {
+        SpinBoxConfig config{};
+        config.callback = spinbox1_cb;
+        config.color = CFK_COLOR038;
+        config.font = &RobotoBold20pt7b;
+        config.height = 66;
+        config.maxValue = 4095;
+        config.minValue = 0;
+        config.startValue = 50;
+        config.step = 1;
+        config.textColor = CFK_GREY1;
+        config.width = 320;
+        config.minValue = 0;
+        config.maxValue = 4095;
+        config.startValue = valueAdcAlarm;
+        config.step = 1;
+        spinbox1.setup(config);
+    }
+    myDisplay.setSpinbox(widgets_SpinBox, 1);
 }
 
 // This function is a callback of this element spinbox1.

@@ -1,0 +1,3 @@
+#define DISP_DEFAULT
+#define TOUCH_GT911_WAVESHARE
+#define CAM_OV5647
