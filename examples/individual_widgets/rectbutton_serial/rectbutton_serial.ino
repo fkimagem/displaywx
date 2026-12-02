@@ -1,3 +1,4 @@
+// Visual layout regenerated with EDGEwx MCP; application logic preserved.
 /*
 
 --- English ---
@@ -62,6 +63,9 @@ e a chamada drawWidgetsOnScreen(0) para desenhar os dois RectButtons na tela 0.
 // In DisplayWX/user_setup.h, enable DISP_DEFAULT and TOUCH_FT6336.
 // Enable only the FT6336 touch driver for this hardware configuration.
 #include <displaywx.h>
+#include <fonts/RobotoBold/RobotoBold13pt7b.h>
+#include <fonts/RobotoBold/RobotoBold20pt7b.h>
+#include <fonts/RobotoBold/RobotoBold7pt7b.h>
 
 
     /* Project setup:
@@ -112,10 +116,9 @@ Arduino_DataBus *bus = nullptr;
 Arduino_GFX *tft = nullptr;
 DisplayWX myDisplay;
 // Create global objects. Constructor is: xPos, yPos and indexScreen
-RectButton rectbutton1(90, 95, 0);
-RectButton rectbutton1copy(90, 155, 0);
-const uint8_t qtdRectBtn = 2;
-RectButton *arrayRectbtn[qtdRectBtn] = {&rectbutton1, &rectbutton1copy};
+RectButton rectbutton1(65, 112, 0);
+RectButton rectbutton1copy(65, 198, 0);
+RectButton *widgets_RectButton[] = {&rectbutton1, &rectbutton1copy};
 
 const int rxSerial2 = 16;
 const int txSerial2 = 21;
@@ -147,38 +150,39 @@ void loop(){
 
 }
 
-void screen0(){
-
-    myDisplay.setBackgroundColor(CFK_WHITE);
-    myDisplay.printText("Button 01", 160, 107, TL_DATUM, CFK_COLOR20, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    myDisplay.printText("Button 02", 160, 167, TL_DATUM, CFK_COLOR23, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    //This screen has a/an rectButton
-    //This screen has a/an rectButton
+void screen0() {
+    myDisplay.setBackgroundColor(CFK_GREY1);
+    tft->fillRoundRect(20, 85, 440, 198, 12, CFK_GREY2);
+    myDisplay.printText("COMMAND 01", 202, 152, L_BASELINE, CFK_COLOR038, CFK_GREY2, &RobotoBold13pt7b, {202, 128, 164, 30}, true);
+    myDisplay.printText("COMMAND 02", 202, 238, L_BASELINE, CFK_COLOR074, CFK_GREY2, &RobotoBold13pt7b, {202, 214, 164, 30}, true);
+    myDisplay.printText("SERIAL CONTROL", 24, 72, L_BASELINE, CFK_WHITE, CFK_GREY1, &RobotoBold20pt7b, {24, 35, 316, 47}, true);
+    myDisplay.printText("DISPLAYWX   /   WIDGET LAB", 24, 27, L_BASELINE, CFK_COLOR057, CFK_GREY1, &RobotoBold7pt7b, {24, 14, 184, 17}, true);
+    myDisplay.printText("RECTBUTTON / Commands sent through Serial2", 24, 314, L_BASELINE, CFK_GREY10, CFK_GREY1, &RobotoBold7pt7b, {24, 301, 305, 17}, true);
+    tft->fillRoundRect(24, 76, 58, 4, 2, CFK_COLOR057);
     myDisplay.drawWidgetsOnScreen(0);
 }
 
 // Configure each widgtes to be used
-void loadWidgets(){
-
-    RectButtonConfig configRectButton0 = {
-            .callback = rectbutton1_cb,
-            .width = 54,
-            .height = 40,
-            .pressedColor = CFK_COLOR20
-        };
-
-rectbutton1.setup(configRectButton0);
-    RectButtonConfig configRectButton1 = {
-            .callback = rectbutton1copy_cb,
-            .width = 54,
-            .height = 40,
-            .pressedColor = CFK_COLOR23
-        };
-
-rectbutton1copy.setup(configRectButton1);
-    myDisplay.setRectButton(arrayRectbtn,qtdRectBtn);
-
-
+void loadWidgets() {
+    {
+        RectButtonConfig config{};
+        config.callback = rectbutton1_cb;
+        config.height = 54;
+        config.pressedColor = CFK_COLOR038;
+        config.width = 105;
+        rectbutton1.setup(config);
+    }
+    {
+        RectButtonConfig config{};
+        config.callback = rectbutton1copy_cb;
+        config.height = 54;
+        config.pressedColor = CFK_COLOR074;
+        config.width = 105;
+        rectbutton1copy.setup(config);
+    }
+    myDisplay.setRectButton(widgets_RectButton, 2);
+    rectbutton1.setStatus(false);
+    rectbutton1copy.setStatus(false);
 }
 
 // This function is a callback of this element rectbutton1.

@@ -1,3 +1,4 @@
+// Visual layout regenerated with EDGEwx MCP; application logic preserved.
 /*
 
 --- English ---
@@ -54,6 +55,10 @@ chamado uma vez após setup() em loadWidgets.
 #include <displaywx.h>
 #include <fonts/RobotoRegular/RobotoRegular10pt7b.h>
 #include <fonts/RobotoRegular/RobotoRegular5pt7b.h>
+#include <fonts/RobotoRegular/RobotoRegular8pt7b.h>
+#include <fonts/RobotoRegular/RobotoRegular9pt7b.h>
+#include <fonts/RobotoBold/RobotoBold20pt7b.h>
+#include <fonts/RobotoBold/RobotoBold7pt7b.h>
 
 
     /* Project setup:
@@ -102,16 +107,13 @@ Arduino_DataBus *bus = nullptr;
 Arduino_GFX *tft = nullptr;
 DisplayWX myDisplay;
 // Create global objects. Constructor is: xPos, yPos and indexScreen
-Label labelchart11(90, 220, 0);
-Label labelchart22(230, 220, 0);
-const uint8_t qtdLabel = 2;
-Label *arrayLabel[qtdLabel] = {&labelchart11, &labelchart22};
-LineChart linechart1(90, 80, 0);
-const uint8_t qtdLineChart = 1;
-LineChart *arrayLinechart[qtdLineChart] = {&linechart1};
-Label *seriesGrafico0[2] = {&labelchart11,&labelchart22};
-const uint8_t qtdLinesChart0 = 2;
-uint16_t colorsChart0[qtdLinesChart0] = {CFK_COLOR08,CFK_COLOR28};
+LineChart linechart1(50, 100, 0);
+Label labelchart11(65, 267, 0);
+Label labelchart22(285, 267, 0);
+static uint16_t linechart1_colors[] = {CFK_COLOR038, CFK_COLOR074};
+static Label *linechart1_subtitles[] = {&labelchart11, &labelchart22};
+Label *widgets_Label[] = {&labelchart11, &labelchart22};
+LineChart *widgets_LineChart[] = {&linechart1};
 
 const int pinAdc = 16;
 
@@ -151,77 +153,82 @@ void loop(){
     delay(2000);
 }
 
-void screen0(){
-
-    myDisplay.setBackgroundColor(CFK_WHITE);
-    tft->fillRect(66, 207, 313, 56, CFK_GREY3);
-    tft->drawRect(66, 207, 313, 56, CFK_BLACK);
-    //This screen has a/an grafico
-    //This screen has a/an label
-    //This screen has a/an label
+void screen0() {
+    myDisplay.setBackgroundColor(CFK_GREY1);
+    tft->fillRoundRect(20, 85, 440, 198, 12, CFK_GREY2);
+    tft->fillRoundRect(35, 242, 410, 33, 12, CFK_GREY2);
+    myDisplay.printText("SIGNAL SCOPE", 24, 72, L_BASELINE, CFK_WHITE, CFK_GREY1, &RobotoBold20pt7b, {24, 35, 271, 47}, true);
+    myDisplay.printText("DISPLAYWX   /   WIDGET LAB", 24, 27, L_BASELINE, CFK_COLOR014, CFK_GREY1, &RobotoBold7pt7b, {24, 14, 184, 17}, true);
+    myDisplay.printText("LINECHART / Direct and inverse ADC readings", 24, 314, L_BASELINE, CFK_GREY10, CFK_GREY1, &RobotoBold7pt7b, {24, 301, 290, 17}, true);
+    tft->fillRoundRect(24, 76, 58, 4, 2, CFK_COLOR014);
     myDisplay.drawWidgetsOnScreen(0);
 }
 
 // Configure each widgtes to be used
-void loadWidgets(){
-
-    LabelConfig configLabel0 = {
-            .text = "label_chart 1",
-            .prefix = "Line",
-            .suffix = "",
-            .fontFamily = &RobotoRegular10pt7b,
-            .datum = L_BASELINE,
-            .fontColor = CFK_COLOR08,
-            .backgroundColor = CFK_GREY3,
-            .textMetrics = &edgewx_text_RobotoRegular10,
-            .backgroundDatum = TL_DATUM,
-            .backgroundAnchorX = 90.0f,
-            .backgroundAnchorY = 220.0f,
-            .fillBackground = true
-        };
-    labelchart11.setup(configLabel0);
-    LabelConfig configLabel1 = {
-            .text = "label_chart 2",
-            .prefix = "Line",
-            .suffix = "",
-            .fontFamily = &RobotoRegular10pt7b,
-            .datum = L_BASELINE,
-            .fontColor = CFK_COLOR28,
-            .backgroundColor = CFK_GREY3,
-            .textMetrics = &edgewx_text_RobotoRegular10,
-            .backgroundDatum = TL_DATUM,
-            .backgroundAnchorX = 230.0f,
-            .backgroundAnchorY = 220.0f,
-            .fillBackground = true
-        };
-    labelchart22.setup(configLabel1);
-    myDisplay.setLabel(arrayLabel,qtdLabel);
-
-
-    LineChartConfig configLineChart0 = {
-            .colorsSeries = colorsChart0,
-            .subtitles = seriesGrafico0,
-            .font = &RobotoRegular5pt7b,
-            .minValue = 0,
-            .maxValue = 100,
-            .width = 258,
-            .height = 119,
-            .gridColor = CFK_BLACK,
-            .borderColor = CFK_BLACK,
-            .backgroundColor = CFK_GREY3,
-            .textColor = CFK_WHITE,
-            .verticalDivision = 5,
-            .maxPointsAmount = 512,
-            .amountSeries = qtdLinesChart0,
-            .workInBackground = false,
-            .showZeroLine = true,
-            .boldLine = false,
-            .showDots = false
-        };
-    linechart1.setup(configLineChart0);
-    myDisplay.setLineChart(arrayLinechart,qtdLineChart);
-
-
+void loadWidgets() {
+    {
+        LineChartConfig config{};
+        config.amountSeries = 2;
+        config.backgroundColor = CFK_GREY2;
+        config.boldLine = true;
+        config.borderColor = CFK_COLOR047;
+        config.colorsSeries = linechart1_colors;
+        config.font = &RobotoRegular8pt7b;
+        config.gridColor = CFK_COLOR047;
+        config.height = 135;
+        config.maxPointsAmount = 512;
+        config.maxValue = 100;
+        config.minValue = 0;
+        config.showDots = false;
+        config.showZeroLine = true;
+        config.subtitles = linechart1_subtitles;
+        config.textColor = CFK_GREY10;
+        config.verticalDivision = 5;
+        config.width = 380;
+        config.workInBackground = false;
+        config.minValue = 0;
+        config.maxValue = 100;
+        config.workInBackground = false;
+        linechart1.setup(config);
+    }
+    {
+        LabelConfig config{};
+        config.backgroundAnchorX = 65.000000f;
+        config.backgroundAnchorY = 250.000000f;
+        config.backgroundColor = CFK_GREY2;
+        config.backgroundDatum = TL_DATUM;
+        config.datum = L_BASELINE;
+        config.fillBackground = true;
+        config.fontColor = CFK_COLOR038;
+        config.fontFamily = &RobotoRegular9pt7b;
+        config.prefix = "";
+        config.suffix = "";
+        config.text = "DIRECT ADC";
+        config.textMetrics = &edgewx_text_RobotoRegular9;
+        labelchart11.setup(config);
+        labelchart11.setSuffix("");
+        labelchart11.setPrefix("Line");
+    }
+    {
+        LabelConfig config{};
+        config.backgroundAnchorX = 285.000000f;
+        config.backgroundAnchorY = 250.000000f;
+        config.backgroundColor = CFK_GREY2;
+        config.backgroundDatum = TL_DATUM;
+        config.datum = L_BASELINE;
+        config.fillBackground = true;
+        config.fontColor = CFK_COLOR074;
+        config.fontFamily = &RobotoRegular9pt7b;
+        config.prefix = "";
+        config.suffix = "";
+        config.text = "INVERSE ADC";
+        config.textMetrics = &edgewx_text_RobotoRegular9;
+        labelchart22.setup(config);
+        labelchart22.setSuffix("");
+        labelchart22.setPrefix("Line");
+    }
+    myDisplay.setLabel(widgets_Label, 2);
+    myDisplay.setLineChart(widgets_LineChart, 1);
 }
 
 

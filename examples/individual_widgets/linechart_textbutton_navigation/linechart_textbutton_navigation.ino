@@ -1,3 +1,4 @@
+// Visual layout regenerated with EDGEwx MCP; application logic preserved.
 /*
 
 --- English ---
@@ -54,6 +55,11 @@ atual.
 #include <fonts/RobotoBold/RobotoBold8pt7b.h>
 #include <fonts/RobotoRegular/RobotoRegular10pt7b.h>
 #include <fonts/RobotoRegular/RobotoRegular5pt7b.h>
+#include <fonts/RobotoRegular/RobotoRegular8pt7b.h>
+#include <fonts/RobotoRegular/RobotoRegular9pt7b.h>
+#include <fonts/RobotoBold/RobotoBold20pt7b.h>
+#include <fonts/RobotoBold/RobotoBold7pt7b.h>
+#include <fonts/RobotoBold/RobotoBold11pt7b.h>
 
 
     /* Project setup:
@@ -105,19 +111,15 @@ Arduino_DataBus *bus = nullptr;
 Arduino_GFX *tft = nullptr;
 DisplayWX myDisplay;
 // Create global objects. Constructor is: xPos, yPos and indexScreen
-Label labelchart11(170, 225, 0);
-const uint8_t qtdLabel = 1;
-Label *arrayLabel[qtdLabel] = {&labelchart11};
-LineChart linechart1(90, 80, 0);
-const uint8_t qtdLineChart = 1;
-LineChart *arrayLinechart[qtdLineChart] = {&linechart1};
-Label *seriesGrafico0[1] = {&labelchart11};
-const uint8_t qtdLinesChart0 = 1;
-uint16_t colorsChart0[qtdLinesChart0] = {CFK_COLOR08};
-TextButton btnnext(370, 15, 0);
-TextButton btnbackpage(125, 150, 1);
-const uint8_t qtdTextButton = 2;
-TextButton *arrayTextButton[qtdTextButton] = {&btnnext, &btnbackpage};
+LineChart linechart1(46, 101, 0);
+TextButton btnnext(315, 237, 0);
+Label labelchart11(55, 265, 0);
+TextButton btnbackpage(130, 196, 1);
+static uint16_t linechart1_colors[] = {CFK_COLOR038};
+static Label *linechart1_subtitles[] = {&labelchart11};
+Label *widgets_Label[] = {&labelchart11};
+LineChart *widgets_LineChart[] = {&linechart1};
+TextButton *widgets_TextButton[] = {&btnnext, &btnbackpage};
 
 const int pinAdcFrequencyGenerator = 16;
 
@@ -154,96 +156,99 @@ void loop(){
     delay(10);
 }
 
-void screen0(){
-
-    myDisplay.setBackgroundColor(CFK_WHITE);
-    tft->fillRect(66, 207, 313, 56, CFK_GREY3);
-    tft->drawRect(66, 207, 313, 56, CFK_BLACK);
-    //This screen has a/an grafico
-    //This screen has a/an label
-    //This screen has a/an textButton
+void screen0() {
+    myDisplay.setBackgroundColor(CFK_GREY1);
+    tft->fillRoundRect(20, 85, 440, 198, 12, CFK_GREY2);
+    tft->fillRoundRect(35, 238, 235, 36, 12, CFK_GREY2);
+    myDisplay.printText("LIVE SIGNAL", 24, 72, L_BASELINE, CFK_WHITE, CFK_GREY1, &RobotoBold20pt7b, {24, 35, 227, 47}, true);
+    myDisplay.printText("DISPLAYWX   /   WIDGET LAB", 24, 27, L_BASELINE, CFK_COLOR057, CFK_GREY1, &RobotoBold7pt7b, {24, 14, 184, 17}, true);
+    myDisplay.printText("LINECHART / Navigate between screens", 24, 314, L_BASELINE, CFK_GREY10, CFK_GREY1, &RobotoBold7pt7b, {24, 301, 253, 17}, true);
+    tft->fillRoundRect(24, 76, 58, 4, 2, CFK_COLOR057);
     myDisplay.drawWidgetsOnScreen(0);
 }
-void screen1(){
-
-    myDisplay.setBackgroundColor(CFK_WHITE);
-    myDisplay.printText("Click on button to back screen", 110, 87, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    //This screen has a/an textButton
+void screen1() {
+    myDisplay.setBackgroundColor(CFK_GREY1);
+    tft->fillRoundRect(20, 85, 440, 198, 12, CFK_GREY2);
+    myDisplay.printText("KEEP EXPLORING", 240, 157, C_BASELINE, CFK_WHITE, CFK_GREY2, &RobotoBold20pt7b, {84, 120, 313, 47}, true);
+    myDisplay.printText("LIVE SIGNAL / 02", 24, 72, L_BASELINE, CFK_WHITE, CFK_GREY1, &RobotoBold20pt7b, {24, 35, 306, 47}, true);
+    myDisplay.printText("DISPLAYWX   /   WIDGET LAB", 24, 27, L_BASELINE, CFK_COLOR038, CFK_GREY1, &RobotoBold7pt7b, {24, 14, 184, 17}, true);
+    myDisplay.printText("LINECHART / Navigate between screens", 24, 314, L_BASELINE, CFK_GREY10, CFK_GREY1, &RobotoBold7pt7b, {24, 301, 253, 17}, true);
+    tft->fillRoundRect(24, 76, 58, 4, 2, CFK_COLOR038);
     myDisplay.drawWidgetsOnScreen(1);
 }
 
 // Configure each widgtes to be used
-void loadWidgets(){
-
-    LabelConfig configLabel0 = {
-            .text = "label_chart 1",
-            .prefix = "Line",
-            .suffix = "",
-            .fontFamily = &RobotoRegular10pt7b,
-            .datum = L_BASELINE,
-            .fontColor = CFK_COLOR08,
-            .backgroundColor = CFK_GREY3,
-            .textMetrics = &edgewx_text_RobotoRegular10,
-            .backgroundDatum = TL_DATUM,
-            .backgroundAnchorX = 170.0f,
-            .backgroundAnchorY = 225.0f,
-            .fillBackground = true
-        };
-    labelchart11.setup(configLabel0);
-    myDisplay.setLabel(arrayLabel,qtdLabel);
-
-
-    LineChartConfig configLineChart0 = {
-            .colorsSeries = colorsChart0,
-            .subtitles = seriesGrafico0,
-            .font = &RobotoRegular5pt7b,
-            .minValue = 0,
-            .maxValue = 100,
-            .width = 258,
-            .height = 119,
-            .gridColor = CFK_BLACK,
-            .borderColor = CFK_BLACK,
-            .backgroundColor = CFK_GREY3,
-            .textColor = CFK_WHITE,
-            .verticalDivision = 5,
-            .maxPointsAmount = 512,
-            .amountSeries = qtdLinesChart0,
-            .workInBackground = true,
-            .showZeroLine = true,
-            .boldLine = false,
-            .showDots = false
-        };
-    linechart1.setup(configLineChart0);
-    myDisplay.setLineChart(arrayLinechart,qtdLineChart);
-
-
-    TextButtonConfig configTextButton0 = {
-            .text = "Next",
-            .callback = btnnext_cb,
-            .fontFamily = &RobotoBold8pt7b,
-            .width = 97,
-            .height = 38,
-            .radius = 10,
-            .backgroundColor = CFK_COLOR24,
-            .textColor = CFK_WHITE
-        };
-
-    btnnext.setup(configTextButton0);
-    TextButtonConfig configTextButton1 = {
-            .text = "Click here",
-            .callback = btnbackpage_cb,
-            .fontFamily = &RobotoBold10pt7b,
-            .width = 243,
-            .height = 38,
-            .radius = 10,
-            .backgroundColor = CFK_GREY3,
-            .textColor = CFK_WHITE
-        };
-
-    btnbackpage.setup(configTextButton1);
-    myDisplay.setTextButton(arrayTextButton,qtdTextButton);
-
-
+void loadWidgets() {
+    {
+        LineChartConfig config{};
+        config.amountSeries = 1;
+        config.backgroundColor = CFK_GREY2;
+        config.boldLine = true;
+        config.borderColor = CFK_COLOR047;
+        config.colorsSeries = linechart1_colors;
+        config.font = &RobotoRegular8pt7b;
+        config.gridColor = CFK_COLOR047;
+        config.height = 126;
+        config.maxPointsAmount = 512;
+        config.maxValue = 100;
+        config.minValue = 0;
+        config.showDots = false;
+        config.showZeroLine = true;
+        config.subtitles = linechart1_subtitles;
+        config.textColor = CFK_GREY10;
+        config.verticalDivision = 5;
+        config.width = 388;
+        config.workInBackground = false;
+        config.minValue = 0;
+        config.maxValue = 100;
+        config.workInBackground = true;
+        linechart1.setup(config);
+    }
+    {
+        TextButtonConfig config{};
+        config.backgroundColor = CFK_COLOR038;
+        config.callback = btnnext_cb;
+        config.fontFamily = &RobotoBold10pt7b;
+        config.height = 37;
+        config.radius = 10;
+        config.text = "NEXT  >";
+        config.textColor = CFK_GREY1;
+        config.width = 120;
+        btnnext.setup(config);
+    }
+    {
+        LabelConfig config{};
+        config.backgroundAnchorX = 55.000000f;
+        config.backgroundAnchorY = 248.000000f;
+        config.backgroundColor = CFK_GREY2;
+        config.backgroundDatum = TL_DATUM;
+        config.datum = L_BASELINE;
+        config.fillBackground = true;
+        config.fontColor = CFK_COLOR057;
+        config.fontFamily = &RobotoRegular9pt7b;
+        config.prefix = "";
+        config.suffix = "";
+        config.text = "ADC reading";
+        config.textMetrics = &edgewx_text_RobotoRegular9;
+        labelchart11.setup(config);
+        labelchart11.setSuffix("");
+        labelchart11.setPrefix("Line");
+    }
+    {
+        TextButtonConfig config{};
+        config.backgroundColor = CFK_COLOR038;
+        config.callback = btnbackpage_cb;
+        config.fontFamily = &RobotoBold11pt7b;
+        config.height = 48;
+        config.radius = 10;
+        config.text = "<  BACK TO SIGNAL";
+        config.textColor = CFK_GREY1;
+        config.width = 220;
+        btnbackpage.setup(config);
+    }
+    myDisplay.setLabel(widgets_Label, 1);
+    myDisplay.setLineChart(widgets_LineChart, 1);
+    myDisplay.setTextButton(widgets_TextButton, 2);
 }
 
 // This function is a callback of this element btnnext.

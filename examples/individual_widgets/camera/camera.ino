@@ -1,9 +1,16 @@
+// Visual layout regenerated with EDGEwx MCP; application logic preserved.
 // Include for plugins of chip 0
 // Include external libraries and files
 #include <SPI.h>
 #include <Arduino_GFX_Library.h>
 #include <displaywx.h>
 #include <ESP_Video.h>
+#include <fonts/RobotoBold/RobotoBold20pt7b.h>
+#include <fonts/RobotoBold/RobotoBold7pt7b.h>
+#include <fonts/RobotoBold/RobotoBold13pt7b.h>
+#include <fonts/RobotoBold/RobotoBold15pt7b.h>
+#include <fonts/RobotoBold/RobotoBold8pt7b.h>
+#include <fonts/RobotoBold/RobotoBold12pt7b.h>
 
 
     /* Project setup:
@@ -52,12 +59,10 @@ Arduino_ESP32DSIPanel *bus = nullptr;
 Arduino_DSI_Display *tft = nullptr;
 DisplayWX myDisplay;
 // Create global objects. Constructor is: xPos, yPos and indexScreen
-TextButton textbutton1(285, 430, 0);
-const uint8_t qtdTextButton = 1;
-TextButton *arrayTextButton[qtdTextButton] = {&textbutton1};
-CameraMipi cameramipi1(215, 165, 0);
-const uint8_t qtdCameraMipi = 1;
-CameraMipi *arrayCameraMipi[qtdCameraMipi] = {&cameramipi1};
+CameraMipi cameramipi1(56, 180, 0);
+TextButton textbutton1(160, 715, 0);
+TextButton *widgets_TextButton[] = {&textbutton1};
+CameraMipi *widgets_CameraMipi[] = {&cameramipi1};
 
 // linha de camera
 void setup(){
@@ -104,44 +109,55 @@ void loop(){
     delay(100);
 }
 
-void screen0(){
-
-    myDisplay.setBackgroundColor(CFK_WHITE);
-    //This screen has a/an cameraMipi
-    //This screen has a/an textButton
+void screen0() {
+    myDisplay.setBackgroundColor(CFK_GREY1);
+    tft->fillRoundRect(20, 85, 680, 1135, 12, CFK_GREY2);
+    myDisplay.printText("CAMERA STUDIO", 24, 72, L_BASELINE, CFK_WHITE, CFK_GREY1, &RobotoBold20pt7b, {24, 35, 307, 47}, true);
+    myDisplay.printText("DISPLAYWX   /   WIDGET LAB", 24, 27, L_BASELINE, CFK_COLOR014, CFK_GREY1, &RobotoBold7pt7b, {24, 14, 184, 17}, true);
+    myDisplay.printText("MIPI camera / open settings to adjust the image", 24, 1262, L_BASELINE, CFK_GREY10, CFK_GREY1, &RobotoBold13pt7b, {24, 1238, 539, 30}, true);
+    tft->fillRoundRect(24, 76, 100, 4, 2, CFK_COLOR014);
+    myDisplay.printText("LIVE PREVIEW", 56, 157, L_BASELINE, CFK_COLOR014, CFK_GREY2, &RobotoBold20pt7b, {56, 120, 255, 47}, true);
+    myDisplay.printText("MIPI / ESP32-P4", 56, 663, L_BASELINE, CFK_GREY10, CFK_GREY2, &RobotoBold15pt7b, {56, 635, 219, 35}, true);
+    myDisplay.printText("Configure image and camera controls", 360, 878, C_BASELINE, CFK_WHITE, CFK_GREY2, &RobotoBold15pt7b, {115, 850, 490, 35}, true);
+    tft->fillRoundRect(56, 960, 192, 150, 12, CFK_GREY3);
+    myDisplay.printText("OV5647", 152, 1028, C_BASELINE, CFK_COLOR038, CFK_GREY3, &RobotoBold15pt7b, {99, 1000, 106, 35}, true);
+    myDisplay.printText("CAMERA", 152, 1075, C_BASELINE, CFK_GREY10, CFK_GREY3, &RobotoBold8pt7b, {119, 1060, 66, 20}, true);
+    tft->fillRoundRect(264, 960, 192, 150, 12, CFK_GREY3);
+    myDisplay.printText("MIPI", 360, 1028, C_BASELINE, CFK_COLOR074, CFK_GREY3, &RobotoBold15pt7b, {330, 1000, 61, 35}, true);
+    myDisplay.printText("INTERFACE", 360, 1075, C_BASELINE, CFK_GREY10, CFK_GREY3, &RobotoBold8pt7b, {319, 1060, 83, 20}, true);
+    tft->fillRoundRect(472, 960, 192, 150, 12, CFK_GREY3);
+    myDisplay.printText("RGB565", 568, 1028, C_BASELINE, CFK_COLOR014, CFK_GREY3, &RobotoBold15pt7b, {515, 1000, 107, 35}, true);
+    myDisplay.printText("COLOR", 568, 1075, C_BASELINE, CFK_GREY10, CFK_GREY3, &RobotoBold8pt7b, {543, 1060, 51, 20}, true);
+    tft->fillRoundRect(205, 472, 310, 70, 12, CFK_GREY2);
+    myDisplay.printText("CAMERA PREVIEW", 360, 516, C_BASELINE, CFK_WHITE, CFK_GREY2, &RobotoBold12pt7b, {257, 493, 206, 29}, true);
     myDisplay.drawWidgetsOnScreen(0);
 }
 
 // Configure each widgtes to be used
-void loadWidgets(){
-
-    TextButtonConfig configTextButton0 = {
-            .text = "Config camera",
-            .callback = textbutton1_cb,
-            .fontFamily = &RobotoBold10pt7b,
-            .width = 173,
-            .height = 66,
-            .radius = 10,
-            .backgroundColor = CFK_COLOR062,
-            .textColor = CFK_WHITE
-        };
-
-    textbutton1.setup(configTextButton0);
-    myDisplay.setTextButton(arrayTextButton,qtdTextButton);
-
-
-    CameraMipiConfig configCameraMipi0 = {
-            .width = 304,
-            .height = 196,
-            .showZoomLevel = false,
-            .showFps = false,
-            .fps = 5
-        };
-
-    cameramipi1.setup(configCameraMipi0);
-    myDisplay.setCameraMipi(arrayCameraMipi,qtdCameraMipi);
-
-
+void loadWidgets() {
+    {
+        CameraMipiConfig config{};
+        config.fps = 5;
+        config.height = 392;
+        config.showFps = false;
+        config.showZoomLevel = false;
+        config.width = 608;
+        cameramipi1.setup(config);
+    }
+    {
+        TextButtonConfig config{};
+        config.backgroundColor = CFK_COLOR038;
+        config.callback = textbutton1_cb;
+        config.fontFamily = &RobotoBold20pt7b;
+        config.height = 86;
+        config.radius = 10;
+        config.text = "Camera settings";
+        config.textColor = CFK_GREY1;
+        config.width = 400;
+        textbutton1.setup(config);
+    }
+    myDisplay.setTextButton(widgets_TextButton, 1);
+    myDisplay.setCameraMipi(widgets_CameraMipi, 1);
 }
 
 // This function is a callback of this element textbutton1.

@@ -1,3 +1,4 @@
+// Visual layout regenerated with EDGEwx MCP; application logic preserved.
 /*
 
 --- English ---
@@ -60,6 +61,10 @@ drawWidgetsOnScreen(0) para desenhar os dois ToggleButtons na tela 0.
 // In DisplayWX/user_setup.h, enable DISP_DEFAULT and TOUCH_FT6336.
 // Enable only the FT6336 touch driver for this hardware configuration.
 #include <displaywx.h>
+#include <fonts/RobotoBold/RobotoBold14pt7b.h>
+#include <fonts/RobotoBold/RobotoBold20pt7b.h>
+#include <fonts/RobotoBold/RobotoBold7pt7b.h>
+#include <fonts/RobotoBold/RobotoBold8pt7b.h>
 
 
     /* Project setup:
@@ -110,10 +115,9 @@ Arduino_DataBus *bus = nullptr;
 Arduino_GFX *tft = nullptr;
 DisplayWX myDisplay;
 // Create global objects. Constructor is: xPos, yPos and indexScreen
-ToggleButton toggle1(105, 105, 0);
-ToggleButton toggle2(105, 165, 0);
-const uint8_t qtdToggleBtn = 2;
-ToggleButton *arrayTogglebtn[qtdToggleBtn] = {&toggle1, &toggle2};
+ToggleButton toggle1(70, 155, 0);
+ToggleButton toggle2(275, 155, 0);
+ToggleButton *widgets_ToggleButton[] = {&toggle1, &toggle2};
 
 const int pinLed1 = 16;
 const int pinLed2 = 21;
@@ -145,36 +149,40 @@ void loop(){
 
 }
 
-void screen0(){
-
-    myDisplay.setBackgroundColor(CFK_WHITE);
-    //This screen has a/an toggleButton
-    //This screen has a/an toggleButton
-    myDisplay.printText("Led 1", 160, 107, TL_DATUM, CFK_COLOR01, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    myDisplay.printText("Led 2", 160, 167, TL_DATUM, CFK_COLOR01, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
+void screen0() {
+    myDisplay.setBackgroundColor(CFK_GREY1);
+    tft->fillRoundRect(20, 85, 440, 198, 12, CFK_GREY2);
+    myDisplay.printText("LED 01", 122, 251, C_BASELINE, CFK_COLOR038, CFK_GREY2, &RobotoBold14pt7b, {79, 225, 86, 33}, true);
+    myDisplay.printText("LED 02", 327, 251, C_BASELINE, CFK_COLOR074, CFK_GREY2, &RobotoBold14pt7b, {284, 225, 86, 33}, true);
+    myDisplay.printText("LIGHT DESK", 24, 72, L_BASELINE, CFK_WHITE, CFK_GREY1, &RobotoBold20pt7b, {24, 35, 216, 47}, true);
+    myDisplay.printText("DISPLAYWX   /   WIDGET LAB", 24, 27, L_BASELINE, CFK_COLOR057, CFK_GREY1, &RobotoBold7pt7b, {24, 14, 184, 17}, true);
+    myDisplay.printText("TOGGLE / Independent LED channels", 24, 314, L_BASELINE, CFK_GREY10, CFK_GREY1, &RobotoBold7pt7b, {24, 301, 232, 17}, true);
+    tft->fillRoundRect(24, 76, 58, 4, 2, CFK_COLOR057);
+    myDisplay.printText("OUTPUT CHANNELS", 44, 121, L_BASELINE, CFK_GREY10, CFK_GREY2, &RobotoBold8pt7b, {44, 106, 149, 20}, true);
     myDisplay.drawWidgetsOnScreen(0);
 }
 
 // Configure each widgtes to be used
-void loadWidgets(){
-
-    ToggleButtonConfig configToggle0 = {
-            .callback = toggle1_cb,
-            .width = 41,
-            .height = 21,
-            .pressedColor = CFK_COLOR30
-        };
-    toggle1.setup(configToggle0);
-    ToggleButtonConfig configToggle1 = {
-            .callback = toggle2_cb,
-            .width = 41,
-            .height = 21,
-            .pressedColor = CFK_COLOR30
-        };
-    toggle2.setup(configToggle1);
-    myDisplay.setToggle(arrayTogglebtn,qtdToggleBtn);
-
-
+void loadWidgets() {
+    {
+        ToggleButtonConfig config{};
+        config.callback = toggle1_cb;
+        config.height = 50;
+        config.pressedColor = CFK_COLOR038;
+        config.width = 105;
+        toggle1.setup(config);
+    }
+    {
+        ToggleButtonConfig config{};
+        config.callback = toggle2_cb;
+        config.height = 50;
+        config.pressedColor = CFK_COLOR074;
+        config.width = 105;
+        toggle2.setup(config);
+    }
+    myDisplay.setToggle(widgets_ToggleButton, 2);
+    toggle1.setStatus(false, false);
+    toggle2.setStatus(false, false);
 }
 
 // This function is a callback of this element toggle1.

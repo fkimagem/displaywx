@@ -1,3 +1,4 @@
+// Visual layout regenerated with EDGEwx MCP; application logic preserved.
 /*
 
 --- English ---
@@ -55,6 +56,10 @@ desenhando os widgets daquela tela.
 // In DisplayWX/user_setup.h, enable DISP_DEFAULT and TOUCH_FT6336.
 // Enable only the FT6336 touch driver for this hardware configuration.
 #include <displaywx.h>
+#include <fonts/RobotoBold/RobotoBold20pt7b.h>
+#include <fonts/RobotoBold/RobotoBold7pt7b.h>
+#include <fonts/RobotoBold/RobotoBold50pt7b.h>
+#include <fonts/RobotoBold/RobotoBold10pt7b.h>
 
 
     /* Project setup:
@@ -106,10 +111,9 @@ Arduino_DataBus *bus = nullptr;
 Arduino_GFX *tft = nullptr;
 DisplayWX myDisplay;
 // Create global objects. Constructor is: xPos, yPos and indexScreen
-Image irightpng(435, 15, 0);
-Image ileftpng(10, 10, 1);
-const uint8_t qtdImagem = 2;
-Image *arrayImagem[qtdImagem] = {&irightpng, &ileftpng};
+Image irightpng(388, 225, 0);
+Image ileftpng(60, 225, 1);
+Image *widgets_Image[] = {&irightpng, &ileftpng};
 
 void setup(){
 
@@ -135,47 +139,54 @@ void loop(){
 
 }
 
-void screen0(){
-
-    myDisplay.setBackgroundColor(CFK_WHITE);
-    myDisplay.printText("Screen 0", 175, 22, TL_DATUM, CFK_COLOR01, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    //This screen has a/an imagem
+void screen0() {
+    myDisplay.setBackgroundColor(CFK_GREY1);
+    tft->fillRoundRect(20, 85, 440, 198, 12, CFK_GREY2);
+    myDisplay.printText("IMAGE NAVIGATION", 24, 72, L_BASELINE, CFK_WHITE, CFK_GREY1, &RobotoBold20pt7b, {24, 35, 360, 47}, true);
+    myDisplay.printText("DISPLAYWX   /   WIDGET LAB", 24, 27, L_BASELINE, CFK_COLOR057, CFK_GREY1, &RobotoBold7pt7b, {24, 14, 184, 17}, true);
+    myDisplay.printText("IMAGE / Touch the arrow to change screens", 24, 314, L_BASELINE, CFK_GREY10, CFK_GREY1, &RobotoBold7pt7b, {24, 301, 275, 17}, true);
+    tft->fillRoundRect(24, 76, 58, 4, 2, CFK_COLOR057);
+    myDisplay.printText("01", 240, 204, C_BASELINE, CFK_COLOR038, CFK_GREY2, &RobotoBold50pt7b, {184, 111, 113, 118}, true);
+    myDisplay.printText("NEXT SCREEN", 240, 259, C_BASELINE, CFK_WHITE, CFK_GREY2, &RobotoBold10pt7b, {175, 240, 130, 24}, true);
     myDisplay.drawWidgetsOnScreen(0);
 }
-void screen1(){
-
-    myDisplay.setBackgroundColor(CFK_WHITE);
-    myDisplay.printText("Screen 1", 175, 22, TL_DATUM, CFK_COLOR01, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    //This screen has a/an imagem
+void screen1() {
+    myDisplay.setBackgroundColor(CFK_GREY1);
+    tft->fillRoundRect(20, 85, 440, 198, 12, CFK_GREY2);
+    myDisplay.printText("IMAGE NAVIGATION / 02", 24, 72, L_BASELINE, CFK_WHITE, CFK_GREY1, &RobotoBold20pt7b, {24, 35, 439, 47}, true);
+    myDisplay.printText("DISPLAYWX   /   WIDGET LAB", 24, 27, L_BASELINE, CFK_COLOR038, CFK_GREY1, &RobotoBold7pt7b, {24, 14, 184, 17}, true);
+    myDisplay.printText("IMAGE / Touch the arrow to change screens", 24, 314, L_BASELINE, CFK_GREY10, CFK_GREY1, &RobotoBold7pt7b, {24, 301, 275, 17}, true);
+    tft->fillRoundRect(24, 76, 58, 4, 2, CFK_COLOR038);
+    myDisplay.printText("02", 240, 204, C_BASELINE, CFK_COLOR074, CFK_GREY2, &RobotoBold50pt7b, {184, 111, 113, 118}, true);
+    myDisplay.printText("FIRST SCREEN", 240, 259, C_BASELINE, CFK_WHITE, CFK_GREY2, &RobotoBold10pt7b, {173, 240, 134, 24}, true);
     myDisplay.drawWidgetsOnScreen(1);
 }
 
 // Configure each widgtes to be used
-void loadWidgets(){
-
-    ImageFromPixelsConfig configImage0 = {
-            .pixels = irightpngPixels,
-            .maskAlpha = irightpngMask,
-            .cb = irightpng_cb,
-            .angle = 0,
-            .width = irightpngW,
-            .height = irightpngH,
-            .backgroundColor = CFK_WHITE
-        };
-    irightpng.setupFromPixels(configImage0);
-    ImageFromPixelsConfig configImage1 = {
-            .pixels = ileftpngPixels,
-            .maskAlpha = ileftpngMask,
-            .cb = ileftpng_cb,
-            .angle = 0,
-            .width = ileftpngW,
-            .height = ileftpngH,
-            .backgroundColor = CFK_WHITE
-        };
-    ileftpng.setupFromPixels(configImage1);
-    myDisplay.setImage(arrayImagem,qtdImagem);
-
-
+void loadWidgets() {
+    {
+        ImageFromPixelsConfig config{};
+        config.angle = 0;
+        config.backgroundColor = CFK_GREY2;
+        config.cb = irightpng_cb;
+        config.height = w_1_RightpngH;
+        config.maskAlpha = w_1_RightpngMask;
+        config.pixels = w_1_RightpngPixels;
+        config.width = w_1_RightpngW;
+        irightpng.setupFromPixels(config);
+    }
+    {
+        ImageFromPixelsConfig config{};
+        config.angle = 0;
+        config.backgroundColor = CFK_GREY2;
+        config.cb = ileftpng_cb;
+        config.height = w_9_LeftpngH;
+        config.maskAlpha = w_9_LeftpngMask;
+        config.pixels = w_9_LeftpngPixels;
+        config.width = w_9_LeftpngW;
+        ileftpng.setupFromPixels(config);
+    }
+    myDisplay.setImage(widgets_Image, 2);
 }
 
 // This function is a callback of this element irightpng.

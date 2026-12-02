@@ -1,3 +1,4 @@
+// Visual layout regenerated with EDGEwx MCP; application logic preserved.
 /*
 
 --- English ---
@@ -117,6 +118,12 @@ Watts = Volts * Volts / Ohms
 #include <displaywx.h>
 #include <fonts/RobotoBold/RobotoBold10pt7b.h>
 #include <fonts/RobotoRegular/RobotoRegular10pt7b.h>
+#include <fonts/RobotoBold/RobotoBold15pt7b.h>
+#include <fonts/RobotoRegular/RobotoRegular9pt7b.h>
+#include <fonts/RobotoRegular/RobotoRegular8pt7b.h>
+#include <fonts/RobotoBold/RobotoBold9pt7b.h>
+#include <fonts/RobotoRegular/RobotoRegular11pt7b.h>
+#include <fonts/RobotoBold/RobotoBold7pt7b.h>
 
 
     /* Project setup:
@@ -175,34 +182,40 @@ Arduino_DataBus *bus = nullptr;
 Arduino_GFX *tft = nullptr;
 DisplayWX myDisplay;
 // Create global objects. Constructor is: xPos, yPos and indexScreen
-Label txtresult(245, 275, 0);
-const uint8_t qtdLabel = 1;
-Label *arrayLabel[qtdLabel] = {&txtresult};
-NumberBox inputvolts(15, 150, 0);
-NumberBox inputohms(135, 150, 0);
-NumberBox inputamps(255, 150, 0);
-NumberBox inputwatts(370, 150, 0);
-const uint8_t qtdNumberbox = 4;
-NumberBox *arrayNumberbox[qtdNumberbox] = {&inputvolts, &inputohms, &inputamps, &inputwatts};
+NumberBox inputvolts(35, 173, 0);
+NumberBox inputohms(145, 173, 0);
+NumberBox inputamps(255, 173, 0);
+NumberBox inputwatts(365, 173, 0);
+TextButton btnvolts(35, 214, 0);
+TextButton btnohms(145, 214, 0);
+TextButton btnamps(255, 214, 0);
+TextButton btnwatts(365, 214, 0);
+Label txtresult(240, 275, 0);
+RadioGroup grupo1(0);
+RadioGroup grupo2(0);
+static const radio_t grupo1_buttons[] = {
+    {uint16_t(85), uint16_t(101), CFK_COLOR038, 1},
+    {uint16_t(195), uint16_t(101), CFK_COLOR038, 2},
+    {uint16_t(305), uint16_t(101), CFK_COLOR038, 3},
+    {uint16_t(415), uint16_t(101), CFK_COLOR038, 4}
+};
+static const radio_t grupo2_buttons[] = {
+    {uint16_t(85), uint16_t(136), CFK_COLOR074, 1},
+    {uint16_t(195), uint16_t(136), CFK_COLOR074, 2},
+    {uint16_t(305), uint16_t(136), CFK_COLOR074, 3},
+    {uint16_t(415), uint16_t(136), CFK_COLOR074, 4}
+};
+Label *widgets_Label[] = {&txtresult};
+NumberBox *widgets_NumberBox[] = {&inputvolts, &inputohms, &inputamps, &inputwatts};
+RadioGroup *widgets_RadioGroup[] = {&grupo1, &grupo2};
+TextButton *widgets_TextButton[] = {&btnvolts, &btnohms, &btnamps, &btnwatts};
+
 float voltsValue = 1; // Global variable that stores the value of the widget inputvolts
 float resistenceValue = 1; // Global variable that stores the value of the widget inputohms
 float ampsValue = 1; // Global variable that stores the value of the widget inputamps
 float wattsValue = 1; // Global variable that stores the value of the widget inputwatts
-RadioGroup grupo1(0);
-RadioGroup grupo2(0);
-const uint8_t qtdRadioGroup = 2;
-RadioGroup *arrayRadio[qtdRadioGroup] = {&grupo1, &grupo2};
-radio_t radiosOfGroup_grupo1[4] = {{65, 80, CFK_GREY1, 1},{185, 80, CFK_GREY1, 2},{300, 80, CFK_GREY1, 3},{420, 80, CFK_GREY1, 4}};
 uint16_t radiog1 = 1; // Global variable that stores the value of the widget grupo1
-radio_t radiosOfGroup_grupo2[4] = {{65, 120, CFK_GREY1, 1},{185, 120, CFK_GREY1, 2},{300, 120, CFK_GREY1, 3},{420, 120, CFK_GREY1, 4}};
 uint16_t radiog2 = 1; // Global variable that stores the value of the widget grupo2
-TextButton btnvolts(20, 205, 0);
-TextButton btnohms(145, 205, 0);
-TextButton btnamps(265, 205, 0);
-TextButton btnwatts(380, 205, 0);
-const uint8_t qtdTextButton = 4;
-TextButton *arrayTextButton[qtdTextButton] = {&btnvolts, &btnohms, &btnamps, &btnwatts};
-
 void setup(){
 
     Serial.begin(115200);
@@ -237,197 +250,190 @@ void loop(){
     delay(2000);
 }
 
-void screen0(){
-
-    myDisplay.setBackgroundColor(CFK_WHITE);
-    tft->fillRect(5, 100, 466, 35, CFK_GREY11);
-    tft->drawRect(5, 100, 466, 35, CFK_BLACK);
-    tft->fillRect(5, 60, 466, 35, CFK_GREY11);
-    tft->drawRect(5, 60, 466, 35, CFK_BLACK);
-    myDisplay.printText("Calc VRIW", 205, 12, TL_DATUM, CFK_COLOR01, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    //This screen has a/an caixaNumero
-    //This screen has a/an caixaNumero
-    //This screen has a/an caixaNumero
-    //This screen has a/an caixaNumero
-    myDisplay.printText("V", 60, 37, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    myDisplay.printText("R", 180, 37, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    myDisplay.printText("I", 300, 37, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    myDisplay.printText("W", 410, 37, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    //This screen has a/an textButton
-    //This screen has a/an textButton
-    //This screen has a/an textButton
-    //This screen has a/an textButton
-    //This screen has a/an label
-    //This screen has a/an radiobutton
-    //This screen has a/an radiobutton
-    //This screen has a/an radiobutton
-    //This screen has a/an radiobutton
-    //This screen has a/an radiobutton
-    //This screen has a/an radiobutton
-    //This screen has a/an radiobutton
-    //This screen has a/an radiobutton
-    myDisplay.printText("A", 15, 67, TL_DATUM, CFK_BLACK, CFK_GREY11, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    myDisplay.printText("B", 15, 107, TL_DATUM, CFK_BLACK, CFK_GREY11, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
+void screen0() {
+    myDisplay.setBackgroundColor(CFK_GREY1);
+    tft->fillRoundRect(20, 85, 440, 198, 12, CFK_GREY2);
+    tft->fillRoundRect(20, 85, 440, 32, 12, CFK_GREY2);
+    tft->fillRoundRect(20, 120, 440, 32, 12, CFK_GREY2);
+    myDisplay.printText("POWER CALCULATOR", 24, 58, L_BASELINE, CFK_WHITE, CFK_GREY1, &RobotoBold15pt7b, {24, 30, 288, 35}, true);
+    myDisplay.printText("V", 85, 81, C_BASELINE, CFK_COLOR038, CFK_GREY1, &RobotoRegular8pt7b, {80, 66, 11, 20}, true);
+    myDisplay.printText("R", 195, 81, C_BASELINE, CFK_COLOR074, CFK_GREY1, &RobotoRegular8pt7b, {190, 66, 10, 20}, true);
+    myDisplay.printText("I", 305, 81, C_BASELINE, CFK_COLOR014, CFK_GREY1, &RobotoRegular8pt7b, {303, 66, 5, 20}, true);
+    myDisplay.printText("W", 415, 81, C_BASELINE, CFK_COLOR057, CFK_GREY1, &RobotoRegular8pt7b, {408, 66, 15, 20}, true);
+    myDisplay.printText("A", 30, 109, L_BASELINE, CFK_WHITE, CFK_GREY2, &RobotoRegular9pt7b, {30, 92, 12, 22}, true);
+    myDisplay.printText("B", 30, 144, L_BASELINE, CFK_WHITE, CFK_GREY2, &RobotoRegular9pt7b, {30, 127, 12, 22}, true);
+    myDisplay.printText("DISPLAYWX   /   WIDGET LAB", 24, 27, L_BASELINE, CFK_COLOR038, CFK_GREY1, &RobotoBold7pt7b, {24, 14, 184, 17}, true);
+    myDisplay.printText("NUMBERBOX + RADIO / Select two known values", 24, 314, L_BASELINE, CFK_GREY10, CFK_GREY1, &RobotoBold7pt7b, {24, 301, 308, 17}, true);
+    tft->fillRoundRect(24, 65, 32, 4, 2, CFK_COLOR038);
     myDisplay.drawWidgetsOnScreen(0);
 }
 
 // Configure each widgtes to be used
-void loadWidgets(){
-
-    LabelConfig configLabel0 = {
-            .text = "-----",
-            .prefix = "Result: ",
-            .suffix = "",
-            .fontFamily = &RobotoRegular10pt7b,
-            .datum = C_BASELINE,
-            .fontColor = CFK_BLACK,
-            .backgroundColor = CFK_WHITE,
-            .textMetrics = &edgewx_text_RobotoRegular10,
-            .backgroundDatum = TC_DATUM,
-            .backgroundAnchorX = 245.0f,
-            .backgroundAnchorY = 275.0f,
-            .fillBackground = true
-        };
-    txtresult.setup(configLabel0);
-    myDisplay.setLabel(arrayLabel,qtdLabel);
-
-
-    Numpad::m_backgroundColor = CFK_GREY3;
-    Numpad::m_letterColor = CFK_BLACK;
-    Numpad::m_keyColor = CFK_GREY13;
-
-
-    NumberBoxConfig configNumberBox0 = {
-            .funcPtr = screen0,
-            .callback = inputvolts_cb,
-            .font = &RobotoRegular10pt7b,
-            .startValue = voltsValue,
-            .width = 101,
-            .height = 25,
-            .letterColor = CFK_GREY1,
-            .backgroundColor = CFK_WHITE,
-            .minValue = -1e9,
-            .maxValue = 1e9,
-            .decimalPlaces = 2
-        };
-    inputvolts.setup(configNumberBox0);
-    NumberBoxConfig configNumberBox1 = {
-            .funcPtr = screen0,
-            .callback = inputohms_cb,
-            .font = &RobotoRegular10pt7b,
-            .startValue = resistenceValue,
-            .width = 103,
-            .height = 25,
-            .letterColor = CFK_GREY1,
-            .backgroundColor = CFK_WHITE,
-            .minValue = -1e9,
-            .maxValue = 1e9,
-            .decimalPlaces = 2
-        };
-    inputohms.setup(configNumberBox1);
-    NumberBoxConfig configNumberBox2 = {
-            .funcPtr = screen0,
-            .callback = inputamps_cb,
-            .font = &RobotoRegular10pt7b,
-            .startValue = ampsValue,
-            .width = 103,
-            .height = 25,
-            .letterColor = CFK_GREY1,
-            .backgroundColor = CFK_WHITE,
-            .minValue = -1e9,
-            .maxValue = 1e9,
-            .decimalPlaces = 2
-        };
-    inputamps.setup(configNumberBox2);
-    NumberBoxConfig configNumberBox3 = {
-            .funcPtr = screen0,
-            .callback = inputwatts_cb,
-            .font = &RobotoRegular10pt7b,
-            .startValue = wattsValue,
-            .width = 103,
-            .height = 25,
-            .letterColor = CFK_GREY1,
-            .backgroundColor = CFK_WHITE,
-            .minValue = -1e9,
-            .maxValue = 1e9,
-            .decimalPlaces = 2
-        };
-    inputwatts.setup(configNumberBox3);
-    myDisplay.setNumberbox(arrayNumberbox,qtdNumberbox);
-
-
-    RadioGroupConfig configRadioGroup0 = {
-            .buttons = radiosOfGroup_grupo1,
-            .callback = callbackOfGroup_grupo1,
-            .radius = 12,
-            .group = 1,
-            .amount = 4,
-            .defaultClickedId = 1
-        };
-    grupo1.setup(configRadioGroup0);
-    RadioGroupConfig configRadioGroup1 = {
-            .buttons = radiosOfGroup_grupo2,
-            .callback = callbackOfGroup_grupo2,
-            .radius = 12,
-            .group = 2,
-            .amount = 4,
-            .defaultClickedId = 1
-        };
-    grupo2.setup(configRadioGroup1);
-    myDisplay.setRadioGroup(arrayRadio,qtdRadioGroup);
-
-
-    TextButtonConfig configTextButton0 = {
-            .text = "Calc V",
-            .callback = btnvolts_cb,
-            .fontFamily = &RobotoBold10pt7b,
-            .width = 87,
-            .height = 34,
-            .radius = 10,
-            .backgroundColor = CFK_COLOR14,
-            .textColor = CFK_BLACK
-        };
-
-    btnvolts.setup(configTextButton0);
-    TextButtonConfig configTextButton1 = {
-            .text = "Calc R",
-            .callback = btnohms_cb,
-            .fontFamily = &RobotoBold10pt7b,
-            .width = 87,
-            .height = 34,
-            .radius = 10,
-            .backgroundColor = CFK_COLOR14,
-            .textColor = CFK_BLACK
-        };
-
-    btnohms.setup(configTextButton1);
-    TextButtonConfig configTextButton2 = {
-            .text = "Calc I",
-            .callback = btnamps_cb,
-            .fontFamily = &RobotoBold10pt7b,
-            .width = 87,
-            .height = 34,
-            .radius = 10,
-            .backgroundColor = CFK_COLOR14,
-            .textColor = CFK_BLACK
-        };
-
-    btnamps.setup(configTextButton2);
-    TextButtonConfig configTextButton3 = {
-            .text = "Calc W",
-            .callback = btnwatts_cb,
-            .fontFamily = &RobotoBold10pt7b,
-            .width = 87,
-            .height = 34,
-            .radius = 10,
-            .backgroundColor = CFK_COLOR14,
-            .textColor = CFK_BLACK
-        };
-
-    btnwatts.setup(configTextButton3);
-    myDisplay.setTextButton(arrayTextButton,qtdTextButton);
-
-
+void loadWidgets() {
+    {
+        NumberBoxConfig config{};
+        config.backgroundColor = CFK_GREY3;
+        config.callback = inputvolts_cb;
+        config.decimalPlaces = 2;
+        config.font = &RobotoRegular9pt7b;
+        config.funcPtr = screen0;
+        config.height = 24;
+        config.letterColor = CFK_WHITE;
+        config.maxValue = 1234.56;
+        config.minValue = 0;
+        config.startValue = 1234.56;
+        config.width = 95;
+        config.startValue = voltsValue;
+        config.minValue = -1e9;
+        config.maxValue = 1e9;
+        inputvolts.setup(config);
+    }
+    {
+        NumberBoxConfig config{};
+        config.backgroundColor = CFK_GREY3;
+        config.callback = inputohms_cb;
+        config.decimalPlaces = 2;
+        config.font = &RobotoRegular9pt7b;
+        config.funcPtr = screen0;
+        config.height = 24;
+        config.letterColor = CFK_WHITE;
+        config.maxValue = 1234.56;
+        config.minValue = 0;
+        config.startValue = 1234.56;
+        config.width = 95;
+        config.startValue = resistenceValue;
+        config.minValue = -1e9;
+        config.maxValue = 1e9;
+        inputohms.setup(config);
+    }
+    {
+        NumberBoxConfig config{};
+        config.backgroundColor = CFK_GREY3;
+        config.callback = inputamps_cb;
+        config.decimalPlaces = 2;
+        config.font = &RobotoRegular9pt7b;
+        config.funcPtr = screen0;
+        config.height = 24;
+        config.letterColor = CFK_WHITE;
+        config.maxValue = 1234.56;
+        config.minValue = 0;
+        config.startValue = 1234.56;
+        config.width = 95;
+        config.startValue = ampsValue;
+        config.minValue = -1e9;
+        config.maxValue = 1e9;
+        inputamps.setup(config);
+    }
+    {
+        NumberBoxConfig config{};
+        config.backgroundColor = CFK_GREY3;
+        config.callback = inputwatts_cb;
+        config.decimalPlaces = 2;
+        config.font = &RobotoRegular9pt7b;
+        config.funcPtr = screen0;
+        config.height = 24;
+        config.letterColor = CFK_WHITE;
+        config.maxValue = 1234.56;
+        config.minValue = 0;
+        config.startValue = 1234.56;
+        config.width = 95;
+        config.startValue = wattsValue;
+        config.minValue = -1e9;
+        config.maxValue = 1e9;
+        inputwatts.setup(config);
+    }
+    {
+        TextButtonConfig config{};
+        config.backgroundColor = CFK_COLOR038;
+        config.callback = btnvolts_cb;
+        config.fontFamily = &RobotoBold9pt7b;
+        config.height = 32;
+        config.radius = 10;
+        config.text = "Calc V";
+        config.textColor = CFK_GREY1;
+        config.width = 95;
+        btnvolts.setup(config);
+    }
+    {
+        TextButtonConfig config{};
+        config.backgroundColor = CFK_COLOR074;
+        config.callback = btnohms_cb;
+        config.fontFamily = &RobotoBold9pt7b;
+        config.height = 32;
+        config.radius = 10;
+        config.text = "Calc R";
+        config.textColor = CFK_GREY1;
+        config.width = 95;
+        btnohms.setup(config);
+    }
+    {
+        TextButtonConfig config{};
+        config.backgroundColor = CFK_COLOR014;
+        config.callback = btnamps_cb;
+        config.fontFamily = &RobotoBold9pt7b;
+        config.height = 32;
+        config.radius = 10;
+        config.text = "Calc I";
+        config.textColor = CFK_GREY1;
+        config.width = 95;
+        btnamps.setup(config);
+    }
+    {
+        TextButtonConfig config{};
+        config.backgroundColor = CFK_COLOR057;
+        config.callback = btnwatts_cb;
+        config.fontFamily = &RobotoBold9pt7b;
+        config.height = 32;
+        config.radius = 10;
+        config.text = "Calc W";
+        config.textColor = CFK_GREY1;
+        config.width = 95;
+        btnwatts.setup(config);
+    }
+    {
+        LabelConfig config{};
+        config.backgroundAnchorX = 240.000000f;
+        config.backgroundAnchorY = 254.000000f;
+        config.backgroundColor = CFK_GREY2;
+        config.backgroundDatum = TC_DATUM;
+        config.datum = C_BASELINE;
+        config.fillBackground = true;
+        config.fontColor = CFK_COLOR038;
+        config.fontFamily = &RobotoRegular11pt7b;
+        config.prefix = "";
+        config.suffix = "";
+        config.text = "Select two values";
+        config.textMetrics = &edgewx_text_RobotoRegular11;
+        txtresult.setup(config);
+        txtresult.setSuffix("");
+        txtresult.setPrefix("Result: ");
+    }
+    {
+        RadioGroupConfig config{};
+        config.amount = 4;
+        config.buttons = grupo1_buttons;
+        config.callback = callbackOfGroup_grupo1;
+        config.defaultClickedId = 1;
+        config.group = 1;
+        config.radius = 12;
+        config.defaultClickedId = 1;
+        grupo1.setup(config);
+    }
+    {
+        RadioGroupConfig config{};
+        config.amount = 4;
+        config.buttons = grupo2_buttons;
+        config.callback = callbackOfGroup_grupo2;
+        config.defaultClickedId = 4;
+        config.group = 2;
+        config.radius = 12;
+        config.defaultClickedId = 1;
+        grupo2.setup(config);
+    }
+    myDisplay.setLabel(widgets_Label, 1);
+    myDisplay.setNumberbox(widgets_NumberBox, 4);
+    myDisplay.setRadioGroup(widgets_RadioGroup, 2);
+    myDisplay.setTextButton(widgets_TextButton, 4);
 }
 
 void calculateVolts(){

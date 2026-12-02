@@ -1,3 +1,4 @@
+// Visual layout regenerated with EDGEwx MCP; application logic preserved.
 /*
 
 --- English ---
@@ -54,6 +55,9 @@ vazio; a tela é desenhada em screen0 com fundo branco e drawWidgetsOnScreen(0).
 // In DisplayWX/user_setup.h, enable DISP_DEFAULT and TOUCH_FT6336.
 // Enable only the FT6336 touch driver for this hardware configuration.
 #include <displaywx.h>
+#include <fonts/RobotoBold/RobotoBold20pt7b.h>
+#include <fonts/RobotoRegular/RobotoRegular10pt7b.h>
+#include <fonts/RobotoBold/RobotoBold7pt7b.h>
 
 
     /* Project setup:
@@ -106,10 +110,16 @@ DisplayWX myDisplay;
 // Create global objects. Constructor is: xPos, yPos and indexScreen
 RadioGroup grupo1(0);
 RadioGroup grupo2(0);
-const uint8_t qtdRadioGroup = 2;
-RadioGroup *arrayRadio[qtdRadioGroup] = {&grupo1, &grupo2};
-radio_t radiosOfGroup_grupo1[3] = {{65, 130, CFK_COLOR30, 1},{65, 170, CFK_COLOR30, 2},{65, 215, CFK_COLOR30, 3}};
-radio_t radiosOfGroup_grupo2[2] = {{290, 130, CFK_COLOR30, 1},{290, 175, CFK_COLOR30, 2}};
+static const radio_t grupo1_buttons[] = {
+    {uint16_t(85), uint16_t(159), CFK_COLOR038, 1},
+    {uint16_t(85), uint16_t(196), CFK_COLOR038, 2},
+    {uint16_t(85), uint16_t(232), CFK_COLOR038, 3}
+};
+static const radio_t grupo2_buttons[] = {
+    {uint16_t(300), uint16_t(159), CFK_COLOR074, 1},
+    {uint16_t(300), uint16_t(192), CFK_COLOR074, 2}
+};
+RadioGroup *widgets_RadioGroup[] = {&grupo1, &grupo2};
 
 const int pinLed1 = 16;
 const int pinLed2 = 21;
@@ -176,49 +186,48 @@ void loop(){
 
 }
 
-void screen0(){
-
-    myDisplay.setBackgroundColor(CFK_WHITE);
-    myDisplay.printText("Frequence pulse", 145, 27, TL_DATUM, CFK_COLOR04, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    //This screen has a/an radiobutton
-    //This screen has a/an radiobutton
-    //This screen has a/an radiobutton
-    myDisplay.printText("Fast", 85, 122, TL_DATUM, CFK_COLOR01, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    myDisplay.printText("Slow", 85, 162, TL_DATUM, CFK_COLOR01, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    myDisplay.printText("Super Slow", 85, 202, TL_DATUM, CFK_COLOR01, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    myDisplay.printText("LED 1", 90, 82, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    myDisplay.printText("LED 2", 305, 82, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    //This screen has a/an radiobutton
-    //This screen has a/an radiobutton
-    myDisplay.printText("Fast", 310, 122, TL_DATUM, CFK_COLOR01, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    myDisplay.printText("Slow", 310, 167, TL_DATUM, CFK_COLOR01, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
+void screen0() {
+    myDisplay.setBackgroundColor(CFK_GREY1);
+    tft->fillRoundRect(20, 85, 440, 198, 12, CFK_GREY2);
+    myDisplay.printText("PULSE LAB", 24, 72, L_BASELINE, CFK_WHITE, CFK_GREY1, &RobotoBold20pt7b, {24, 35, 201, 47}, true);
+    myDisplay.printText("Fast", 116, 167, L_BASELINE, CFK_WHITE, CFK_GREY2, &RobotoRegular10pt7b, {116, 148, 39, 24}, true);
+    myDisplay.printText("Slow", 116, 203, L_BASELINE, CFK_WHITE, CFK_GREY2, &RobotoRegular10pt7b, {116, 184, 44, 24}, true);
+    myDisplay.printText("Super Slow", 116, 240, L_BASELINE, CFK_WHITE, CFK_GREY2, &RobotoRegular10pt7b, {116, 221, 100, 24}, true);
+    myDisplay.printText("LED 1", 100, 125, L_BASELINE, CFK_COLOR014, CFK_GREY2, &RobotoRegular10pt7b, {100, 106, 52, 24}, true);
+    myDisplay.printText("LED 2", 315, 125, L_BASELINE, CFK_COLOR014, CFK_GREY2, &RobotoRegular10pt7b, {315, 106, 52, 24}, true);
+    myDisplay.printText("Fast", 332, 167, L_BASELINE, CFK_WHITE, CFK_GREY2, &RobotoRegular10pt7b, {332, 148, 39, 24}, true);
+    myDisplay.printText("Slow", 332, 200, L_BASELINE, CFK_WHITE, CFK_GREY2, &RobotoRegular10pt7b, {332, 181, 44, 24}, true);
+    myDisplay.printText("DISPLAYWX   /   WIDGET LAB", 24, 27, L_BASELINE, CFK_COLOR014, CFK_GREY1, &RobotoBold7pt7b, {24, 14, 184, 17}, true);
+    myDisplay.printText("RADIOGROUP / Choose the LED pulse rate", 24, 314, L_BASELINE, CFK_GREY10, CFK_GREY1, &RobotoBold7pt7b, {24, 301, 265, 17}, true);
+    tft->fillRoundRect(24, 76, 58, 4, 2, CFK_COLOR014);
     myDisplay.drawWidgetsOnScreen(0);
 }
 
 // Configure each widgtes to be used
-void loadWidgets(){
-
-    RadioGroupConfig configRadioGroup0 = {
-            .buttons = radiosOfGroup_grupo1,
-            .callback = callbackOfGroup_grupo1,
-            .radius = 12,
-            .group = 1,
-            .amount = 3,
-            .defaultClickedId = 1
-        };
-    grupo1.setup(configRadioGroup0);
-    RadioGroupConfig configRadioGroup1 = {
-            .buttons = radiosOfGroup_grupo2,
-            .callback = callbackOfGroup_grupo2,
-            .radius = 12,
-            .group = 2,
-            .amount = 2,
-            .defaultClickedId = 1
-        };
-    grupo2.setup(configRadioGroup1);
-    myDisplay.setRadioGroup(arrayRadio,qtdRadioGroup);
-
-
+void loadWidgets() {
+    {
+        RadioGroupConfig config{};
+        config.amount = 3;
+        config.buttons = grupo1_buttons;
+        config.callback = callbackOfGroup_grupo1;
+        config.defaultClickedId = 1;
+        config.group = 1;
+        config.radius = 16;
+        config.defaultClickedId = 1;
+        grupo1.setup(config);
+    }
+    {
+        RadioGroupConfig config{};
+        config.amount = 2;
+        config.buttons = grupo2_buttons;
+        config.callback = callbackOfGroup_grupo2;
+        config.defaultClickedId = 1;
+        config.group = 2;
+        config.radius = 16;
+        config.defaultClickedId = 1;
+        grupo2.setup(config);
+    }
+    myDisplay.setRadioGroup(widgets_RadioGroup, 2);
 }
 
 // This function is a callback of radio buttons of group 1.

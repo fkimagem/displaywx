@@ -1,3 +1,4 @@
+// Visual layout regenerated with EDGEwx MCP; application logic preserved.
 /*
 
 --- English ---
@@ -53,6 +54,10 @@ ação é disparada pelo toque e tratada nas callbacks; o loop principal fica va
 // In DisplayWX/user_setup.h, enable DISP_DEFAULT and TOUCH_FT6336.
 // Enable only the FT6336 touch driver for this hardware configuration.
 #include <displaywx.h>
+#include <fonts/RobotoBold/RobotoBold12pt7b.h>
+#include <fonts/RobotoBold/RobotoBold20pt7b.h>
+#include <fonts/RobotoBold/RobotoBold7pt7b.h>
+#include <fonts/RobotoBold/RobotoBold8pt7b.h>
 
 
     /* Project setup:
@@ -105,13 +110,11 @@ Arduino_DataBus *bus = nullptr;
 Arduino_GFX *tft = nullptr;
 DisplayWX myDisplay;
 // Create global objects. Constructor is: xPos, yPos and indexScreen
-CircleButton btnm0(146, 115, 0);
-CircleButton btnm1(231, 115, 0);
-CircleButton btnm2(316, 115, 0);
-CircleButton btnenable(145, 215, 0);
-const uint8_t qtdCircleBtn = 4;
-CircleButton *arrayCirclebtn[qtdCircleBtn] = {&btnm0, &btnm1, &btnm2, &btnenable};
-
+CircleButton btnm0(85, 171, 0);
+CircleButton btnm1(188, 171, 0);
+CircleButton btnm2(291, 171, 0);
+CircleButton btnenable(394, 171, 0);
+CircleButton *widgets_CircleButton[] = {&btnm0, &btnm1, &btnm2, &btnenable};
 
 const int pinM0 = 16;
 const int pinM1 = 4;
@@ -172,54 +175,60 @@ void loop(){
 
 }
 
-void screen0(){
-
-    myDisplay.setBackgroundColor(CFK_WHITE);
-    //This screen has a/an circleButton
-    //This screen has a/an circleButton
-    //This screen has a/an circleButton
-    myDisplay.printText("M0", 131, 52, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    myDisplay.printText("M1", 221, 52, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    myDisplay.printText("M2", 306, 52, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    //This screen has a/an circleButton
-    myDisplay.printText("Enable", 115, 262, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
+void screen0() {
+    myDisplay.setBackgroundColor(CFK_GREY1);
+    tft->fillRoundRect(20, 85, 440, 198, 12, CFK_GREY2);
+    myDisplay.printText("M0", 85, 249, C_BASELINE, CFK_COLOR038, CFK_GREY2, &RobotoBold12pt7b, {68, 226, 35, 29}, true);
+    myDisplay.printText("M1", 188, 249, C_BASELINE, CFK_COLOR074, CFK_GREY2, &RobotoBold12pt7b, {171, 226, 35, 29}, true);
+    myDisplay.printText("M2", 291, 249, C_BASELINE, CFK_COLOR014, CFK_GREY2, &RobotoBold12pt7b, {274, 226, 35, 29}, true);
+    myDisplay.printText("Enable", 394, 249, C_BASELINE, CFK_COLOR057, CFK_GREY2, &RobotoBold12pt7b, {358, 226, 73, 29}, true);
+    myDisplay.printText("MOTION LAB", 24, 72, L_BASELINE, CFK_WHITE, CFK_GREY1, &RobotoBold20pt7b, {24, 35, 232, 47}, true);
+    myDisplay.printText("DISPLAYWX   /   WIDGET LAB", 24, 27, L_BASELINE, CFK_COLOR038, CFK_GREY1, &RobotoBold7pt7b, {24, 14, 184, 17}, true);
+    myDisplay.printText("CIRCLEBUTTON / Microstep mode and enable", 24, 314, L_BASELINE, CFK_GREY10, CFK_GREY1, &RobotoBold7pt7b, {24, 301, 289, 17}, true);
+    tft->fillRoundRect(24, 76, 58, 4, 2, CFK_COLOR038);
+    tft->fillRoundRect(61, 254, 48, 4, 2, CFK_COLOR038);
+    tft->fillRoundRect(164, 254, 48, 4, 2, CFK_COLOR074);
+    tft->fillRoundRect(267, 254, 48, 4, 2, CFK_COLOR014);
+    tft->fillRoundRect(370, 254, 48, 4, 2, CFK_COLOR057);
+    myDisplay.printText("MICROSTEP CONFIGURATION", 44, 121, L_BASELINE, CFK_GREY10, CFK_GREY2, &RobotoBold8pt7b, {44, 106, 218, 20}, true);
     myDisplay.drawWidgetsOnScreen(0);
 }
 
 // Configure each widgtes to be used
-void loadWidgets(){
-
-    CircleButtonConfig configCircleButton0 = {
-            .callback = btnm0_cb,
-            .radius = 31,
-            .pressedColor = CFK_COLOR08
-        };
-
-    btnm0.setup(configCircleButton0);
-    CircleButtonConfig configCircleButton1 = {
-            .callback = btnm1_cb,
-            .radius = 31,
-            .pressedColor = CFK_COLOR08
-        };
-
-    btnm1.setup(configCircleButton1);
-    CircleButtonConfig configCircleButton2 = {
-            .callback = btnm2_cb,
-            .radius = 31,
-            .pressedColor = CFK_COLOR08
-        };
-
-    btnm2.setup(configCircleButton2);
-    CircleButtonConfig configCircleButton3 = {
-            .callback = btnenable_cb,
-            .radius = 31,
-            .pressedColor = CFK_COLOR05
-        };
-
-    btnenable.setup(configCircleButton3);
-    myDisplay.setCircleButton(arrayCirclebtn,qtdCircleBtn);
-
-
+void loadWidgets() {
+    {
+        CircleButtonConfig config{};
+        config.callback = btnm0_cb;
+        config.pressedColor = CFK_COLOR038;
+        config.radius = 33;
+        btnm0.setup(config);
+    }
+    {
+        CircleButtonConfig config{};
+        config.callback = btnm1_cb;
+        config.pressedColor = CFK_COLOR074;
+        config.radius = 33;
+        btnm1.setup(config);
+    }
+    {
+        CircleButtonConfig config{};
+        config.callback = btnm2_cb;
+        config.pressedColor = CFK_COLOR014;
+        config.radius = 33;
+        btnm2.setup(config);
+    }
+    {
+        CircleButtonConfig config{};
+        config.callback = btnenable_cb;
+        config.pressedColor = CFK_COLOR057;
+        config.radius = 33;
+        btnenable.setup(config);
+    }
+    myDisplay.setCircleButton(widgets_CircleButton, 4);
+    btnm0.setStatus(false);
+    btnm1.setStatus(true);
+    btnm2.setStatus(true);
+    btnenable.setStatus(true);
 }
 
 // This function is a callback of this element btnm0.

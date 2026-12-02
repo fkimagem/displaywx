@@ -1,0 +1,99 @@
+/*
+ * EDGEwx display example / exemplo de tela
+ * Device ID: 4
+ * Placa: TFT GC9A01
+ * Chip: ESP32
+ * Display: GC9A01
+ * Tela efetiva: 240 x 240; rotacao: 0 graus
+ * Touch: None
+ * Camera: None
+ * Barramento: SPI hardware
+ * SPI: Conforme inicializacao gerada
+ *
+ * Antes de compilar no seu ESP32:
+ * 1. Selecione a placa/chip indicado e confira as ligacoes abaixo.
+ * 2. Guarde uma copia do user_setup.h atual da biblioteca displaywx.
+ * 3. Aplique o user_setup.h desta pasta na raiz da biblioteca displaywx.
+ *    A biblioteca le seu proprio user_setup.h; a copia no sketch nao e aplicada automaticamente.
+ * 4. Consulte relatorio-divergencias.md na raiz examples/edgewx.
+ * Este exemplo foi gerado pelo MCP; nao foi compilado, carregado ou testado em hardware nesta entrega.
+ *
+ * Pinos configurados no projeto:
+ * Cartao SD: desativado neste exemplo; os sinais SD_ abaixo nao sao inicializados.
+ * DISP_MOSI = 23
+ * DISP_MISO = -1
+ * DISP_SCLK = 18
+ * DISP_CS = 5
+ * DISP_DC = 2
+ * DISP_RST = 4
+ * SD_MISO = -1
+ * SD_MOSI = -1
+ * SD_SCLK = -1
+ * SD_CS = -1
+ */
+
+#include <SPI.h>
+#include <Arduino_GFX_Library.h>
+#include <displaywx.h>
+#include <fonts/RobotoBold/RobotoBold6pt7b.h>
+#include <fonts/RobotoBold/RobotoBold12pt7b.h>
+#include <fonts/RobotoBold/RobotoBold8pt7b.h>
+#include <fonts/RobotoBold/RobotoBold4pt7b.h>
+
+#define FORMAT_SPIFFS_IF_FAILED false
+const int DISPLAY_W = 240;
+const int DISPLAY_H = 240;
+const int DISP_FREQUENCY = 27000000;
+const int DISP_MOSI = 23;
+const int DISP_MISO = -1;
+const int DISP_SCLK = 18;
+const int DISP_CS = 5;
+const int DISP_DC = 2;
+const int DISP_RST = 4;
+const uint8_t rotationScreen = 0;
+const bool isIPS = true;
+
+void loadWidgets();
+void DisplayLab();
+
+SPIClass spiPrimary(HSPI);
+Arduino_DataBus *bus = nullptr;
+Arduino_GFX *tft = nullptr;
+DisplayWX myDisplay;
+
+void setup() {
+    Serial.begin(115200);
+    spiPrimary.begin(DISP_SCLK, DISP_MISO, DISP_MOSI);
+    bus = new Arduino_HWSPI(DISP_DC, DISP_CS, DISP_SCLK, DISP_MOSI, DISP_MISO, &spiPrimary);
+    tft = new Arduino_GC9A01(bus, DISP_RST, rotationScreen, isIPS);
+    tft->begin(DISP_FREQUENCY);
+    myDisplay.setDrawObject(tft);
+    loadWidgets();
+    myDisplay.loadScreen(DisplayLab);
+    myDisplay.createTask(false, 3);
+}
+
+void loop() {
+    delay(100);
+}
+
+void DisplayLab() {
+    myDisplay.setBackgroundColor(CFK_GREY1);
+    myDisplay.printText("EDGEWX / DISPLAY", 120, 45, C_BASELINE, CFK_COLOR038, CFK_GREY1, &RobotoBold6pt7b, {67, 34, 106, 15}, true);
+    myDisplay.printText("GC9A01", 120, 72, C_BASELINE, CFK_WHITE, CFK_GREY1, &RobotoBold12pt7b, {75, 49, 90, 29}, true);
+    tft->fillCircle(90, 118, 39, CFK_COLOR074);
+    tft->fillCircle(150, 118, 39, CFK_COLOR038);
+    tft->fillCircle(120, 139, 28, CFK_COLOR014);
+    tft->fillRect(36, 169, 29, 5, CFK_COLOR074);
+    tft->fillRect(64, 169, 29, 5, CFK_COLOR014);
+    tft->fillRect(92, 169, 29, 5, CFK_COLOR020);
+    tft->fillRect(120, 169, 29, 5, CFK_COLOR038);
+    tft->fillRect(148, 169, 29, 5, CFK_COLOR050);
+    tft->fillRect(176, 169, 29, 5, CFK_COLOR062);
+    myDisplay.printText("240 x 240", 120, 202, C_BASELINE, CFK_WHITE, CFK_GREY1, &RobotoBold8pt7b, {84, 187, 72, 20}, true);
+    myDisplay.printText("COLOR / NO TOUCH", 120, 217, C_BASELINE, CFK_GREY10, CFK_GREY1, &RobotoBold4pt7b, {84, 209, 72, 10}, true);
+    myDisplay.drawWidgetsOnScreen(0);
+}
+
+void loadWidgets() {
+}

@@ -1,3 +1,4 @@
+// Visual layout regenerated with EDGEwx MCP; application logic preserved.
 /*
 
 --- English ---
@@ -61,6 +62,10 @@ drawWidgetsOnScreen(0) para desenhar os três CheckBoxes na tela 0.
 // In DisplayWX/user_setup.h, enable DISP_DEFAULT and TOUCH_FT6336.
 // Enable only the FT6336 touch driver for this hardware configuration.
 #include <displaywx.h>
+#include <fonts/RobotoBold/RobotoBold13pt7b.h>
+#include <fonts/RobotoBold/RobotoBold20pt7b.h>
+#include <fonts/RobotoBold/RobotoBold7pt7b.h>
+#include <fonts/RobotoBold/RobotoBold8pt7b.h>
 
 
     /* Project setup:
@@ -112,11 +117,10 @@ Arduino_DataBus *bus = nullptr;
 Arduino_GFX *tft = nullptr;
 DisplayWX myDisplay;
 // Create global objects. Constructor is: xPos, yPos and indexScreen
-CheckBox checkbox1(90, 80, 0);
-CheckBox checkbox2(90, 130, 0);
-CheckBox checkbox3(90, 180, 0);
-const uint8_t qtdCheckbox = 3;
-CheckBox *arrayCheckbox[qtdCheckbox] = {&checkbox1, &checkbox2, &checkbox3};
+CheckBox checkbox1(75, 150, 0);
+CheckBox checkbox2(215, 150, 0);
+CheckBox checkbox3(355, 150, 0);
+CheckBox *widgets_CheckBox[] = {&checkbox1, &checkbox2, &checkbox3};
 
 const int pinRelay1 = 16;
 const int pinRelay2 = 21;
@@ -151,48 +155,53 @@ void loop(){
 
 }
 
-void screen0(){
-
-    myDisplay.setBackgroundColor(CFK_WHITE);
-    //This screen has a/an checkbox
-    //This screen has a/an checkbox
-    //This screen has a/an checkbox
-    myDisplay.printText("Relay 1", 120, 82, TL_DATUM, CFK_COLOR04, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    myDisplay.printText("Relay 2", 120, 132, TL_DATUM, CFK_COLOR20, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    myDisplay.printText("Relay 3", 120, 182, TL_DATUM, CFK_COLOR01, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
+void screen0() {
+    myDisplay.setBackgroundColor(CFK_GREY1);
+    tft->fillRoundRect(20, 85, 440, 198, 12, CFK_GREY2);
+    myDisplay.printText("RELAY 01", 100, 244, C_BASELINE, CFK_COLOR038, CFK_GREY2, &RobotoBold13pt7b, {45, 220, 110, 30}, true);
+    myDisplay.printText("RELAY 02", 240, 244, C_BASELINE, CFK_COLOR074, CFK_GREY2, &RobotoBold13pt7b, {185, 220, 110, 30}, true);
+    myDisplay.printText("RELAY 03", 380, 244, C_BASELINE, CFK_COLOR014, CFK_GREY2, &RobotoBold13pt7b, {325, 220, 110, 30}, true);
+    myDisplay.printText("RELAY DESK", 24, 72, L_BASELINE, CFK_WHITE, CFK_GREY1, &RobotoBold20pt7b, {24, 35, 222, 47}, true);
+    myDisplay.printText("DISPLAYWX   /   WIDGET LAB", 24, 27, L_BASELINE, CFK_COLOR057, CFK_GREY1, &RobotoBold7pt7b, {24, 14, 184, 17}, true);
+    myDisplay.printText("CHECKBOX / Independent relay channels", 24, 314, L_BASELINE, CFK_GREY10, CFK_GREY1, &RobotoBold7pt7b, {24, 301, 258, 17}, true);
+    tft->fillRoundRect(24, 76, 58, 4, 2, CFK_COLOR057);
+    myDisplay.printText("OUTPUT CHANNELS", 44, 122, L_BASELINE, CFK_GREY10, CFK_GREY2, &RobotoBold8pt7b, {44, 107, 149, 20}, true);
     myDisplay.drawWidgetsOnScreen(0);
 }
 
 // Configure each widgtes to be used
-void loadWidgets(){
-
-    CheckBoxConfig configCheckbox0 = {
-            .callback = checkbox1_cb,
-            .weight = CheckBoxWeight::MEDIUM,
-            .size = 24,
-            .checkedColor = CFK_COLOR04,
-            .uncheckedColor = CFK_GREY10
-        };
-    checkbox1.setup(configCheckbox0);
-    CheckBoxConfig configCheckbox1 = {
-            .callback = checkbox2_cb,
-            .weight = CheckBoxWeight::MEDIUM,
-            .size = 24,
-            .checkedColor = CFK_COLOR20,
-            .uncheckedColor = CFK_GREY10
-        };
-    checkbox2.setup(configCheckbox1);
-    CheckBoxConfig configCheckbox2 = {
-            .callback = checkbox3_cb,
-            .weight = CheckBoxWeight::MEDIUM,
-            .size = 24,
-            .checkedColor = CFK_COLOR30,
-            .uncheckedColor = CFK_GREY10
-        };
-    checkbox3.setup(configCheckbox2);
-    myDisplay.setCheckbox(arrayCheckbox,qtdCheckbox);
-
-
+void loadWidgets() {
+    {
+        CheckBoxConfig config{};
+        config.callback = checkbox1_cb;
+        config.checkedColor = CFK_COLOR038;
+        config.size = 40;
+        config.uncheckedColor = CFK_GREY10;
+        config.weight = CheckBoxWeight::MEDIUM;
+        checkbox1.setup(config);
+    }
+    {
+        CheckBoxConfig config{};
+        config.callback = checkbox2_cb;
+        config.checkedColor = CFK_COLOR074;
+        config.size = 40;
+        config.uncheckedColor = CFK_GREY10;
+        config.weight = CheckBoxWeight::MEDIUM;
+        checkbox2.setup(config);
+    }
+    {
+        CheckBoxConfig config{};
+        config.callback = checkbox3_cb;
+        config.checkedColor = CFK_COLOR014;
+        config.size = 40;
+        config.uncheckedColor = CFK_GREY10;
+        config.weight = CheckBoxWeight::MEDIUM;
+        checkbox3.setup(config);
+    }
+    myDisplay.setCheckbox(widgets_CheckBox, 3);
+    checkbox1.setStatus(true);
+    checkbox2.setStatus(true);
+    checkbox3.setStatus(true);
 }
 
 // This function is a callback of this element checkbox1.

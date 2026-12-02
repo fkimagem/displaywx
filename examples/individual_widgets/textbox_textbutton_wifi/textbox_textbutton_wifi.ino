@@ -1,3 +1,4 @@
+// Visual layout regenerated with EDGEwx MCP; application logic preserved.
 /*
 
 --- English ---
@@ -59,6 +60,12 @@ Display: ST7796, FT6336U, ESP32S3. Usa a biblioteca WiFi; o loop termina com del
 #include <displaywx.h>
 #include <fonts/RobotoBold/RobotoBold10pt7b.h>
 #include <fonts/RobotoRegular/RobotoRegular10pt7b.h>
+#include <fonts/RobotoRegular/RobotoRegular9pt7b.h>
+#include <fonts/RobotoRegular/RobotoRegular12pt7b.h>
+#include <fonts/RobotoBold/RobotoBold12pt7b.h>
+#include <fonts/RobotoRegular/RobotoRegular8pt7b.h>
+#include <fonts/RobotoBold/RobotoBold20pt7b.h>
+#include <fonts/RobotoBold/RobotoBold7pt7b.h>
 
 
     /* Project setup:
@@ -110,20 +117,16 @@ Arduino_DataBus *bus = nullptr;
 Arduino_GFX *tft = nullptr;
 DisplayWX myDisplay;
 // Create global objects. Constructor is: xPos, yPos and indexScreen
-Label text3(190, 255, 0);
-const uint8_t qtdLabel = 1;
-Label *arrayLabel[qtdLabel] = {&text3};
-TextBox tbssid(175, 90, 0);
-TextBox tbpass(175, 140, 0);
-const uint8_t qtdTextbox = 2;
-TextBox *arrayTextbox[qtdTextbox] = {&tbssid, &tbpass};
+TextBox tbssid(155, 105, 0);
+TextBox tbpass(155, 155, 0);
+TextButton textbutton1(155, 210, 0);
+Label text3(45, 275, 0);
+Label *widgets_Label[] = {&text3};
+TextBox *widgets_TextBox[] = {&tbssid, &tbpass};
+TextButton *widgets_TextButton[] = {&textbutton1};
+
 const char* tb0_val = ""; // Global variable that stores the value of the widget tbssid
 const char* tb1_val = ""; // Global variable that stores the value of the widget tbpass
-TextButton textbutton1(175, 190, 0);
-const uint8_t qtdTextButton = 1;
-TextButton *arrayTextButton[qtdTextButton] = {&textbutton1};
-
-
 bool connectWiFi = false;
 uint32_t timeOutConnectWiFi = 10000;
 bool isWiFiConnected = false;
@@ -173,85 +176,77 @@ void loop(){
     delay(2000);
 }
 
-void screen0(){
-
-    myDisplay.setBackgroundColor(CFK_WHITE);
-    myDisplay.printText("SSID", 120, 92, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    //This screen has a/an caixaTexto
-    //This screen has a/an caixaTexto
-    myDisplay.printText("Pass", 120, 142, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    //This screen has a/an textButton
-    //This screen has a/an label
-    myDisplay.printText("Connect WiFi", 175, 22, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
+void screen0() {
+    myDisplay.setBackgroundColor(CFK_GREY1);
+    tft->fillRoundRect(20, 85, 440, 198, 12, CFK_GREY2);
+    myDisplay.printText("SSID", 45, 130, L_BASELINE, CFK_GREY10, CFK_GREY2, &RobotoRegular9pt7b, {45, 113, 39, 22}, true);
+    myDisplay.printText("PASSWORD", 45, 180, L_BASELINE, CFK_GREY10, CFK_GREY2, &RobotoRegular9pt7b, {45, 163, 95, 22}, true);
+    myDisplay.printText("CONNECT TO WIFI", 24, 72, L_BASELINE, CFK_WHITE, CFK_GREY1, &RobotoBold20pt7b, {24, 35, 325, 47}, true);
+    myDisplay.printText("DISPLAYWX   /   WIDGET LAB", 24, 27, L_BASELINE, CFK_COLOR074, CFK_GREY1, &RobotoBold7pt7b, {24, 14, 184, 17}, true);
+    myDisplay.printText("TEXTBOX / Enter your network credentials", 24, 314, L_BASELINE, CFK_GREY10, CFK_GREY1, &RobotoBold7pt7b, {24, 301, 266, 17}, true);
+    tft->fillRoundRect(24, 76, 58, 4, 2, CFK_COLOR074);
     myDisplay.drawWidgetsOnScreen(0);
 }
 
 // Configure each widgtes to be used
-void loadWidgets(){
-
-    LabelConfig configLabel0 = {
-            .text = "---",
-            .prefix = "Status: ",
-            .suffix = "",
-            .fontFamily = &RobotoRegular10pt7b,
-            .datum = L_BASELINE,
-            .fontColor = CFK_BLACK,
-            .backgroundColor = CFK_WHITE,
-            .textMetrics = &edgewx_text_RobotoRegular10,
-            .backgroundDatum = TL_DATUM,
-            .backgroundAnchorX = 190.0f,
-            .backgroundAnchorY = 255.0f,
-            .fillBackground = true
-        };
-    text3.setup(configLabel0);
-    myDisplay.setLabel(arrayLabel,qtdLabel);
-
-
-    WKeyboard::m_backgroundColor = CFK_GREY3;
-    WKeyboard::m_letterColor = CFK_BLACK;
-    WKeyboard::m_keyColor = CFK_GREY13;
-
-
-    TextBoxConfig configTextBox0 = {
-            .startValue = "SSDI",
-            .funcPtr = screen0,
-            .cb = tbssid_cb,
-            .font = &RobotoRegular10pt7b,
-            .width = 141,
-            .height = 25,
-            .letterColor = CFK_GREY1,
-            .backgroundColor = CFK_WHITE
-        };
-    tbssid.setup(configTextBox0);
-    TextBoxConfig configTextBox1 = {
-            .startValue = "PASS",
-            .funcPtr = screen0,
-            .cb = tbpass_cb,
-            .font = &RobotoRegular10pt7b,
-            .width = 141,
-            .height = 25,
-            .letterColor = CFK_GREY1,
-            .backgroundColor = CFK_WHITE
-        };
-    tbpass.setup(configTextBox1);
-    myDisplay.setTextbox(arrayTextbox,qtdTextbox);
-
-
-    TextButtonConfig configTextButton0 = {
-            .text = "Connect",
-            .callback = textbutton1_cb,
-            .fontFamily = &RobotoBold10pt7b,
-            .width = 110,
-            .height = 40,
-            .radius = 10,
-            .backgroundColor = CFK_COLOR17,
-            .textColor = CFK_BLACK
-        };
-
-    textbutton1.setup(configTextButton0);
-    myDisplay.setTextButton(arrayTextButton,qtdTextButton);
-
-
+void loadWidgets() {
+    {
+        TextBoxConfig config{};
+        config.backgroundColor = CFK_GREY3;
+        config.cb = tbssid_cb;
+        config.font = &RobotoRegular12pt7b;
+        config.funcPtr = screen0;
+        config.height = 31;
+        config.letterColor = CFK_WHITE;
+        config.startValue = "ssdi";
+        config.width = 265;
+        tbssid.setup(config);
+    }
+    {
+        TextBoxConfig config{};
+        config.backgroundColor = CFK_GREY3;
+        config.cb = tbpass_cb;
+        config.font = &RobotoRegular12pt7b;
+        config.funcPtr = screen0;
+        config.height = 31;
+        config.letterColor = CFK_WHITE;
+        config.startValue = "pass";
+        config.width = 265;
+        tbpass.setup(config);
+    }
+    {
+        TextButtonConfig config{};
+        config.backgroundColor = CFK_COLOR038;
+        config.callback = textbutton1_cb;
+        config.fontFamily = &RobotoBold12pt7b;
+        config.height = 43;
+        config.radius = 10;
+        config.text = "CONNECT";
+        config.textColor = CFK_GREY1;
+        config.width = 265;
+        textbutton1.setup(config);
+    }
+    {
+        LabelConfig config{};
+        config.backgroundAnchorX = 45.000000f;
+        config.backgroundAnchorY = 260.000000f;
+        config.backgroundColor = CFK_GREY2;
+        config.backgroundDatum = TL_DATUM;
+        config.datum = L_BASELINE;
+        config.fillBackground = true;
+        config.fontColor = CFK_COLOR074;
+        config.fontFamily = &RobotoRegular8pt7b;
+        config.prefix = "";
+        config.suffix = "";
+        config.text = "Status";
+        config.textMetrics = &edgewx_text_RobotoRegular8;
+        text3.setup(config);
+        text3.setSuffix("");
+        text3.setPrefix("Status: ");
+    }
+    myDisplay.setLabel(widgets_Label, 1);
+    myDisplay.setTextbox(widgets_TextBox, 2);
+    myDisplay.setTextButton(widgets_TextButton, 1);
 }
 
 // This function is a callback of this element tbssid.

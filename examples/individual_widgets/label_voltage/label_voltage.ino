@@ -1,3 +1,4 @@
+// Visual layout regenerated with EDGEwx MCP; application logic preserved.
 /*
 
 --- English ---
@@ -47,6 +48,11 @@ de atualização.
 // Enable only the FT6336 touch driver for this hardware configuration.
 #include <displaywx.h>
 #include <fonts/RobotoRegular/RobotoRegular10pt7b.h>
+#include <fonts/RobotoBold/RobotoBold20pt7b.h>
+#include <fonts/RobotoBold/RobotoBold30pt7b.h>
+#include <fonts/RobotoBold/RobotoBold7pt7b.h>
+#include <fonts/RobotoBold/RobotoBold9pt7b.h>
+#include <fonts/RobotoBold/RobotoBold12pt7b.h>
 
 
     /* Project setup:
@@ -95,10 +101,8 @@ Arduino_DataBus *bus = nullptr;
 Arduino_GFX *tft = nullptr;
 DisplayWX myDisplay;
 // Create global objects. Constructor is: xPos, yPos and indexScreen
-Label txtvolts(230, 120, 0);
-const uint8_t qtdLabel = 1;
-Label *arrayLabel[qtdLabel] = {&txtvolts};
-
+Label txtvolts(240, 176, 0);
+Label *widgets_Label[] = {&txtvolts};
 
 float convertADCtoVolts(int adcValue){
     return (float)adcValue * (3.3 / 4095.0);
@@ -138,35 +142,39 @@ void loop(){
     delay(2000);
 }
 
-void screen0(){
-
-    myDisplay.setBackgroundColor(CFK_WHITE);
-    myDisplay.printText("ADC volts", 185, 42, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    //This screen has a/an label
+void screen0() {
+    myDisplay.setBackgroundColor(CFK_GREY1);
+    tft->fillRoundRect(20, 85, 440, 198, 12, CFK_GREY2);
+    myDisplay.printText("VOLTAGE METER", 24, 72, L_BASELINE, CFK_WHITE, CFK_GREY1, &RobotoBold20pt7b, {24, 35, 303, 47}, true);
+    myDisplay.printText("DISPLAYWX   /   WIDGET LAB", 24, 27, L_BASELINE, CFK_COLOR038, CFK_GREY1, &RobotoBold7pt7b, {24, 14, 184, 17}, true);
+    myDisplay.printText("LABEL / Live analog voltage", 24, 314, L_BASELINE, CFK_GREY10, CFK_GREY1, &RobotoBold7pt7b, {24, 301, 176, 17}, true);
+    tft->fillRoundRect(24, 76, 58, 4, 2, CFK_COLOR038);
+    myDisplay.printText("ANALOG INPUT", 240, 127, C_BASELINE, CFK_GREY10, CFK_GREY2, &RobotoBold9pt7b, {176, 110, 128, 22}, true);
+    myDisplay.printText("VOLTS", 240, 248, C_BASELINE, CFK_GREY10, CFK_GREY2, &RobotoBold12pt7b, {204, 225, 73, 29}, true);
     myDisplay.drawWidgetsOnScreen(0);
 }
 
 // Configure each widgtes to be used
-void loadWidgets(){
-
-    LabelConfig configLabel0 = {
-            .text = "---",
-            .prefix = "Voltage: ",
-            .suffix = " V",
-            .fontFamily = &RobotoRegular10pt7b,
-            .datum = C_BASELINE,
-            .fontColor = CFK_BLACK,
-            .backgroundColor = CFK_WHITE,
-            .textMetrics = &edgewx_text_RobotoRegular10,
-            .backgroundDatum = TC_DATUM,
-            .backgroundAnchorX = 230.0f,
-            .backgroundAnchorY = 120.0f,
-            .fillBackground = true
-        };
-    txtvolts.setup(configLabel0);
-    myDisplay.setLabel(arrayLabel,qtdLabel);
-
-
+void loadWidgets() {
+    {
+        LabelConfig config{};
+        config.backgroundAnchorX = 240.000000f;
+        config.backgroundAnchorY = 155.000000f;
+        config.backgroundColor = CFK_GREY2;
+        config.backgroundDatum = MC_DATUM;
+        config.datum = C_BASELINE;
+        config.fillBackground = true;
+        config.fontColor = CFK_COLOR038;
+        config.fontFamily = &RobotoBold30pt7b;
+        config.prefix = "";
+        config.suffix = "";
+        config.text = "--.--";
+        config.textMetrics = &edgewx_text_RobotoBold30;
+        txtvolts.setup(config);
+        txtvolts.setSuffix(" V");
+        txtvolts.setPrefix("Voltage: ");
+    }
+    myDisplay.setLabel(widgets_Label, 1);
 }
 
 

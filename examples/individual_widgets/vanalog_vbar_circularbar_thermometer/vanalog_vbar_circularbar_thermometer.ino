@@ -1,3 +1,4 @@
+// Visual layout regenerated with EDGEwx MCP; application logic preserved.
 /*
 
 --- English ---
@@ -51,6 +52,9 @@ desenho da tela é feito em screen0 com drawWidgetsOnScreen(0).
 // Enable only the FT6336 touch driver for this hardware configuration.
 #include <displaywx.h>
 #include <fonts/RobotoRegular/RobotoRegular10pt7b.h>
+#include <fonts/RobotoBold/RobotoBold14pt7b.h>
+#include <fonts/RobotoBold/RobotoBold20pt7b.h>
+#include <fonts/RobotoBold/RobotoBold7pt7b.h>
 
 
     /* Project setup:
@@ -99,22 +103,17 @@ Arduino_DataBus *bus = nullptr;
 Arduino_GFX *tft = nullptr;
 DisplayWX myDisplay;
 // Create global objects. Constructor is: xPos, yPos and indexScreen
-Label labelthermometer11(375, 255, 0);
-const uint8_t qtdLabel = 1;
-Label *arrayLabel[qtdLabel] = {&labelthermometer11};
-VAnalog vertalog1(285, 145, 0);
-const uint8_t qtdVAnalog = 1;
-VAnalog *arrayVanalog[qtdVAnalog] = {&vertalog1};
-VBar vertbar1(15, 175, 0);
-VBar vertbar2(40, 145, 0);
-const uint8_t qtdVBar = 2;
-VBar *arrayVbar[qtdVBar] = {&vertbar1, &vertbar2};
-CircularBar circload1(205, 235, 0);
-const uint8_t qtdCircBar = 1;
-CircularBar *arrayCircularbar[qtdCircBar] = {&circload1};
-Thermometer thermometer1(390, 95, 0);
-const uint8_t qtdThermometer = 1;
-Thermometer *arrayThermometer[qtdThermometer] = {&thermometer1};
+VBar vertbar1(50, 145, 0);
+VBar vertbar2(50, 105, 0);
+VAnalog vertalog1(283, 104, 0);
+CircularBar circload1(172, 205, 0);
+Thermometer thermometer1(375, 104, 0);
+Label labelthermometer11(396, 271, 0);
+Label *widgets_Label[] = {&labelthermometer11};
+VAnalog *widgets_VAnalog[] = {&vertalog1};
+VBar *widgets_VBar[] = {&vertbar1, &vertbar2};
+CircularBar *widgets_CircularBar[] = {&circload1};
+Thermometer *widgets_Thermometer[] = {&thermometer1};
 
 const int pinAdc = 16;
 
@@ -156,119 +155,128 @@ void loop(){
     delay(2000);
 }
 
-void screen0(){
-
-    myDisplay.setBackgroundColor(CFK_WHITE);
-    //This screen has a/an rectRange
-    //This screen has a/an rectRange
-    //This screen has a/an verticalAnalog
-    //This screen has a/an circularBar
-    //This screen has a/an thermometer
-    //This screen has a/an label
-    myDisplay.printText("Read ADC", 190, 27, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
+void screen0() {
+    myDisplay.setBackgroundColor(CFK_GREY1);
+    tft->fillRoundRect(20, 85, 440, 198, 12, CFK_GREY2);
+    myDisplay.printText("SENSOR GALLERY", 24, 72, L_BASELINE, CFK_WHITE, CFK_GREY1, &RobotoBold20pt7b, {24, 35, 324, 47}, true);
+    myDisplay.printText("DISPLAYWX   /   WIDGET LAB", 24, 27, L_BASELINE, CFK_COLOR074, CFK_GREY1, &RobotoBold7pt7b, {24, 14, 184, 17}, true);
+    myDisplay.printText("ADC / One reading, multiple visual indicators", 24, 314, L_BASELINE, CFK_GREY10, CFK_GREY1, &RobotoBold7pt7b, {24, 301, 281, 17}, true);
+    tft->fillRoundRect(24, 76, 58, 4, 2, CFK_COLOR074);
     myDisplay.drawWidgetsOnScreen(0);
 }
 
 // Configure each widgtes to be used
-void loadWidgets(){
-
-    LabelConfig configLabel0 = {
-            .text = "label_th",
-            .prefix = "",
-            .suffix = "C",
-            .fontFamily = &RobotoRegular10pt7b,
-            .datum = L_BASELINE,
-            .fontColor = CFK_COLOR04,
-            .backgroundColor = CFK_WHITE,
-            .textMetrics = &edgewx_text_RobotoRegular10,
-            .backgroundDatum = TL_DATUM,
-            .backgroundAnchorX = 375.0f,
-            .backgroundAnchorY = 255.0f,
-            .fillBackground = true
-        };
-    labelthermometer11.setup(configLabel0);
-    myDisplay.setLabel(arrayLabel,qtdLabel);
-
-
-    VerticalAnalogConfig configVAnalog0 = {
-            .minValue = -100,
-            .maxValue = 100,
-            .width = 41,
-            .height = 154,
-            .arrowColor = CFK_COLOR01,
-            .textColor = CFK_BLACK,
-            .backgroundColor = CFK_WHITE,
-            .borderColor = CFK_BLACK,
-            .steps = 10
-        };
-    vertalog1.setup(configVAnalog0);
-    myDisplay.setVAnalog(arrayVanalog,qtdVAnalog);
-
-
-    VerticalBarConfig configVBar0 = {
-            .subtitle = nullptr,
-            .minValue = 0,
-            .maxValue = 100,
-            .round = 0,
-            .orientation = Orientation::VERTICAL,
-            .width = 21,
-            .height = 116,
-            .backgroundColor = CFK_GREY11,
-            .borderColor = CFK_BLACK,
-            .filledColor = CFK_COLOR30
-        };
-    vertbar1.setup(configVBar0);
-    VerticalBarConfig configVBar1 = {
-            .subtitle = nullptr,
-            .minValue = 0,
-            .maxValue = 100,
-            .round = 0,
-            .orientation = Orientation::HORIZONTAL,
-            .width = 133,
-            .height = 21,
-            .backgroundColor = CFK_GREY11,
-            .borderColor = CFK_BLACK,
-            .filledColor = CFK_COLOR30
-        };
-    vertbar2.setup(configVBar1);
-    myDisplay.setVBar(arrayVbar,qtdVBar);
-
-
-    CircularBarConfig configCirculaBar0 = {
-            .minValue = 0,
-            .maxValue = 100,
-            .radius = 52,
-            .startAngle = 0,
-            .endAngle = 360,
-            .color = CFK_COLOR20,
-            .backgroundColor = CFK_GREY11,
-            .textColor = CFK_BLACK,
-            .backgroundText = CFK_WHITE,
-            .thickness = 20,
-            .showValue = true,
-            .inverted = false,
-            .font = &RobotoBold10pt7b
-        };
-    circload1.setup(configCirculaBar0);
-    myDisplay.setCircularBar(arrayCircularbar,qtdCircBar);
-
-
-    ThermometerConfig configThermometer0 = {
-            .subtitle = &labelthermometer11,
-            .unit = "C",
-            .minValue = 0,
-            .maxValue = 100,
-            .width = 41,
-            .height = 138,
-            .filledColor = CFK_COLOR04,
-            .backgroundColor = CFK_WHITE,
-            .markColor = CFK_BLACK,
-            .decimalPlaces = 1
-        };
-    thermometer1.setup(configThermometer0);
-    myDisplay.setThermometer(arrayThermometer,qtdThermometer);
-
-
+void loadWidgets() {
+    {
+        VerticalBarConfig config{};
+        config.backgroundColor = CFK_GREY4;
+        config.borderColor = CFK_GREY4;
+        config.filledColor = CFK_COLOR038;
+        config.height = 116;
+        config.maxValue = 100;
+        config.minValue = 0;
+        config.orientation = Orientation::VERTICAL;
+        config.round = 4;
+        config.subtitle = nullptr;
+        config.width = 25;
+        config.minValue = 0;
+        config.maxValue = 100;
+        vertbar1.setup(config);
+    }
+    {
+        VerticalBarConfig config{};
+        config.backgroundColor = CFK_GREY4;
+        config.borderColor = CFK_GREY4;
+        config.filledColor = CFK_COLOR074;
+        config.height = 20;
+        config.maxValue = 100;
+        config.minValue = 0;
+        config.orientation = Orientation::HORIZONTAL;
+        config.round = 4;
+        config.subtitle = nullptr;
+        config.width = 180;
+        config.minValue = 0;
+        config.maxValue = 100;
+        vertbar2.setup(config);
+    }
+    {
+        VerticalAnalogConfig config{};
+        config.arrowColor = CFK_COLOR074;
+        config.backgroundColor = CFK_GREY2;
+        config.borderColor = CFK_COLOR047;
+        config.height = 154;
+        config.maxValue = 100;
+        config.minValue = -100;
+        config.steps = 5;
+        config.textColor = CFK_WHITE;
+        config.width = 40;
+        config.minValue = -100;
+        config.maxValue = 100;
+        vertalog1.setup(config);
+    }
+    {
+        CircularBarConfig config{};
+        config.backgroundColor = CFK_GREY4;
+        config.backgroundText = CFK_GREY2;
+        config.color = CFK_COLOR038;
+        config.endAngle = 0;
+        config.font = &RobotoBold14pt7b;
+        config.inverted = false;
+        config.maxValue = 100;
+        config.minValue = 0;
+        config.radius = 48;
+        config.showValue = true;
+        config.startAngle = 0;
+        config.textColor = CFK_WHITE;
+        config.thickness = 13;
+        config.minValue = 0;
+        config.maxValue = 100;
+        circload1.setup(config);
+    }
+    {
+        ThermometerConfig config{};
+        config.backgroundColor = CFK_GREY2;
+        config.decimalPlaces = 0;
+        config.filledColor = CFK_COLOR014;
+        config.height = 138;
+        config.markColor = CFK_GREY10;
+        config.maxValue = 100;
+        config.minValue = 0;
+        config.subtitle = &labelthermometer11;
+        config.unit = "C";
+        config.width = 42;
+        config.minValue = 0;
+        config.maxValue = 100;
+        thermometer1.setup(config);
+    }
+    {
+        LabelConfig config{};
+        config.backgroundAnchorX = 396.000000f;
+        config.backgroundAnchorY = 252.000000f;
+        config.backgroundColor = CFK_GREY2;
+        config.backgroundDatum = TC_DATUM;
+        config.datum = C_BASELINE;
+        config.fillBackground = true;
+        config.fontColor = CFK_COLOR014;
+        config.fontFamily = &RobotoRegular10pt7b;
+        config.prefix = "";
+        config.suffix = "C";
+        config.text = "50";
+        config.textMetrics = &edgewx_text_RobotoRegular10;
+        labelthermometer11.setup(config);
+        labelthermometer11.setSuffix("C");
+        labelthermometer11.setPrefix("");
+    }
+    myDisplay.setLabel(widgets_Label, 1);
+    myDisplay.setVAnalog(widgets_VAnalog, 1);
+    myDisplay.setVBar(widgets_VBar, 2);
+    myDisplay.setCircularBar(widgets_CircularBar, 1);
+    myDisplay.setThermometer(widgets_Thermometer, 1);
+    vertbar1.setValue(50);
+    vertbar2.setValue(50);
+    vertalog1.setValue(50, true);
+    circload1.setValue(50);
+    thermometer1.setValue(50);
 }
 
 

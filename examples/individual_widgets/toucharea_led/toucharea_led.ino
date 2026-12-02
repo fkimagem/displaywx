@@ -1,3 +1,4 @@
+// Visual layout regenerated with EDGEwx MCP; application logic preserved.
 /*
 
 --- English ---
@@ -50,6 +51,9 @@ delay(100).
 // In DisplayWX/user_setup.h, enable DISP_DEFAULT and TOUCH_FT6336.
 // Enable only the FT6336 touch driver for this hardware configuration.
 #include <displaywx.h>
+#include <fonts/RobotoBold/RobotoBold20pt7b.h>
+#include <fonts/RobotoBold/RobotoBold7pt7b.h>
+#include <fonts/RobotoBold/RobotoBold8pt7b.h>
 
 
     /* Project setup:
@@ -99,12 +103,10 @@ Arduino_DataBus *bus = nullptr;
 Arduino_GFX *tft = nullptr;
 DisplayWX myDisplay;
 // Create global objects. Constructor is: xPos, yPos and indexScreen
-Led led1(230, 130, 0);
-const uint8_t qtdLed = 1;
-Led *arrayLed[qtdLed] = {&led1};
-TouchArea touchaarea2(200, 100, 0);
-const uint8_t qtdTouchArea = 1;
-TouchArea *arrayToucharea[qtdTouchArea] = {&touchaarea2};
+Led led1(240, 184, 0);
+TouchArea touchaarea2(160, 105, 0);
+Led *widgets_Led[] = {&led1};
+TouchArea *widgets_TouchArea[] = {&touchaarea2};
 
 const int pinLed = 16;
 int isLedOn = LOW;
@@ -144,37 +146,38 @@ void loop(){
     delay(100);
 }
 
-void screen0(){
-
-    myDisplay.setBackgroundColor(CFK_WHITE);
-    myDisplay.printText("LED Controller", 165, 42, TL_DATUM, CFK_BLACK, CFK_WHITE, &RobotoRegular10pt7b, {0, 0, 0, 0}, true);
-    //This screen has a/an led
-    //This screen has a/an touchArea
+void screen0() {
+    myDisplay.setBackgroundColor(CFK_GREY1);
+    tft->fillRoundRect(20, 85, 440, 198, 12, CFK_GREY2);
+    myDisplay.printText("TOUCH & LIGHT", 24, 72, L_BASELINE, CFK_WHITE, CFK_GREY1, &RobotoBold20pt7b, {24, 35, 285, 47}, true);
+    myDisplay.printText("DISPLAYWX   /   WIDGET LAB", 24, 27, L_BASELINE, CFK_COLOR038, CFK_GREY1, &RobotoBold7pt7b, {24, 14, 184, 17}, true);
+    myDisplay.printText("TOUCHAREA / Tap the glowing target", 24, 314, L_BASELINE, CFK_GREY10, CFK_GREY1, &RobotoBold7pt7b, {24, 301, 235, 17}, true);
+    tft->fillRoundRect(24, 76, 58, 4, 2, CFK_COLOR038);
+    tft->drawCircle(240, 184, 68, CFK_COLOR038);
+    myDisplay.printText("TAP", 240, 239, C_BASELINE, CFK_COLOR038, CFK_GREY2, &RobotoBold8pt7b, {225, 224, 31, 20}, true);
     myDisplay.drawWidgetsOnScreen(0);
 }
 
 // Configure each widgtes to be used
-void loadWidgets(){
-
-    LedConfig configLed0 = {
-            .radius = 24,
-            .colorOn = CFK_COLOR14,
-            .colorOff = CFK_GREY3,
-            .initialState = false
-        };
-    led1.setup(configLed0);
-    myDisplay.setLed(arrayLed,qtdLed);
-
-
-    TouchAreaConfig configTouchArea0 = {
-            .callback = touchaarea2_cb,
-            .width = 57,
-            .height = 57
-        };
-    touchaarea2.setup(configTouchArea0);
-    myDisplay.setTouchArea(arrayToucharea,qtdTouchArea);
-
-
+void loadWidgets() {
+    {
+        LedConfig config{};
+        config.colorOff = CFK_GREY2;
+        config.colorOn = CFK_COLOR038;
+        config.initialState = true;
+        config.radius = 24;
+        config.initialState = false;
+        led1.setup(config);
+    }
+    {
+        TouchAreaConfig config{};
+        config.callback = touchaarea2_cb;
+        config.height = 160;
+        config.width = 160;
+        touchaarea2.setup(config);
+    }
+    myDisplay.setLed(widgets_Led, 1);
+    myDisplay.setTouchArea(widgets_TouchArea, 1);
 }
 
 // This function is a callback of this element touchaarea2.
