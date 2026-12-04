@@ -128,6 +128,20 @@ void TouchScreen::startAsCST816(uint16_t w, uint16_t h, uint8_t _rotation, uint8
   log_d("Starting cst816 touch panel driver");
 }
 #elif defined(TOUCH_GT911)
+bool TouchScreen::startAsGT911AfterReset(uint16_t w, uint16_t h, uint8_t rotation, int8_t pinINT, uint8_t address, TwoWire *wire)
+{
+  end();
+  setDimension(w, h, rotation);
+  m_pinSDA = m_pinSCL = m_pinRST = -1;
+  m_pinINT = pinINT;
+  m_ts = wire ? new (std::nothrow) TAMC_GT911(TAMC_GT911::ResetMode::External, m_widthScreen, m_heightScreen, *wire)
+              : new (std::nothrow) TAMC_GT911(TAMC_GT911::ResetMode::External, m_widthScreen, m_heightScreen);
+  if (!m_ts) { m_pinINT = -1; return false; }
+  if (!m_ts->beginAfterReset(address)) { end(); m_pinINT = -1; return false; }
+  m_ts->setRotation(m_rotation);
+  m_startedTouch = true;
+  return true;
+}
 void TouchScreen::startAsGT911(uint16_t w, uint16_t h, uint8_t _rotation, uint8_t pinSDA, uint8_t pinSCL, uint8_t pinINT, uint8_t pinRST)
 {
   // m_ts = new TAMC_GT911(pinSDA, pinSCL, pinINT, pinRST, max(m_x0, m_x1), max(m_y0, m_y1));

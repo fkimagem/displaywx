@@ -1,0 +1,1912 @@
+{
+  "targets": [
+    {
+      "index": 4,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/advanced/projeto_demo_c/projeto_demo_c.ewx",
+      "relative": "advanced/projeto_demo_c/projeto_demo_c.ewx",
+      "sha256": "d4700c798db3f991965be17ea7c3b439f03864cf873cc8f8b30cf743495c70e8",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/advanced/projeto_demo_c/Main/Main.ino"
+      ]
+    },
+    {
+      "index": 21,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32/st7796_xpt2046/st7796_xpt2046.ewx",
+      "relative": "edgewx/esp32/st7796_xpt2046/st7796_xpt2046.ewx",
+      "sha256": "94f96743064d074cdae1b7f27c1c444a64b8584213a472d12fc53fa237303b4c",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32/st7796_xpt2046/st7796_xpt2046.ino"
+      ]
+    },
+    {
+      "index": 22,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ek79007_gt911/ek79007_gt911.ewx",
+      "relative": "edgewx/esp32p4/ek79007_gt911/ek79007_gt911.ewx",
+      "sha256": "0a7634ed1a1b41a62cc308724554a23890947aaf940b9f16d134a6574f3b4c66",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ek79007_gt911/ek79007_gt911.ino"
+      ]
+    },
+    {
+      "index": 23,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ek79007_gt911_sc2336/ek79007_gt911_sc2336.ewx",
+      "relative": "edgewx/esp32p4/ek79007_gt911_sc2336/ek79007_gt911_sc2336.ewx",
+      "sha256": "08d9ba77397712dfbd805b53d42bc7bdeb1254f04643bc88b998dd88a7315fbd",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ek79007_gt911_sc2336/ek79007_gt911_sc2336.ino"
+      ]
+    },
+    {
+      "index": 26,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ili9488_28_xpt2046/ili9488_28_xpt2046.ewx",
+      "relative": "edgewx/esp32p4/ili9488_28_xpt2046/ili9488_28_xpt2046.ewx",
+      "sha256": "678f59d57ffb9365f0ac6ab103edcd29d7c7489ee35957a3ecd64d595e85f4e4",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ili9488_28_xpt2046/ili9488_28_xpt2046.ino"
+      ]
+    },
+    {
+      "index": 27,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ili9488_35_ft6236u/ili9488_35_ft6236u.ewx",
+      "relative": "edgewx/esp32p4/ili9488_35_ft6236u/ili9488_35_ft6236u.ewx",
+      "sha256": "cb6df42ead9271bcaa76a4048e4e58219be4a686a0c8b2840898a46894bdc27c",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ili9488_35_ft6236u/ili9488_35_ft6236u.ino"
+      ]
+    },
+    {
+      "index": 28,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ili9488_35_xpt2046/ili9488_35_xpt2046.ewx",
+      "relative": "edgewx/esp32p4/ili9488_35_xpt2046/ili9488_35_xpt2046.ewx",
+      "sha256": "266c5677916f78b12e234275ea2ae990a835c9d453db4bf0d66b5935ba2c5cc7",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ili9488_35_xpt2046/ili9488_35_xpt2046.ino"
+      ]
+    },
+    {
+      "index": 30,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ili9488_40_xpt2046/ili9488_40_xpt2046.ewx",
+      "relative": "edgewx/esp32p4/ili9488_40_xpt2046/ili9488_40_xpt2046.ewx",
+      "sha256": "46d462f1022e579eb47333ac46a25eb4002e11ccc5d7e094d6aee703d279f0db",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ili9488_40_xpt2046/ili9488_40_xpt2046.ino"
+      ]
+    },
+    {
+      "index": 48,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/4827s043_xpt2046/4827s043_xpt2046.ewx",
+      "relative": "edgewx/esp32s3/4827s043_xpt2046/4827s043_xpt2046.ewx",
+      "sha256": "ccc53198b0209133a01b5fb32550f4d9b7eb9ec82c5cad0d0bd7a4642e296c74",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/4827s043_xpt2046/4827s043_xpt2046.ino"
+      ]
+    },
+    {
+      "index": 49,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/8048s043_gt911/8048s043_gt911.ewx",
+      "relative": "edgewx/esp32s3/8048s043_gt911/8048s043_gt911.ewx",
+      "sha256": "8ead80ac020e02683925a1f5af5c6649a604b6cb2940bf45ea6d359c8d0efd23",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/8048s043_gt911/8048s043_gt911.ino"
+      ]
+    },
+    {
+      "index": 50,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/8048s070_gt911/8048s070_gt911.ewx",
+      "relative": "edgewx/esp32s3/8048s070_gt911/8048s070_gt911.ewx",
+      "sha256": "b9942f4e27ebcd78cb28b48c99214f63736bb8d72b41cc5d90c8cbd0c975e087",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/8048s070_gt911/8048s070_gt911.ino"
+      ]
+    },
+    {
+      "index": 53,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/ili9488_28_xpt2046/ili9488_28_xpt2046.ewx",
+      "relative": "edgewx/esp32s3/ili9488_28_xpt2046/ili9488_28_xpt2046.ewx",
+      "sha256": "bc4f12120a1a1260749ac4386b599b9e64a04c971632582182874038ef8cb066",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/ili9488_28_xpt2046/ili9488_28_xpt2046.ino"
+      ]
+    },
+    {
+      "index": 54,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/ili9488_35_ft6236u/ili9488_35_ft6236u.ewx",
+      "relative": "edgewx/esp32s3/ili9488_35_ft6236u/ili9488_35_ft6236u.ewx",
+      "sha256": "095c0f12ea6d4c2aa09f82a4ac9f400d95e18f18b9ec38f0a106540eb574349f",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/ili9488_35_ft6236u/ili9488_35_ft6236u.ino"
+      ]
+    },
+    {
+      "index": 55,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/ili9488_35_xpt2046/ili9488_35_xpt2046.ewx",
+      "relative": "edgewx/esp32s3/ili9488_35_xpt2046/ili9488_35_xpt2046.ewx",
+      "sha256": "8eaee5211ce9cf6658f96e5bdab45311aee72f2d9c28def1753b3364fec7cf0b",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/ili9488_35_xpt2046/ili9488_35_xpt2046.ino"
+      ]
+    },
+    {
+      "index": 57,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/ili9488_40_xpt2046/ili9488_40_xpt2046.ewx",
+      "relative": "edgewx/esp32s3/ili9488_40_xpt2046/ili9488_40_xpt2046.ewx",
+      "sha256": "dd16e57df4dac47ad9d05dbcfffee85cda88879f5ae820c4f35ff389a33c74aa",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/ili9488_40_xpt2046/ili9488_40_xpt2046.ino"
+      ]
+    },
+    {
+      "index": 60,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/st7262_gt911/st7262_gt911.ewx",
+      "relative": "edgewx/esp32s3/st7262_gt911/st7262_gt911.ewx",
+      "sha256": "ae1d1f157a9abb4dd40a8e956c526702600def3300bbcaefd5e2325990dba4a7",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/st7262_gt911/st7262_gt911.ino"
+      ]
+    },
+    {
+      "index": 64,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/st7789_170x320_8bit/st7789_170x320_8bit.ewx",
+      "relative": "edgewx/esp32s3/st7789_170x320_8bit/st7789_170x320_8bit.ewx",
+      "sha256": "b392fac8d5f69a53b70a6c4b6532b96278360ed9fc58a131626144ac32020e39",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/st7789_170x320_8bit/st7789_170x320_8bit.ino"
+      ]
+    },
+    {
+      "index": 69,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/checkbox_relays/example01.ewx",
+      "relative": "individual_widgets/checkbox_relays/example01.ewx",
+      "sha256": "c336d61015bcebc40941290b6daa3558db881dd57be440f4b042202d41c0bedc",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/checkbox_relays/checkbox_relays.ino"
+      ]
+    },
+    {
+      "index": 70,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/circlebutton_stepper/example04.ewx",
+      "relative": "individual_widgets/circlebutton_stepper/example04.ewx",
+      "sha256": "90acaebc595dbec02b00909e2bbc41d02655bb18f2cb94d4d9142926394a93aa",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/circlebutton_stepper/circlebutton_stepper.ino"
+      ]
+    },
+    {
+      "index": 71,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/gauge_label_wifi/example12.ewx",
+      "relative": "individual_widgets/gauge_label_wifi/example12.ewx",
+      "sha256": "321a2d94b9c5e63f1c26e5016b387eb6c4f4289afa433683403722cfef1035d0",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/gauge_label_wifi/gauge_label_wifi.ino"
+      ]
+    },
+    {
+      "index": 72,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/hslider_rgb/example13.ewx",
+      "relative": "individual_widgets/hslider_rgb/example13.ewx",
+      "sha256": "48e461789289e3c357268406878d4c4d35ee0f960cd23f383e979ce5fe8ad524",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/hslider_rgb/hslider_rgb.ino"
+      ]
+    },
+    {
+      "index": 73,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/image_navigation/example08.ewx",
+      "relative": "individual_widgets/image_navigation/example08.ewx",
+      "sha256": "5c173c6db6ccebd139a6d717ff202065d612b26278e4c4f7b82351244d41f6c0",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/image_navigation/image_navigation.ino"
+      ]
+    },
+    {
+      "index": 74,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/label_voltage/example15.ewx",
+      "relative": "individual_widgets/label_voltage/example15.ewx",
+      "sha256": "1829bc6308cc9e8498f35644a64d95d061d9518d0723b57c78604f0ec1678e23",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/label_voltage/label_voltage.ino"
+      ]
+    },
+    {
+      "index": 75,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/led_rectbutton_motor/example05.ewx",
+      "relative": "individual_widgets/led_rectbutton_motor/example05.ewx",
+      "sha256": "5138ff3f61cd0f42117d5e6085395ed7083d5b0ff56aff4d1976fa876e852704",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/led_rectbutton_motor/led_rectbutton_motor.ino"
+      ]
+    },
+    {
+      "index": 78,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/numberbox_radiogroup_calculator/example18.ewx",
+      "relative": "individual_widgets/numberbox_radiogroup_calculator/example18.ewx",
+      "sha256": "7facd5a3db3d207d9e66d3711aa6feb73d8a25f5ef7fbb67b24ffede7a738f4c",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/numberbox_radiogroup_calculator/numberbox_radiogroup_calculator.ino"
+      ]
+    },
+    {
+      "index": 79,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/numberbox_textbutton_calculator/example19.ewx",
+      "relative": "individual_widgets/numberbox_textbutton_calculator/example19.ewx",
+      "sha256": "c9ffda3639eaed5d07ba77d449d57852f948a277425c9f5dee692a5da0e162b9",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/numberbox_textbutton_calculator/numberbox_textbutton_calculator.ino"
+      ]
+    },
+    {
+      "index": 80,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/radiogroup_leds/example6.ewx",
+      "relative": "individual_widgets/radiogroup_leds/example6.ewx",
+      "sha256": "29ac9b153072523ef31b8f97b0327d7121a2895ab920d6ae8064ce6948ebc6d0",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/radiogroup_leds/radiogroup_leds.ino"
+      ]
+    },
+    {
+      "index": 81,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/rectbutton_serial/example03.ewx",
+      "relative": "individual_widgets/rectbutton_serial/example03.ewx",
+      "sha256": "a6b05ad0ce9bfd03243da99b99528f269216a69231366494dd74206b5f68c054",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/rectbutton_serial/rectbutton_serial.ino"
+      ]
+    },
+    {
+      "index": 82,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/spinbox_alarm/example14.ewx",
+      "relative": "individual_widgets/spinbox_alarm/example14.ewx",
+      "sha256": "be07f898c1f9fda4e441119de8aac0242e21db37fdbbfaf909a59afd17f578b7",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/spinbox_alarm/spinbox_alarm.ino"
+      ]
+    },
+    {
+      "index": 83,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/textbox_textbutton_wifi/example17.ewx",
+      "relative": "individual_widgets/textbox_textbutton_wifi/example17.ewx",
+      "sha256": "e77a700dde6238cd8416ef1f89d45c7b744d6e6665799234c848cbbb18395403",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/textbox_textbutton_wifi/textbox_textbutton_wifi.ino"
+      ]
+    },
+    {
+      "index": 84,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/textbutton_serial/example07.ewx",
+      "relative": "individual_widgets/textbutton_serial/example07.ewx",
+      "sha256": "4c04fed312cd067317f418548e5e3f86d5cb23bcc7e5f856ad056d5dc53313b9",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/textbutton_serial/textbutton_serial.ino"
+      ]
+    },
+    {
+      "index": 85,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/togglebutton_leds/example02.ewx",
+      "relative": "individual_widgets/togglebutton_leds/example02.ewx",
+      "sha256": "3a302e8eb40c2602696ef38ec0c7e7625eaf1d924351f0eae49ef863a4b2ab45",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/togglebutton_leds/togglebutton_leds.ino"
+      ]
+    },
+    {
+      "index": 86,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/toucharea_led/example16.ewx",
+      "relative": "individual_widgets/toucharea_led/example16.ewx",
+      "sha256": "c9428f73832d6e77f06b1c0c8a5f3b952530d23d453e7661b9cb348186b8c857",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/toucharea_led/toucharea_led.ino"
+      ]
+    },
+    {
+      "index": 87,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/vanalog_vbar_circularbar_thermometer/example09.ewx",
+      "relative": "individual_widgets/vanalog_vbar_circularbar_thermometer/example09.ewx",
+      "sha256": "977733afacd6b657700968a57f191c4c7197e9c319a0bd51100ae0c7f1d4d15c",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/vanalog_vbar_circularbar_thermometer/vanalog_vbar_circularbar_thermometer.ino"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/advanced/motor_trifasico/teste-20261113T12533.ewx",
+      "relative": "advanced/motor_trifasico/teste-20261113T12533.ewx",
+      "sha256": "4936ece9e982eb067ca29476aebca399cd5ea942241bebe0ab2a9839e2feab7c",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/advanced/motor_trifasico/codigo_display_7in/codigo_display_7in.ino",
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/advanced/motor_trifasico/codigo_placa_motor/codigo_placa_motor.ino"
+      ]
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/advanced/projeto_demo_a/projeto_demo_a.ewx",
+      "relative": "advanced/projeto_demo_a/projeto_demo_a.ewx",
+      "sha256": "febfd7f939fd01f86b709d222b89fc7c16fda3deca4a1d5a8988a3126d2cfdf4",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/advanced/projeto_demo_a/Main/Main.ino"
+      ]
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/advanced/projeto_demo_b/projeto_demo_b.ewx",
+      "relative": "advanced/projeto_demo_b/projeto_demo_b.ewx",
+      "sha256": "b48064d82ad3f817fa5f49b66348918ebbce98af85c5c70694a90dbc85d12edf",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/advanced/projeto_demo_b/Main/Main.ino"
+      ]
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/linechart_labels/example10.ewx",
+      "relative": "individual_widgets/linechart_labels/example10.ewx",
+      "sha256": "54782ae3861ef23f8c36231fa0d354830364553a0fced5588696c7e98e71c88d",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/linechart_labels/linechart_labels.ino"
+      ]
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/linechart_textbutton_navigation/example11.ewx",
+      "relative": "individual_widgets/linechart_textbutton_navigation/example11.ewx",
+      "sha256": "811bf7684b4e7720902018cd154370bea81cfb1ce6c9a5d8a5aa9ba67c053ca4",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/linechart_textbutton_navigation/linechart_textbutton_navigation.ino"
+      ]
+    }
+  ],
+  "inoHashes": [
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/advanced/controle_ambiente/controle_ambiente.ino",
+      "hash": "7de8d5dfaf5e730a94404db0c1f2a444402a7e4a627153ba98b7e3783257f604"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/advanced/motor_trifasico/codigo_display_7in/codigo_display_7in.ino",
+      "hash": "e4dd98fad2b5e2d003ec371aeeb18ede029c5afa87eab30ef357803846605351"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/advanced/motor_trifasico/codigo_placa_motor/codigo_placa_motor.ino",
+      "hash": "20b8e22d03dc88fbece3373a41564b0e9a6e521e816f1c523a727f0f41c4eef5"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/advanced/projeto_demo_a/Main/Main.ino",
+      "hash": "f8901518b679d9f9fef42aebd0f950bafa07a3933d4a1a9a59e08cf21793cfb3"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/advanced/projeto_demo_b/Main/Main.ino",
+      "hash": "546c698874cae9721b0a6bc175e37091a51ce10c98b0337b9fc28e006d39ea52"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/advanced/projeto_demo_c/Main/Main.ino",
+      "hash": "4ca8670bea5e136239477b2f7452373b0b7c7583e2ac71a3c81558c385ff4c6c"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32/gc9a01/gc9a01.ino",
+      "hash": "7a3d2aadc5da302301c1892ca60a416ab6176c0f1d3dc92b9dbd1762a33d4b87"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32/ili9225/ili9225.ino",
+      "hash": "0666d598024e26b2cd5976ba3478f47ffe6e131df0d51c484d65d54e51ae0bc1"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32/ili9488_28_xpt2046/ili9488_28_xpt2046.ino",
+      "hash": "15c12b4591e08a5510115afa6f0676528b186cd6eb2abdacd3f3b7f4c76b7223"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32/ili9488_35_ft6236u/ili9488_35_ft6236u.ino",
+      "hash": "ecfe9225057bd05bf76f6e2b2cb5ef7dd619202deff438137818cc2ad0784676"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32/ili9488_35_xpt2046/ili9488_35_xpt2046.ino",
+      "hash": "b3c72d1464513d14f0a3ef3d0cc76b46b03a8d30043c74025e04187bafbe4c7a"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32/ili9488_40_ft6336u/ili9488_40_ft6336u.ino",
+      "hash": "5ee657e82d83866d85b705664c4bee6951a265c11a6d5c49404d18c78ed2a637"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32/ili9488_40_xpt2046/ili9488_40_xpt2046.ino",
+      "hash": "bf1cc0ac811d9a618386a1845b3007050ccebf4490be22f4376aa79816e7e0a5"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32/pcd8544/pcd8544.ino",
+      "hash": "397d4add83fadfd4396e3502110d3fb04b65c248f088d74eb100f9ee0a509c83"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32/ssd1306/ssd1306.ino",
+      "hash": "2a0ad2cea69e800b5c15930451906d3ccbd7021a69dedc6d5f00667eb303dd30"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32/st7565/st7565.ino",
+      "hash": "5456973eeeb88ad73b2f32320894158c1aba4ea57c54eef6a5015fc6c920344d"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32/st7735_128x128/st7735_128x128.ino",
+      "hash": "dd62aece74ff446cf4454ac8616aa02f5dded816db460bba4824cf9c8a09eb9f"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32/st7735_128x160/st7735_128x160.ino",
+      "hash": "0bcee9d76edea8f2aab3c82df7b92dc495fbd112ab50fcfcca9bef9255192cf2"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32/st7789_240x240/st7789_240x240.ino",
+      "hash": "992b50fbae4c847ece548b956e4b54c5c7c852d4bf485378cc517944e4819b04"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32/st7789_240x320/st7789_240x320.ino",
+      "hash": "f06ccc9faeec2f8784ffb3f3a2a20351e9c3a6908269cd279f9a8ade619573e3"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32/st7789_cst820/st7789_cst820.ino",
+      "hash": "9197813c6226b1aeefa7353eb03b2a089f41b3aac8a18cb2983b44fb15caef22"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32/st7796_ft6336u/st7796_ft6336u.ino",
+      "hash": "1f66d8fc676cc1051a707de9e5f6aa9e4ee0b71dc938cdab1ef5abd6dfe62925"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32/st7796_xpt2046/st7796_xpt2046.ino",
+      "hash": "c463fa29835ecd4b8f29a012a0f6d20e28fb9da468c21b93ab62ef904bf7fd5f"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ek79007_gt911/ek79007_gt911.ino",
+      "hash": "22dbe98326785876ac952b2d275c4484be08d6f43f1b9399dd8426b4781af263"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ek79007_gt911_sc2336/ek79007_gt911_sc2336.ino",
+      "hash": "2f50a75f713d7af52799346889ea1046028ab63cf09b9405cc2c08c1961458df"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/gc9a01/gc9a01.ino",
+      "hash": "17f6945437e18e04a8c42cb985710b604a77d22da31f56aaf661f2571f6f66d9"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ili9225/ili9225.ino",
+      "hash": "7dd8802328abef223e9d7f8abc504e5c7d53129557e01b21f6760d78bb9a9806"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ili9488_28_xpt2046/ili9488_28_xpt2046.ino",
+      "hash": "d71bb37ff288c48ade5c5607f28695e4ee845576af1636ad8b71e3fe8cbf7ee0"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ili9488_35_ft6236u/ili9488_35_ft6236u.ino",
+      "hash": "3005f73755a133b8251d282790e59be703864c6a1f2b8a34c6623b5b7ba7d749"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ili9488_35_xpt2046/ili9488_35_xpt2046.ino",
+      "hash": "425adce9ae326191002f1f1d3f26dda5266c872faa0dbedc8ac77c9b9bfdd7aa"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ili9488_40_ft6336u/ili9488_40_ft6336u.ino",
+      "hash": "d4a3b788fc43652c004c8ab616043c341a7ec76e97b2db1f726b214a2ed9ea74"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ili9488_40_xpt2046/ili9488_40_xpt2046.ino",
+      "hash": "db18a8ed5147942db4c862859d22fd097688dc4d9729b3be57ae0efec7324393"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ili9881c_gt911/ili9881c_gt911.ino",
+      "hash": "87c3580ce264b34598a65f30bae66aa2136a9bc9296ba1a2c084228ff5092bbc"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ili9881c_gt911_ov5647/ili9881c_gt911_ov5647.ino",
+      "hash": "61cf2038d71d86d9396e9d45c76acf3451cdc2379631b184bd6cc665436927b7"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/jd9165_gt911/jd9165_gt911.ino",
+      "hash": "758b30049c48745ab99032a39fe95e4eea7ca605602fa29f620c8a73131ba378"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/jd9365_gsl3680/jd9365_gsl3680.ino",
+      "hash": "b4fe29980ac01e56f6785ba646f470b4874fbeecbb523288c8a119d9a6c631bb"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/jd9365_gsl3680_ov02c10/jd9365_gsl3680_ov02c10.ino",
+      "hash": "b26a3964481ef194409cca38f4026637f1ee95145f0e0460d18a1fc1fada58e6"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/pcd8544/pcd8544.ino",
+      "hash": "5cc0e1f850330653fe8636b9a3197aa8e7e652bce88f0e12b44cdb4d2d9e59b0"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ssd1306/ssd1306.ino",
+      "hash": "19f1b004a3be3cc95aaa112cc1b77b1826339856146ee31cf86abf0e87a4a844"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/st7565/st7565.ino",
+      "hash": "72986f54d353cbff55a2565ea0ca96bec7089c2593921134fca4de7af2804f44"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/st7701_gt911/st7701_gt911.ino",
+      "hash": "41d229df85801fd89b4d176101cd54b7c4ea028f6a8c5f4e9377edf6e497abf3"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/st7701_gt911_ov02c10/st7701_gt911_ov02c10.ino",
+      "hash": "b7abc71544006f02fd96bee14a513a753232dcbb3311d7f5b50a0e5850795eb4"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/st7735_128x128/st7735_128x128.ino",
+      "hash": "46ae6b94a566a3a3ad63efa172f6c5065a5ddd5b886b72a687877ceaea7415a8"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/st7735_128x160/st7735_128x160.ino",
+      "hash": "b9abe6c1c86bbbea7e012e7a13bf964c8892ac26cd88dd5290c04c83c2982587"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/st7789_240x240/st7789_240x240.ino",
+      "hash": "dfccc9e022d1b594c41dd6b5e29e15a956ce61fcec183a3343408fbe89126430"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/st7789_240x320/st7789_240x320.ino",
+      "hash": "065f80517b5cbc04d1226f5da291fbbd187e794aec48d76211b81b5afa528da2"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/st7789_eye/st7789_eye.ino",
+      "hash": "35e20fef20c2b85b825d3e55552f30d604e473e98a82dc223eb3605d57346e8a"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/st7789_eye_ov2710/st7789_eye_ov2710.ino",
+      "hash": "f0a8894ee2e7c2cdd82b5ff8a077ff07902bd0cdb30de43596ea27be32573807"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/st7796_ft6336u/st7796_ft6336u.ino",
+      "hash": "b85782dcfdb6c29b75335a5ff7ce16c700920d51620e8caa12f5ce80c27c170f"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/4827s043_xpt2046/4827s043_xpt2046.ino",
+      "hash": "962a2ebf2b46d0f0d6681f0fc0a5caad58f3b265bfd6e748b50ee6706fa5f655"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/8048s043_gt911/8048s043_gt911.ino",
+      "hash": "3651c8436cebfe7d3f60c0eea520e15edb7963cedb16a4b6a511abbf19c9b697"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/8048s070_gt911/8048s070_gt911.ino",
+      "hash": "fb234c652c4a44903aa6a2a8bc7ed1a73dda6a6a281867a4dcd5af5857c14fd4"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/gc9a01/gc9a01.ino",
+      "hash": "50f6bc492076de6db823be6aafe7fa6e5d878558ed10e4cd47cf00baf19d7a71"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/ili9225/ili9225.ino",
+      "hash": "6cdd4d163e43e668ec9a4556dc48d1af19a4d3718bff4368ec8e2583d1d9d222"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/ili9488_28_xpt2046/ili9488_28_xpt2046.ino",
+      "hash": "661f949ba169841e68acf260876b590748a2895b05434ea63bbcc7a4eb1841f6"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/ili9488_35_ft6236u/ili9488_35_ft6236u.ino",
+      "hash": "f092a2ae9aae44ed48ed484865514f5b0a936fe6ba56d122912321ddb344e7aa"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/ili9488_35_xpt2046/ili9488_35_xpt2046.ino",
+      "hash": "67b418dfc2fe7ddd667e7472064b7885b051698d7f2fb73df4222f2c3019fe94"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/ili9488_40_ft6336u/ili9488_40_ft6336u.ino",
+      "hash": "a1dfd640acb85cea4a1e8abda0e66cc512aaef47ce0bc7c789014458a518a263"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/ili9488_40_xpt2046/ili9488_40_xpt2046.ino",
+      "hash": "b029ebccec1fce11086a86ad44df83ebfa2ea4ba86eea6c118406d7797d499ec"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/pcd8544/pcd8544.ino",
+      "hash": "5c56d007de450a9d04c604349af7a72ce7157ac71b65b9e29d4fda8476b8f13d"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/ssd1306/ssd1306.ino",
+      "hash": "eb64d2475c2e498ced34077930d9c4354244eec3946aba88c6922996cd81d63b"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/st7262_gt911/st7262_gt911.ino",
+      "hash": "bb57efc5e6ddc21a431695ee13ea819d5c90c35d6523a54dcfb878a9a4febdda"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/st7565/st7565.ino",
+      "hash": "8726f6aab41bb0989cf765686441c2c6882927167baad78d3e7a98ba3368f77e"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/st7735_128x128/st7735_128x128.ino",
+      "hash": "49bd0b6e78de5e785ad5c6745e3f0e58d4f121de1d010123d23adef161fa56c3"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/st7735_128x160/st7735_128x160.ino",
+      "hash": "b7129e3185a02ee2f3d52432fcc06ee8058c8fa47213395ff02dd1b42a0aa25b"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/st7789_170x320_8bit/st7789_170x320_8bit.ino",
+      "hash": "dcc5ed2709df7c035cad5f340d127fff577581a6bac7da1535142432d35a0802"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/st7789_240x240/st7789_240x240.ino",
+      "hash": "f599abdfd78aedbad0b2b8437495f4d9d37e94e4217ccbeb7fd75de0b42d2fde"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/st7789_240x320/st7789_240x320.ino",
+      "hash": "2dcbd34d2ff5f7681195cb14ae28285eba54fbb0153538a1cc4725675f52f8c0"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/st7796_ft6336u/st7796_ft6336u.ino",
+      "hash": "fb329a3b4c7a07328f44362904ead0b80d0611a635b1099f6e1e60db51a48232"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/expander/ch422g_rgb_touch_sd/ch422g_rgb_touch_sd.ino",
+      "hash": "c26cb4892d6c1d0e4fdc92de4d26c403e822039a91776bef4fa4a23ec725c250"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/expander/ch422g_sd/ch422g_sd.ino",
+      "hash": "f3650a45ade92f3d503efa32f7008a0f43e9ba96f1b10dfd2981cfc87d934918"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/camera/camera.ino",
+      "hash": "48e5f16924dda62fae447ce959a78d3fbf89bb4d167a784de5720feb580fe842"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/checkbox_relays/checkbox_relays.ino",
+      "hash": "3d05c4313ac410d9d54bd11fbf2694f15054531021964a070cdd4fdbbbacd968"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/checkbox_vbar_label/checkbox_vbar_label.ino",
+      "hash": "d7a49b90a9b3e8c0f3e67e29c7eba47256a83f000d153180255a4cc6e8084177"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/circlebutton_stepper/circlebutton_stepper.ino",
+      "hash": "df5d43271c76f64cb5163ae456ca95c02a1679135c3533d7ae7528145605638a"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/gauge_label_wifi/gauge_label_wifi.ino",
+      "hash": "afdb2ca87d50fba280e0f10dc52cf546660451afc0bd29a7761c62ad248b0140"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/hslider_rgb/hslider_rgb.ino",
+      "hash": "2426cdafaf326ab181b7204e03be1b36c9915983278c9d710488dafd769fd2ef"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/image_navigation/image_navigation.ino",
+      "hash": "91b6f5c5a3397c61726401287996266fdb102262de50dcd98ac985261313d81b"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/label_voltage/label_voltage.ino",
+      "hash": "969e9f0a94c1070bd5de8d71f5e63554653822fec5e7a5c0f672527c9e566243"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/led_rectbutton_motor/led_rectbutton_motor.ino",
+      "hash": "d43b94132175950b52fb75b4e132710aefda7373f89d8369b044c840b696b8eb"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/linechart_labels/linechart_labels.ino",
+      "hash": "debbd9d7ee97ae93c6a2852dc8ec54e0e37139810c4725e5b4c25f8607ec2415"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/linechart_textbutton_navigation/linechart_textbutton_navigation.ino",
+      "hash": "e51bba6ca84e7cb1e9c12a85bf2bb0f0abe3998ffed3a6f4b6187c581d1b13d7"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/numberbox_radiogroup_calculator/numberbox_radiogroup_calculator.ino",
+      "hash": "263072dc538f803e27151f8c6bd8a7d9f1c2f59feeb39495711971fb038288f0"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/numberbox_textbutton_calculator/numberbox_textbutton_calculator.ino",
+      "hash": "cea2894313e2b51dab75ce07ffc1a7afc8cfbe4a7c612e00d81eff9c3ab4f88b"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/radiogroup_leds/radiogroup_leds.ino",
+      "hash": "65183caba0aa6a5c6b3a2fe4a153b1d890ee6fdc5904fbd59688a418be03a48f"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/rectbutton_serial/rectbutton_serial.ino",
+      "hash": "5eabba44daecd544f1191031e2e5dd1e1c5506af5ac5d6151c44634299ae58dd"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/spinbox_alarm/spinbox_alarm.ino",
+      "hash": "e0f7acbd58f9a55ef875cb116d5fa4c1fff223b9577ec60ebc1ca1a9a6b9675b"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/textbox_textbutton_wifi/textbox_textbutton_wifi.ino",
+      "hash": "33895f164600d97b7e91c488c92e78317710b028525d015660dc97d76f24dbef"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/textbutton_serial/textbutton_serial.ino",
+      "hash": "0005605c3a2018dc9a4ea8ad554f0040d9450da10c887a9ed6a85ced3b29fcfc"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/togglebutton_leds/togglebutton_leds.ino",
+      "hash": "4842133739a10fb9820ae1000fa72f107f6448581f6d0db540285f54850afa48"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/toucharea_led/toucharea_led.ino",
+      "hash": "38dfd9367184ac2848342cce7f3419f7a278b67d2dbd8b8f0a9c534710734afa"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/vanalog_vbar_circularbar_thermometer/vanalog_vbar_circularbar_thermometer.ino",
+      "hash": "bc975f07838e60d5fd15c9571011efce9bb3d288030fa8177cc51d70c463998f"
+    },
+    {
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/projeto_a/projeto_a.ino",
+      "hash": "ebc9f2850f039e14d6df3d29132bf5451ca1433c827f9dc4a2fe3144a435828f"
+    }
+  ],
+  "catalogHash": "30b67c86a63f0a8a59edd9238cee6a6f176841e9d20895fbee78f07fb5e2d06d",
+  "backupRoot": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021",
+  "plans": [
+    {
+      "index": 4,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/advanced/projeto_demo_c/projeto_demo_c.ewx",
+      "relative": "advanced/projeto_demo_c/projeto_demo_c.ewx",
+      "sha256": "d4700c798db3f991965be17ea7c3b439f03864cf873cc8f8b30cf743495c70e8",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/advanced/projeto_demo_c/Main/Main.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\advanced\\projeto_demo_c\\projeto_demo_c.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\advanced\\projeto_demo_c\\projeto_demo_c.ewx",
+      "pinChanges": [
+        {
+          "name": "DISP_LED",
+          "before": null,
+          "after": 26
+        },
+        {
+          "name": "DSI_CLOCK_P",
+          "before": null,
+          "after": "dsi.clock.p"
+        },
+        {
+          "name": "DSI_CLOCK_N",
+          "before": null,
+          "after": "dsi.clock.n"
+        },
+        {
+          "name": "DSI_DATA0_P",
+          "before": null,
+          "after": "dsi.data0.p"
+        },
+        {
+          "name": "DSI_DATA0_N",
+          "before": null,
+          "after": "dsi.data0.n"
+        },
+        {
+          "name": "DSI_DATA1_P",
+          "before": null,
+          "after": "dsi.data1.p"
+        },
+        {
+          "name": "DSI_DATA1_N",
+          "before": null,
+          "after": "dsi.data1.n"
+        },
+        {
+          "name": "CAM_INT",
+          "before": null,
+          "after": -1
+        },
+        {
+          "name": "CAM_RST",
+          "before": null,
+          "after": -1
+        },
+        {
+          "name": "CSI_CLOCK_P",
+          "before": null,
+          "after": "csi.clock.p"
+        },
+        {
+          "name": "CSI_CLOCK_N",
+          "before": null,
+          "after": "csi.clock.n"
+        },
+        {
+          "name": "CSI_DATA0_P",
+          "before": null,
+          "after": "csi.data0.p"
+        },
+        {
+          "name": "CSI_DATA0_N",
+          "before": null,
+          "after": "csi.data0.n"
+        },
+        {
+          "name": "CSI_DATA1_P",
+          "before": null,
+          "after": "csi.data1.p"
+        },
+        {
+          "name": "CSI_DATA1_N",
+          "before": null,
+          "after": "csi.data1.n"
+        },
+        {
+          "name": "SD_MISO",
+          "before": -1,
+          "after": 39
+        },
+        {
+          "name": "SD_MOSI",
+          "before": -1,
+          "after": 44
+        },
+        {
+          "name": "SD_SCLK",
+          "before": -1,
+          "after": 43
+        },
+        {
+          "name": "SD_CS",
+          "before": -1,
+          "after": 42
+        }
+      ],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 21,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32/st7796_xpt2046/st7796_xpt2046.ewx",
+      "relative": "edgewx/esp32/st7796_xpt2046/st7796_xpt2046.ewx",
+      "sha256": "94f96743064d074cdae1b7f27c1c444a64b8584213a472d12fc53fa237303b4c",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32/st7796_xpt2046/st7796_xpt2046.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\edgewx\\esp32\\st7796_xpt2046\\st7796_xpt2046.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\edgewx\\esp32\\st7796_xpt2046\\st7796_xpt2046.ewx",
+      "pinChanges": [
+        {
+          "name": "DISP_LED",
+          "before": null,
+          "after": 27
+        },
+        {
+          "name": "SD_MISO",
+          "before": -1,
+          "after": 19
+        },
+        {
+          "name": "SD_MOSI",
+          "before": -1,
+          "after": 23
+        },
+        {
+          "name": "SD_SCLK",
+          "before": -1,
+          "after": 18
+        },
+        {
+          "name": "SD_CS",
+          "before": -1,
+          "after": 5
+        }
+      ],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 22,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ek79007_gt911/ek79007_gt911.ewx",
+      "relative": "edgewx/esp32p4/ek79007_gt911/ek79007_gt911.ewx",
+      "sha256": "0a7634ed1a1b41a62cc308724554a23890947aaf940b9f16d134a6574f3b4c66",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ek79007_gt911/ek79007_gt911.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\edgewx\\esp32p4\\ek79007_gt911\\ek79007_gt911.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\edgewx\\esp32p4\\ek79007_gt911\\ek79007_gt911.ewx",
+      "pinChanges": [
+        {
+          "name": "DISP_LED",
+          "before": null,
+          "after": 26
+        },
+        {
+          "name": "DSI_CLOCK_P",
+          "before": null,
+          "after": "dsi.clock.p"
+        },
+        {
+          "name": "DSI_CLOCK_N",
+          "before": null,
+          "after": "dsi.clock.n"
+        },
+        {
+          "name": "DSI_DATA0_P",
+          "before": null,
+          "after": "dsi.data0.p"
+        },
+        {
+          "name": "DSI_DATA0_N",
+          "before": null,
+          "after": "dsi.data0.n"
+        },
+        {
+          "name": "DSI_DATA1_P",
+          "before": null,
+          "after": "dsi.data1.p"
+        },
+        {
+          "name": "DSI_DATA1_N",
+          "before": null,
+          "after": "dsi.data1.n"
+        },
+        {
+          "name": "CAM_INT",
+          "before": null,
+          "after": -1
+        },
+        {
+          "name": "CAM_RST",
+          "before": null,
+          "after": -1
+        },
+        {
+          "name": "CSI_CLOCK_P",
+          "before": null,
+          "after": "csi.clock.p"
+        },
+        {
+          "name": "CSI_CLOCK_N",
+          "before": null,
+          "after": "csi.clock.n"
+        },
+        {
+          "name": "CSI_DATA0_P",
+          "before": null,
+          "after": "csi.data0.p"
+        },
+        {
+          "name": "CSI_DATA0_N",
+          "before": null,
+          "after": "csi.data0.n"
+        },
+        {
+          "name": "CSI_DATA1_P",
+          "before": null,
+          "after": "csi.data1.p"
+        },
+        {
+          "name": "CSI_DATA1_N",
+          "before": null,
+          "after": "csi.data1.n"
+        },
+        {
+          "name": "SD_MISO",
+          "before": -1,
+          "after": 39
+        },
+        {
+          "name": "SD_MOSI",
+          "before": -1,
+          "after": 44
+        },
+        {
+          "name": "SD_SCLK",
+          "before": -1,
+          "after": 43
+        },
+        {
+          "name": "SD_CS",
+          "before": -1,
+          "after": 42
+        },
+        {
+          "name": "CAM_SDA",
+          "before": null,
+          "after": 7
+        },
+        {
+          "name": "CAM_SCL",
+          "before": null,
+          "after": 8
+        }
+      ],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 23,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ek79007_gt911_sc2336/ek79007_gt911_sc2336.ewx",
+      "relative": "edgewx/esp32p4/ek79007_gt911_sc2336/ek79007_gt911_sc2336.ewx",
+      "sha256": "08d9ba77397712dfbd805b53d42bc7bdeb1254f04643bc88b998dd88a7315fbd",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ek79007_gt911_sc2336/ek79007_gt911_sc2336.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\edgewx\\esp32p4\\ek79007_gt911_sc2336\\ek79007_gt911_sc2336.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\edgewx\\esp32p4\\ek79007_gt911_sc2336\\ek79007_gt911_sc2336.ewx",
+      "pinChanges": [
+        {
+          "name": "DISP_LED",
+          "before": null,
+          "after": 26
+        },
+        {
+          "name": "DSI_CLOCK_P",
+          "before": null,
+          "after": "dsi.clock.p"
+        },
+        {
+          "name": "DSI_CLOCK_N",
+          "before": null,
+          "after": "dsi.clock.n"
+        },
+        {
+          "name": "DSI_DATA0_P",
+          "before": null,
+          "after": "dsi.data0.p"
+        },
+        {
+          "name": "DSI_DATA0_N",
+          "before": null,
+          "after": "dsi.data0.n"
+        },
+        {
+          "name": "DSI_DATA1_P",
+          "before": null,
+          "after": "dsi.data1.p"
+        },
+        {
+          "name": "DSI_DATA1_N",
+          "before": null,
+          "after": "dsi.data1.n"
+        },
+        {
+          "name": "CAM_INT",
+          "before": null,
+          "after": -1
+        },
+        {
+          "name": "CAM_RST",
+          "before": null,
+          "after": -1
+        },
+        {
+          "name": "CSI_CLOCK_P",
+          "before": null,
+          "after": "csi.clock.p"
+        },
+        {
+          "name": "CSI_CLOCK_N",
+          "before": null,
+          "after": "csi.clock.n"
+        },
+        {
+          "name": "CSI_DATA0_P",
+          "before": null,
+          "after": "csi.data0.p"
+        },
+        {
+          "name": "CSI_DATA0_N",
+          "before": null,
+          "after": "csi.data0.n"
+        },
+        {
+          "name": "CSI_DATA1_P",
+          "before": null,
+          "after": "csi.data1.p"
+        },
+        {
+          "name": "CSI_DATA1_N",
+          "before": null,
+          "after": "csi.data1.n"
+        },
+        {
+          "name": "SD_MISO",
+          "before": -1,
+          "after": 39
+        },
+        {
+          "name": "SD_MOSI",
+          "before": -1,
+          "after": 44
+        },
+        {
+          "name": "SD_SCLK",
+          "before": -1,
+          "after": 43
+        },
+        {
+          "name": "SD_CS",
+          "before": -1,
+          "after": 42
+        }
+      ],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 26,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ili9488_28_xpt2046/ili9488_28_xpt2046.ewx",
+      "relative": "edgewx/esp32p4/ili9488_28_xpt2046/ili9488_28_xpt2046.ewx",
+      "sha256": "678f59d57ffb9365f0ac6ab103edcd29d7c7489ee35957a3ecd64d595e85f4e4",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ili9488_28_xpt2046/ili9488_28_xpt2046.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\edgewx\\esp32p4\\ili9488_28_xpt2046\\ili9488_28_xpt2046.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\edgewx\\esp32p4\\ili9488_28_xpt2046\\ili9488_28_xpt2046.ewx",
+      "pinChanges": [
+        {
+          "name": "SD_MOSI",
+          "before": -1,
+          "after": 51
+        },
+        {
+          "name": "SD_SCLK",
+          "before": -1,
+          "after": 31
+        }
+      ],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 27,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ili9488_35_ft6236u/ili9488_35_ft6236u.ewx",
+      "relative": "edgewx/esp32p4/ili9488_35_ft6236u/ili9488_35_ft6236u.ewx",
+      "sha256": "cb6df42ead9271bcaa76a4048e4e58219be4a686a0c8b2840898a46894bdc27c",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ili9488_35_ft6236u/ili9488_35_ft6236u.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\edgewx\\esp32p4\\ili9488_35_ft6236u\\ili9488_35_ft6236u.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\edgewx\\esp32p4\\ili9488_35_ft6236u\\ili9488_35_ft6236u.ewx",
+      "pinChanges": [
+        {
+          "name": "SD_MOSI",
+          "before": -1,
+          "after": 51
+        },
+        {
+          "name": "SD_SCLK",
+          "before": -1,
+          "after": 31
+        }
+      ],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 28,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ili9488_35_xpt2046/ili9488_35_xpt2046.ewx",
+      "relative": "edgewx/esp32p4/ili9488_35_xpt2046/ili9488_35_xpt2046.ewx",
+      "sha256": "266c5677916f78b12e234275ea2ae990a835c9d453db4bf0d66b5935ba2c5cc7",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ili9488_35_xpt2046/ili9488_35_xpt2046.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\edgewx\\esp32p4\\ili9488_35_xpt2046\\ili9488_35_xpt2046.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\edgewx\\esp32p4\\ili9488_35_xpt2046\\ili9488_35_xpt2046.ewx",
+      "pinChanges": [
+        {
+          "name": "SD_MOSI",
+          "before": -1,
+          "after": 51
+        },
+        {
+          "name": "SD_SCLK",
+          "before": -1,
+          "after": 31
+        }
+      ],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 30,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ili9488_40_xpt2046/ili9488_40_xpt2046.ewx",
+      "relative": "edgewx/esp32p4/ili9488_40_xpt2046/ili9488_40_xpt2046.ewx",
+      "sha256": "46d462f1022e579eb47333ac46a25eb4002e11ccc5d7e094d6aee703d279f0db",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32p4/ili9488_40_xpt2046/ili9488_40_xpt2046.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\edgewx\\esp32p4\\ili9488_40_xpt2046\\ili9488_40_xpt2046.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\edgewx\\esp32p4\\ili9488_40_xpt2046\\ili9488_40_xpt2046.ewx",
+      "pinChanges": [
+        {
+          "name": "SD_MOSI",
+          "before": -1,
+          "after": 51
+        },
+        {
+          "name": "SD_SCLK",
+          "before": -1,
+          "after": 31
+        }
+      ],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 48,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/4827s043_xpt2046/4827s043_xpt2046.ewx",
+      "relative": "edgewx/esp32s3/4827s043_xpt2046/4827s043_xpt2046.ewx",
+      "sha256": "ccc53198b0209133a01b5fb32550f4d9b7eb9ec82c5cad0d0bd7a4642e296c74",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/4827s043_xpt2046/4827s043_xpt2046.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\edgewx\\esp32s3\\4827s043_xpt2046\\4827s043_xpt2046.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\edgewx\\esp32s3\\4827s043_xpt2046\\4827s043_xpt2046.ewx",
+      "pinChanges": [
+        {
+          "name": "SD_CS",
+          "before": 38,
+          "after": 10
+        }
+      ],
+      "removedPins": [],
+      "configChanges": {
+        "sharedSpi": [
+          0,
+          3
+        ],
+        "useSharedSPI": [
+          false,
+          true
+        ],
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 49,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/8048s043_gt911/8048s043_gt911.ewx",
+      "relative": "edgewx/esp32s3/8048s043_gt911/8048s043_gt911.ewx",
+      "sha256": "8ead80ac020e02683925a1f5af5c6649a604b6cb2940bf45ea6d359c8d0efd23",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/8048s043_gt911/8048s043_gt911.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\edgewx\\esp32s3\\8048s043_gt911\\8048s043_gt911.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\edgewx\\esp32s3\\8048s043_gt911\\8048s043_gt911.ewx",
+      "pinChanges": [
+        {
+          "name": "SD_MISO",
+          "before": -1,
+          "after": 13
+        },
+        {
+          "name": "SD_MOSI",
+          "before": -1,
+          "after": 11
+        },
+        {
+          "name": "SD_SCLK",
+          "before": -1,
+          "after": 12
+        },
+        {
+          "name": "SD_CS",
+          "before": -1,
+          "after": 10
+        }
+      ],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 50,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/8048s070_gt911/8048s070_gt911.ewx",
+      "relative": "edgewx/esp32s3/8048s070_gt911/8048s070_gt911.ewx",
+      "sha256": "b9942f4e27ebcd78cb28b48c99214f63736bb8d72b41cc5d90c8cbd0c975e087",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/8048s070_gt911/8048s070_gt911.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\edgewx\\esp32s3\\8048s070_gt911\\8048s070_gt911.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\edgewx\\esp32s3\\8048s070_gt911\\8048s070_gt911.ewx",
+      "pinChanges": [
+        {
+          "name": "SD_MISO",
+          "before": -1,
+          "after": 13
+        },
+        {
+          "name": "SD_MOSI",
+          "before": -1,
+          "after": 11
+        },
+        {
+          "name": "SD_SCLK",
+          "before": -1,
+          "after": 12
+        },
+        {
+          "name": "SD_CS",
+          "before": -1,
+          "after": 10
+        }
+      ],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 53,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/ili9488_28_xpt2046/ili9488_28_xpt2046.ewx",
+      "relative": "edgewx/esp32s3/ili9488_28_xpt2046/ili9488_28_xpt2046.ewx",
+      "sha256": "bc4f12120a1a1260749ac4386b599b9e64a04c971632582182874038ef8cb066",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/ili9488_28_xpt2046/ili9488_28_xpt2046.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\edgewx\\esp32s3\\ili9488_28_xpt2046\\ili9488_28_xpt2046.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\edgewx\\esp32s3\\ili9488_28_xpt2046\\ili9488_28_xpt2046.ewx",
+      "pinChanges": [
+        {
+          "name": "SD_MOSI",
+          "before": -1,
+          "after": 11
+        },
+        {
+          "name": "SD_SCLK",
+          "before": -1,
+          "after": 12
+        }
+      ],
+      "removedPins": [],
+      "configChanges": {
+        "isIPS": [
+          false,
+          true
+        ],
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 54,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/ili9488_35_ft6236u/ili9488_35_ft6236u.ewx",
+      "relative": "edgewx/esp32s3/ili9488_35_ft6236u/ili9488_35_ft6236u.ewx",
+      "sha256": "095c0f12ea6d4c2aa09f82a4ac9f400d95e18f18b9ec38f0a106540eb574349f",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/ili9488_35_ft6236u/ili9488_35_ft6236u.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\edgewx\\esp32s3\\ili9488_35_ft6236u\\ili9488_35_ft6236u.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\edgewx\\esp32s3\\ili9488_35_ft6236u\\ili9488_35_ft6236u.ewx",
+      "pinChanges": [
+        {
+          "name": "SD_MOSI",
+          "before": -1,
+          "after": 11
+        },
+        {
+          "name": "SD_SCLK",
+          "before": -1,
+          "after": 12
+        }
+      ],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 55,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/ili9488_35_xpt2046/ili9488_35_xpt2046.ewx",
+      "relative": "edgewx/esp32s3/ili9488_35_xpt2046/ili9488_35_xpt2046.ewx",
+      "sha256": "8eaee5211ce9cf6658f96e5bdab45311aee72f2d9c28def1753b3364fec7cf0b",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/ili9488_35_xpt2046/ili9488_35_xpt2046.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\edgewx\\esp32s3\\ili9488_35_xpt2046\\ili9488_35_xpt2046.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\edgewx\\esp32s3\\ili9488_35_xpt2046\\ili9488_35_xpt2046.ewx",
+      "pinChanges": [
+        {
+          "name": "SD_MOSI",
+          "before": -1,
+          "after": 11
+        },
+        {
+          "name": "SD_SCLK",
+          "before": -1,
+          "after": 12
+        }
+      ],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 57,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/ili9488_40_xpt2046/ili9488_40_xpt2046.ewx",
+      "relative": "edgewx/esp32s3/ili9488_40_xpt2046/ili9488_40_xpt2046.ewx",
+      "sha256": "dd16e57df4dac47ad9d05dbcfffee85cda88879f5ae820c4f35ff389a33c74aa",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/ili9488_40_xpt2046/ili9488_40_xpt2046.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\edgewx\\esp32s3\\ili9488_40_xpt2046\\ili9488_40_xpt2046.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\edgewx\\esp32s3\\ili9488_40_xpt2046\\ili9488_40_xpt2046.ewx",
+      "pinChanges": [
+        {
+          "name": "SD_MOSI",
+          "before": -1,
+          "after": 11
+        },
+        {
+          "name": "SD_SCLK",
+          "before": -1,
+          "after": 12
+        }
+      ],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 60,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/st7262_gt911/st7262_gt911.ewx",
+      "relative": "edgewx/esp32s3/st7262_gt911/st7262_gt911.ewx",
+      "sha256": "ae1d1f157a9abb4dd40a8e956c526702600def3300bbcaefd5e2325990dba4a7",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/st7262_gt911/st7262_gt911.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\edgewx\\esp32s3\\st7262_gt911\\st7262_gt911.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\edgewx\\esp32s3\\st7262_gt911\\st7262_gt911.ewx",
+      "pinChanges": [
+        {
+          "name": "TP_RST",
+          "before": null,
+          "after": 1
+        },
+        {
+          "name": "LCD_BL",
+          "before": null,
+          "after": 2
+        },
+        {
+          "name": "LCD_RST",
+          "before": null,
+          "after": 3
+        },
+        {
+          "name": "USB_SEL",
+          "before": null,
+          "after": 5
+        },
+        {
+          "name": "TOUCH_RST",
+          "before": -1,
+          "after": 1
+        },
+        {
+          "name": "EXPANDER_SDA",
+          "before": null,
+          "after": 8
+        },
+        {
+          "name": "EXPANDER_SCL",
+          "before": null,
+          "after": 9
+        }
+      ],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          "",
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 64,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/st7789_170x320_8bit/st7789_170x320_8bit.ewx",
+      "relative": "edgewx/esp32s3/st7789_170x320_8bit/st7789_170x320_8bit.ewx",
+      "sha256": "b392fac8d5f69a53b70a6c4b6532b96278360ed9fc58a131626144ac32020e39",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/st7789_170x320_8bit/st7789_170x320_8bit.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\edgewx\\esp32s3\\st7789_170x320_8bit\\st7789_170x320_8bit.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\edgewx\\esp32s3\\st7789_170x320_8bit\\st7789_170x320_8bit.ewx",
+      "pinChanges": [
+        {
+          "name": "DISP_BL",
+          "before": null,
+          "after": 38
+        }
+      ],
+      "removedPins": [
+        {
+          "name": "SD_MISO",
+          "value": -1
+        },
+        {
+          "name": "SD_MOSI",
+          "value": -1
+        },
+        {
+          "name": "SD_SCLK",
+          "value": -1
+        },
+        {
+          "name": "SD_CS",
+          "value": -1
+        }
+      ],
+      "configChanges": {
+        "isIPS": [
+          false,
+          true
+        ],
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 69,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/checkbox_relays/example01.ewx",
+      "relative": "individual_widgets/checkbox_relays/example01.ewx",
+      "sha256": "c336d61015bcebc40941290b6daa3558db881dd57be440f4b042202d41c0bedc",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/checkbox_relays/checkbox_relays.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\individual_widgets\\checkbox_relays\\example01.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\individual_widgets\\checkbox_relays\\example01.ewx",
+      "pinChanges": [],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 70,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/circlebutton_stepper/example04.ewx",
+      "relative": "individual_widgets/circlebutton_stepper/example04.ewx",
+      "sha256": "90acaebc595dbec02b00909e2bbc41d02655bb18f2cb94d4d9142926394a93aa",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/circlebutton_stepper/circlebutton_stepper.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\individual_widgets\\circlebutton_stepper\\example04.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\individual_widgets\\circlebutton_stepper\\example04.ewx",
+      "pinChanges": [],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 71,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/gauge_label_wifi/example12.ewx",
+      "relative": "individual_widgets/gauge_label_wifi/example12.ewx",
+      "sha256": "321a2d94b9c5e63f1c26e5016b387eb6c4f4289afa433683403722cfef1035d0",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/gauge_label_wifi/gauge_label_wifi.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\individual_widgets\\gauge_label_wifi\\example12.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\individual_widgets\\gauge_label_wifi\\example12.ewx",
+      "pinChanges": [],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 72,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/hslider_rgb/example13.ewx",
+      "relative": "individual_widgets/hslider_rgb/example13.ewx",
+      "sha256": "48e461789289e3c357268406878d4c4d35ee0f960cd23f383e979ce5fe8ad524",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/hslider_rgb/hslider_rgb.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\individual_widgets\\hslider_rgb\\example13.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\individual_widgets\\hslider_rgb\\example13.ewx",
+      "pinChanges": [],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 73,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/image_navigation/example08.ewx",
+      "relative": "individual_widgets/image_navigation/example08.ewx",
+      "sha256": "5c173c6db6ccebd139a6d717ff202065d612b26278e4c4f7b82351244d41f6c0",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/image_navigation/image_navigation.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\individual_widgets\\image_navigation\\example08.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\individual_widgets\\image_navigation\\example08.ewx",
+      "pinChanges": [],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 74,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/label_voltage/example15.ewx",
+      "relative": "individual_widgets/label_voltage/example15.ewx",
+      "sha256": "1829bc6308cc9e8498f35644a64d95d061d9518d0723b57c78604f0ec1678e23",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/label_voltage/label_voltage.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\individual_widgets\\label_voltage\\example15.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\individual_widgets\\label_voltage\\example15.ewx",
+      "pinChanges": [],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 75,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/led_rectbutton_motor/example05.ewx",
+      "relative": "individual_widgets/led_rectbutton_motor/example05.ewx",
+      "sha256": "5138ff3f61cd0f42117d5e6085395ed7083d5b0ff56aff4d1976fa876e852704",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/led_rectbutton_motor/led_rectbutton_motor.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\individual_widgets\\led_rectbutton_motor\\example05.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\individual_widgets\\led_rectbutton_motor\\example05.ewx",
+      "pinChanges": [],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 78,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/numberbox_radiogroup_calculator/example18.ewx",
+      "relative": "individual_widgets/numberbox_radiogroup_calculator/example18.ewx",
+      "sha256": "7facd5a3db3d207d9e66d3711aa6feb73d8a25f5ef7fbb67b24ffede7a738f4c",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/numberbox_radiogroup_calculator/numberbox_radiogroup_calculator.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\individual_widgets\\numberbox_radiogroup_calculator\\example18.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\individual_widgets\\numberbox_radiogroup_calculator\\example18.ewx",
+      "pinChanges": [],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 79,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/numberbox_textbutton_calculator/example19.ewx",
+      "relative": "individual_widgets/numberbox_textbutton_calculator/example19.ewx",
+      "sha256": "c9ffda3639eaed5d07ba77d449d57852f948a277425c9f5dee692a5da0e162b9",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/numberbox_textbutton_calculator/numberbox_textbutton_calculator.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\individual_widgets\\numberbox_textbutton_calculator\\example19.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\individual_widgets\\numberbox_textbutton_calculator\\example19.ewx",
+      "pinChanges": [],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 80,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/radiogroup_leds/example6.ewx",
+      "relative": "individual_widgets/radiogroup_leds/example6.ewx",
+      "sha256": "29ac9b153072523ef31b8f97b0327d7121a2895ab920d6ae8064ce6948ebc6d0",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/radiogroup_leds/radiogroup_leds.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\individual_widgets\\radiogroup_leds\\example6.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\individual_widgets\\radiogroup_leds\\example6.ewx",
+      "pinChanges": [],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 81,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/rectbutton_serial/example03.ewx",
+      "relative": "individual_widgets/rectbutton_serial/example03.ewx",
+      "sha256": "a6b05ad0ce9bfd03243da99b99528f269216a69231366494dd74206b5f68c054",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/rectbutton_serial/rectbutton_serial.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\individual_widgets\\rectbutton_serial\\example03.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\individual_widgets\\rectbutton_serial\\example03.ewx",
+      "pinChanges": [],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 82,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/spinbox_alarm/example14.ewx",
+      "relative": "individual_widgets/spinbox_alarm/example14.ewx",
+      "sha256": "be07f898c1f9fda4e441119de8aac0242e21db37fdbbfaf909a59afd17f578b7",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/spinbox_alarm/spinbox_alarm.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\individual_widgets\\spinbox_alarm\\example14.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\individual_widgets\\spinbox_alarm\\example14.ewx",
+      "pinChanges": [],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 83,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/textbox_textbutton_wifi/example17.ewx",
+      "relative": "individual_widgets/textbox_textbutton_wifi/example17.ewx",
+      "sha256": "e77a700dde6238cd8416ef1f89d45c7b744d6e6665799234c848cbbb18395403",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/textbox_textbutton_wifi/textbox_textbutton_wifi.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\individual_widgets\\textbox_textbutton_wifi\\example17.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\individual_widgets\\textbox_textbutton_wifi\\example17.ewx",
+      "pinChanges": [],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 84,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/textbutton_serial/example07.ewx",
+      "relative": "individual_widgets/textbutton_serial/example07.ewx",
+      "sha256": "4c04fed312cd067317f418548e5e3f86d5cb23bcc7e5f856ad056d5dc53313b9",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/textbutton_serial/textbutton_serial.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\individual_widgets\\textbutton_serial\\example07.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\individual_widgets\\textbutton_serial\\example07.ewx",
+      "pinChanges": [],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 85,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/togglebutton_leds/example02.ewx",
+      "relative": "individual_widgets/togglebutton_leds/example02.ewx",
+      "sha256": "3a302e8eb40c2602696ef38ec0c7e7625eaf1d924351f0eae49ef863a4b2ab45",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/togglebutton_leds/togglebutton_leds.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\individual_widgets\\togglebutton_leds\\example02.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\individual_widgets\\togglebutton_leds\\example02.ewx",
+      "pinChanges": [],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 86,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/toucharea_led/example16.ewx",
+      "relative": "individual_widgets/toucharea_led/example16.ewx",
+      "sha256": "c9428f73832d6e77f06b1c0c8a5f3b952530d23d453e7661b9cb348186b8c857",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/toucharea_led/toucharea_led.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\individual_widgets\\toucharea_led\\example16.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\individual_widgets\\toucharea_led\\example16.ewx",
+      "pinChanges": [],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    },
+    {
+      "index": 87,
+      "path": "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/vanalog_vbar_circularbar_thermometer/example09.ewx",
+      "relative": "individual_widgets/vanalog_vbar_circularbar_thermometer/example09.ewx",
+      "sha256": "977733afacd6b657700968a57f191c4c7197e9c319a0bd51100ae0c7f1d4d15c",
+      "inos": [
+        "C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/individual_widgets/vanalog_vbar_circularbar_thermometer/vanalog_vbar_circularbar_thermometer.ino"
+      ],
+      "candidate": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\candidates\\individual_widgets\\vanalog_vbar_circularbar_thermometer\\example09.json",
+      "backup": "C:\\arduino_edgewx\\portable\\sketchbook\\libraries\\displaywx\\project-migration-backups\\20261204-170021\\originals\\individual_widgets\\vanalog_vbar_circularbar_thermometer\\example09.ewx",
+      "pinChanges": [],
+      "removedPins": [],
+      "configChanges": {
+        "hardwareTopology": [
+          null,
+          "wired"
+        ]
+      }
+    }
+  ]
+}

@@ -2876,3 +2876,18 @@ Se `openConfig()` devolver false, a câmera não está pronta. Confira `CAM_OV56
 4. Se o dedo ficar torto, volte na [seção 9](#9-rotação-cores-ips-espelho-e-spi-compartilhado) e mude um flag do toque.
 5. Se a cor ficar trocada, acrescente `IS_BGR` ou `INVERT_COLORS_BITS` em `user_setup.h`.
 6. Se a câmera não aparecer, confira se o chip da placa é ESP32-P4 e se o define da câmera é o do sensor soldado.
+
+
+## Waveshare RGB ST7262 com CH422G e GT911
+
+O perfil implementado é ESP32-S3-Touch-LCD-4.3B, 800x480 (preset EDGEwx 19). Inclua `boards/waveshare_rgb_ch422g.h` e mantenha uma instância `WaveshareRgbCh422g` durante a vida do display. `begin(bool enableTouch = true)` deve executar no setup, antes de iniciar tarefas: usa Wire em SDA8/SCL9, 400 kHz, configura CH422G, mantém backlight apagado, reseta LCD e, quando habilitado, seleciona GT911 em 0x5D com INT4 baixo. Retorna false em falhas de I2C. Não reinicialize a placa enquanto as tarefas de touch estiverem ativas.
+
+IO1 é reset do touch, IO2 é backlight e IO3 é reset do LCD, todos no expansor. Não são GPIO1/2/3 do ESP32. Após iniciar Arduino_RGB_Display, chame `setBacklight(true)`. O método retorna bool, preserva os outros bits e serializa chamadas entre tarefas por mutex; não é uma API de ISR nem PWM. Wire provê a sincronização das transações do barramento compartilhado. IO4/IO5 mantêm o estado inicial do perfil (SD desmarcado e seleção auxiliar preservada). Para SD com CS no expansor, use SDConfig com csType=GPIO_EXPANDER e expander=&boardControls. Para pinos e barramento definidos pelo sketch, consulte [Expansores e geração de código](EXPANSORES_E_GERACAO.md).
+
+Com `TOUCH_GT911`, a nova API `bool DisplayWX::startTouchGT911AfterReset(uint16_t w, uint16_t h, uint8_t rotation, int8_t pinINT, uint8_t address = 0x5D)` reutiliza Wire já inicializado e o reset feito pela placa. Ela não faz Wire.begin nem aciona reset/INT como saída; só aceita o touch após leitura e configuração bem-sucedidas. Na falha, o touch permanece parado e sem interrupção armável. Use INT4 e confira o retorno antes de iniciar a leitura. Não é necessário `TOUCH_GT911_EXPAND`, GPIO0 fictício ou converter reset -1 para uint8_t. A inicialização antiga `startTouchGT911` e a leitura comum permanecem disponíveis para os outros modelos.
+
+O modo externo usa `TouchScreen::startAsGT911AfterReset` e `TAMC_GT911::ResetMode::External`/`beginAfterReset`. A área de configuração do TAMC inclui agora espaço para o byte de checksum, além dos 185 bytes lidos; isso elimina a escrita além do buffer existente sem mudar a sequência de reset legada.
+
+Sem touch, use `begin(false)` e controle normalmente LCD/backlight; omita o define e a inicialização GT911. Os exemplos exportados pelo EDGEwx fazem essa seleção automaticamente. O RGB segue DATA0–4=B, DATA5–10=G, DATA11–15=R, reorganizados para R/G/B no construtor. `useBigEndian` permanece falso nesse painel.
+
+Validação automática: `tests/run_host_tests.ps1` inclui sequência e falhas CH422G, concorrência de backlight, inicialização GT911 externa e regressão do reset/leitura legado. Passe `-CompilerDirectory` apontando para um Clang compatível com a STL instalada. Essas verificações e compilações não substituem o reteste físico de cores, touch e backlight.

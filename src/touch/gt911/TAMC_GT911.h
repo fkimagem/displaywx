@@ -151,6 +151,11 @@ class TP_Point {
 class TAMC_GT911 {
   public:
     TAMC_GT911(uint8_t _sda, uint8_t _scl, uint8_t _int, uint8_t _rst, uint16_t _width, uint16_t _height);
+    // Explicit mode: Wire and the physical reset/address selection are already prepared.
+    enum class ResetMode { External };
+    TAMC_GT911(ResetMode, uint16_t _width, uint16_t _height);
+    TAMC_GT911(ResetMode, uint16_t _width, uint16_t _height, TwoWire &wire);
+    bool beginAfterReset(uint8_t _addr=GT911_ADDR1);
     void begin(uint8_t _addr=GT911_ADDR1);
     void reset();
     void setRotation(uint8_t rot);
@@ -167,6 +172,10 @@ class TAMC_GT911 {
     uint16_t m_savedY = 0;
 
   private:
+    bool initializeConfig();
+    bool externalReset = false;
+    bool writesOk = true;
+    TwoWire *m_wire;
     void calculateChecksum();
     void reflashConfig();
     // static void ARDUINO_ISR_ATTR onInterrupt();
@@ -178,13 +187,13 @@ class TAMC_GT911 {
     bool readBlockData(uint8_t *buf, uint16_t reg, uint8_t size);
     uint8_t rotation = ROTATION_NORMAL;
     uint8_t addr;
-    uint8_t pinSda;
-    uint8_t pinScl;
-    uint8_t pinInt;
-    uint8_t pinRst;
+    int16_t pinSda = -1;
+    int16_t pinScl = -1;
+    int16_t pinInt = -1;
+    int16_t pinRst = -1;
     uint16_t width;
     uint16_t height;
-    uint8_t configBuf[GT911_CONFIG_SIZE];
+    uint8_t configBuf[GT911_CONFIG_SIZE + 1];
     // uint8_t *configBuf;
 };
 

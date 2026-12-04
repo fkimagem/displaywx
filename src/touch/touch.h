@@ -227,6 +227,7 @@ public:
   void startAsCST816(uint16_t w, uint16_t h, uint8_t _rotation, uint8_t pinSDA, uint8_t pinSCL, uint8_t pinINT, uint8_t pinRST);
 
   #elif defined(TOUCH_GT911)
+  bool startAsGT911AfterReset(uint16_t w, uint16_t h, uint8_t rotation, int8_t pinINT, uint8_t address = 0x5D, TwoWire *wire = nullptr);
   void startAsGT911(uint16_t w, uint16_t h, uint8_t _rotation, uint8_t pinSDA, uint8_t pinSCL, uint8_t pinINT, uint8_t pinRST);
 
   #elif defined(TOUCH_GT911_WAVESHARE)

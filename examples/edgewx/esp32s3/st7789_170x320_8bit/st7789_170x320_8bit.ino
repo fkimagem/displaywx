@@ -66,7 +66,7 @@ const int DISP_D7 = 48;
 const int DISP_PWD = 15;
 const int DISP_RST = 5;
 const uint8_t rotationScreen = 0;
-const bool isIPS = false;
+const bool isIPS = true;
 
 void loadWidgets();
 void DisplayLab();

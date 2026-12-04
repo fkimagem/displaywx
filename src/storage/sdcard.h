@@ -5,6 +5,7 @@
 #if defined(DFK_SD)
 
 #include "sdpolicy.h"
+#include "sdconfig.h"
 
 #include <FS.h>
 #include <SD.h>
@@ -12,19 +13,6 @@
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
-
-/// Configuração de montagem do cartão. Os pinos pertencem ao sketch.
-/// Com initializeSPI verdadeiro, a instância SPI ainda não pode ter sido iniciada:
-/// SPI.begin() em um barramento ativo ignora os pinos novos. A DisplayWX não chama SPI.end().
-struct SDConfig {
-    int8_t cs = -1;
-    int8_t sck = -1;
-    int8_t miso = -1;
-    int8_t mosi = -1;
-    SPIClass *spi = &SPI;
-    uint32_t frequencyHz = displaywx::storage::kSdDefaultFrequencyHz;
-    bool initializeSPI = true;
-};
 
 namespace displaywx {
 namespace storage {
@@ -72,6 +60,8 @@ private:
     SDConfig m_config;
     bool m_mounted;
     bool m_busPrepared;
+    fs::FS *m_filesystem;
+    bool m_expanderPending; // includes failed mounts whose CS still needs release
     SPIClass *m_preparedSpi;
     int8_t m_preparedSck;
     int8_t m_preparedMiso;
