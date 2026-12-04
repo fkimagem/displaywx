@@ -36,7 +36,7 @@ uint16_t WidgetBase::screenHeight = 240;
 // unsigned long WidgetBase::sharedTime = 0;
 std::atomic<functionLoadScreen_t> WidgetBase::loadScreen{nullptr};
 #if defined(DFK_SD)
-fs::SDFS *WidgetBase::mySD = nullptr;
+fs::FS *WidgetBase::mySD = nullptr;
 #endif
 
 /**

@@ -4,24 +4,26 @@ Gerado em 2026-12-01T14:45:14-03:00.
 
 Catálogo: [boards.min.json](https://raw.githubusercontent.com/fkimagem/public/refs/heads/main/boards.min.json), consultado em 2026-12-01; SHA-256 `ea9f68d9f8a12cbbd2ec0b5896cc56e867b293ffbdbfbc2108ac1347d246dbc8`. Foram examinados 58 projetos de referência; as variantes com/sem câmera podem compartilhar a mesma referência.
 
-Foram gerados arquivos para os 63 exemplos: **17 ESP32, 20 ESP32-S3 e 26 ESP32-P4**, sendo 58 sem câmera e 5 com câmera. **62 conjuntos concluídos documentalmente; 1 pendente(s) de integração de hardware.** Cada pasta contém `.ino`, `.ewx`, `screenshot.png`, `example.properties` e `user_setup.h`. A autoria das telas, configuração, geração, exportação, salvamento, captura e reabertura foram realizadas pelo MCP EDGEwx. Não foram usados componentes ou estilos.
+Foram gerados arquivos para os 63 exemplos: **17 ESP32, 20 ESP32-S3 e 26 ESP32-P4**, sendo 58 sem câmera e 5 com câmera. **Na entrega original, 62 conjuntos estavam concluídos documentalmente e 1 pendente. A integração RGB/CH422G do exemplo 47 foi implementada em 2026-12-02, conforme atualização abaixo.** Cada pasta contém `.ino`, `.ewx`, `screenshot.png`, `example.properties` e `user_setup.h`. A autoria das telas, configuração, geração, exportação, salvamento, captura e reabertura foram realizadas pelo MCP EDGEwx. Não foram usados componentes ou estilos.
 
-**Não houve build, compilação, upload ou teste em hardware.** As verificações desta entrega são de arquivos, configuração, código gerado e capturas do editor. As capturas de câmera mostram a representação do editor, não uma imagem adquirida de um sensor.
+**A entrega original de 2026-12-01 não incluiu build, compilação, upload ou teste em hardware.** As verificações desta entrega são de arquivos, configuração, código gerado e capturas do editor. As capturas de câmera mostram a representação do editor, não uma imagem adquirida de um sensor.
 
 Os 30 exemplos genéricos S3/P4 utilizam os mapeamentos autorizados pelo usuário em “Aplicar os mapeamentos propostos”. As referências em `display_models` foram apenas lidas. O `user_setup.h` global da biblioteca foi preservado. Antes de compilar futuramente, aplicar manualmente o `user_setup.h` do exemplo à instalação da biblioteca, guardando uma cópia do arquivo global anterior.
 
 
-## Pendências que impedem concluir a matriz
+## Atualização RGB/CH422G em 2026-12-02
 
-**47 — esp32s3/st7262_gt911**
+A implementação foi autorizada posteriormente na spec `rgb-gt911-ch422g.md`. O catálogo `boards.json` atual informa `useExpand=true` e `expandType=CH422G` para a placa 19. Foi encontrado um único `.ewx` com esse ID em toda a pasta examples: `edgewx/esp32s3/st7262_gt911`.
 
-- GPIO 10: [DISP_IO_DATA4](<C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/st7262_gt911/st7262_gt911.ino:84>) e [TOUCH_INT](<C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/st7262_gt911/st7262_gt911.ino:98>).
-- GPIO 21: [DISP_IO_DATA10](<C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/st7262_gt911/st7262_gt911.ino:90>) e [TOUCH_RST](<C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/st7262_gt911/st7262_gt911.ino:99>).
-- GPIO 2: [DISP_IO_DATA12](<C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/st7262_gt911/st7262_gt911.ino:92>) e [DISP_LED](<C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/st7262_gt911/st7262_gt911.ino:109>).
+O exemplo 47 foi corrigido e regenerado: DATA11–15 (R), DATA5–10 (G), DATA0–4 (B), SDA8/SCL9/INT4, reset do touch em CH422G IO1, backlight IO2 e reset LCD IO3. GPIO2 permanece no RGB. Não há reset direto do touch no ESP32; `TOUCH_RST=-1` é apenas o estado do mapeamento, e a API `startTouchGT911AfterReset` seleciona explicitamente o novo modo. `TOUCH_GT911` foi preservado.
 
-O firmware combina os GPIOs RGB/touch salvos no projeto com o sinal de backlight fixado pelo gerador. O preset publica os GPIOs RGB e de touch, mas não expõe `DISP_LED`; o gerador fixa esse sinal em 2. Não há addon instalado para CH422G. A referência antiga também depende de integração do expansor e usa outros valores de touch; ela não foi adotada como correção automática.
+Também foram regenerados os três Guition `8048s043_gt911`, `4827s043_xpt2046` e `8048s070_gt911`, expondo os GPIOs RGB sem mudar seus valores, timings ou uso de isIPS. A geração, exportação, salvamento e reabertura offline usaram as classes do backend MCP recompiladas, por um comando de manutenção sem UI. A instância instalada do aplicativo não foi substituída. Os corpos dos INOs e os user_setup.h permanecem idênticos aos artefatos exportados; somente comentários de uso foram acrescentados. Os EWX mantêm telas, widgets, eventos, variáveis e addons; os PNGs foram preservados.
 
-Ação proposta: confirmar a revisão física da placa e corrigir o suporte do preset/gerador ao expansor, ao backlight e ao touch antes de regenerar esse conjunto. A alteração do EDGEwx está fora do escopo autorizado da spec. Nenhum GPIO foi modificado para ocultar o conflito. O INO e os metadados do exemplo estão marcados como PENDENTE.
+Validação: testes de backend RGB, persistência/MCP, regressões de geração e guia; testes simulados de sequência/falhas/concorrência CH422G e GT911 externo/legado; compilação para objeto dos quatro sketches RGB e das unidades alteradas da biblioteca em ESP32-S3, incluindo touch desativado. Não foi produzido/linkado firmware completo para toda a matriz e não houve upload ou nova captura de UI.
+
+A compilação P4 normal encontrou uma colisão preexistente de `ek79007_init_operations` entre displaywx.h e Arduino_DSI_Display.h, reproduzida com o cabeçalho anterior. Ao isolá-la nos testes, também apareceu um `UNUSED(gesture)` sem ponto e vírgula no código anterior, sensível à definição desse macro. Esses bloqueios não foram corrigidos nos fontes instalados nesta entrega. Resultados da compilação P4 com isolamento desses bloqueios são evidência específica de regressão, não aprovação de um build normal P4.
+
+O usuário já havia testado com sucesso o sketch manual com a correção física. A integração agora gerada ainda precisa de reteste em placa: cores, touch, backlight e reinicialização. A cópia do sketch testado e as evidências estão em [artifacts/rgb-ch422g](<C:/Users/Anglo/Documents/Qt/edgewx_fullqt/artifacts/rgb-ch422g>).
 
 ## Como interpretar
 
@@ -256,7 +258,7 @@ Nos devices 9, 12, 14 e 28, o código novo usa o mesmo objeto SPI no display e e
 
 ### 47 — esp32s3/st7262_gt911
 
-- touch_arguments: novo `800,(480),(0),(9),(8),(10),(21)` ([código](<C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/edgewx/esp32s3/st7262_gt911/st7262_gt911.ino:146>)); referência `800,(480),(0),(7),(8),(-1),(22)` ([código](<C:/arduino_edgewx/portable/sketchbook/libraries/displaywx/examples/display_models/spi/esp32s3/Arduino1x__S3EMBED__WAVESHARE_ST7262/Arduino1x__S3EMBED__WAVESHARE_ST7262.ino:114>)).
+A divergência de touch antiga foi substituída pela integração CH422G descrita na atualização de 2026-12-02 acima. O reset é externo e a API mantém o driver GT911 comum.
 
 ### 48 — esp32p4/jd9365_gsl3680
 
@@ -456,6 +458,6 @@ A linha `user_setup.h` compara as macros desse arquivo, separadamente do INO.
 
 As evidências detalhadas da execução, estados MCP, manifestos de geração e comparação estão em [artifacts/edgewx-examples-20261201](<C:/Users/Anglo/Documents/Qt/edgewx_fullqt/artifacts/edgewx-examples-20261201>).
 
-## Decisões necessárias
+## Reteste pendente
 
-O exemplo 47 depende de autorização para tratar o preset/gerador e da confirmação da revisão física da placa. A spec exclui alterações no código do EDGEwx e exige registrar como pendente a falta de integração necessária. Os mapeamentos dos 30 genéricos S3/P4 já foram autorizados e aplicados; não precisam de nova aprovação. As demais diferenças com as referências foram apenas documentadas.
+A autorização de implementação e atualização do preset 19 foi atendida. O reteste físico da integração gerada cabe ao usuário. A compatibilidade de compilação P4 com a versão instalada de Arduino_GFX permanece registrada acima; nenhuma inicialização P4 foi alterada para contornar esse problema.

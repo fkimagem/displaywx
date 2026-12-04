@@ -1,25 +1,35 @@
 /*
- * EDGEwx display example / exemplo de tela
+ * Exemplo EDGEwx atualizado em 2026-12-02.
  * Device ID: 3
  * Placa: ES32S3 7in GT911
  * Chip: ESP32S3_EMBEDDED
- * Display: ESP32-8048S070
- * Tela efetiva: 800 x 480; rotacao: 0 graus
- * Touch: GT911
- * Camera: None
- * Barramento: RGB paralelo
- * SPI: Conforme inicializacao gerada
- *
- * Antes de compilar no seu ESP32:
- * 1. Selecione a placa/chip indicado e confira as ligacoes abaixo.
- * 2. Guarde uma copia do user_setup.h atual da biblioteca displaywx.
- * 3. Aplique o user_setup.h desta pasta na raiz da biblioteca displaywx.
- *    A biblioteca le seu proprio user_setup.h; a copia no sketch nao e aplicada automaticamente.
- * 4. Consulte relatorio-divergencias.md na raiz examples/edgewx.
- * Este exemplo foi gerado pelo MCP; nao foi compilado, carregado ou testado em hardware nesta entrega.
- *
- * Pinos configurados no projeto:
- * Cartao SD: desativado neste exemplo; os sinais SD_ abaixo nao sao inicializados.
+ * Tela: 800 x 480; rotacao: 0 graus.
+ * Fonte gerado pelo backend MCP atualizado; tela e eventos preservados.
+ * Consulte relatorio-divergencias.md para as validacoes e o reteste em placa.
+ * Aplique o user_setup.h desta pasta na raiz da biblioteca DisplayWX antes de compilar.
+ * A copia de user_setup.h junto do sketch nao configura a biblioteca automaticamente.
+ * GPIOs salvos (SD desativado neste exemplo):
+ * DISP_IO_DE = 41
+ * DISP_IO_VSYNC = 40
+ * DISP_IO_HSYNC = 39
+ * DISP_IO_PCLK = 42
+ * DISP_IO_DATA0 = 15
+ * DISP_IO_DATA1 = 7
+ * DISP_IO_DATA2 = 6
+ * DISP_IO_DATA3 = 5
+ * DISP_IO_DATA4 = 4
+ * DISP_IO_DATA5 = 9
+ * DISP_IO_DATA6 = 46
+ * DISP_IO_DATA7 = 3
+ * DISP_IO_DATA8 = 8
+ * DISP_IO_DATA9 = 16
+ * DISP_IO_DATA10 = 1
+ * DISP_IO_DATA11 = 14
+ * DISP_IO_DATA12 = 21
+ * DISP_IO_DATA13 = 47
+ * DISP_IO_DATA14 = 48
+ * DISP_IO_DATA15 = 45
+ * DISP_LED = 2
  * TOUCH_SCL = 20
  * TOUCH_SDA = 19
  * TOUCH_INT = -1
@@ -49,6 +59,26 @@ const int TOUCH_MAP_Y1 = 480;
 const bool TOUCH_SWAP_XY = false;
 const bool TOUCH_INVERT_X = false;
 const bool TOUCH_INVERT_Y = false;
+const int DISP_IO_DE = 41;
+const int DISP_IO_VSYNC = 40;
+const int DISP_IO_HSYNC = 39;
+const int DISP_IO_PCLK = 42;
+const int DISP_IO_DATA0 = 15;
+const int DISP_IO_DATA1 = 7;
+const int DISP_IO_DATA2 = 6;
+const int DISP_IO_DATA3 = 5;
+const int DISP_IO_DATA4 = 4;
+const int DISP_IO_DATA5 = 9;
+const int DISP_IO_DATA6 = 46;
+const int DISP_IO_DATA7 = 3;
+const int DISP_IO_DATA8 = 8;
+const int DISP_IO_DATA9 = 16;
+const int DISP_IO_DATA10 = 1;
+const int DISP_IO_DATA11 = 14;
+const int DISP_IO_DATA12 = 21;
+const int DISP_IO_DATA13 = 47;
+const int DISP_IO_DATA14 = 48;
+const int DISP_IO_DATA15 = 45;
 const int TOUCH_SCL = 20;
 const int TOUCH_SDA = 19;
 const int TOUCH_INT = -1;
@@ -73,10 +103,10 @@ ToggleButton *widgets_ToggleButton[] = {&w_21_touch_switch};
 void setup() {
     Serial.begin(115200);
     bus = new Arduino_ESP32RGBPanel(
-    41 /* DE */, 40 /* VSYNC */, 39 /* HSYNC */, 42 /* PCLK */,
-    14 /* R0 */, 21 /* R1 */, 47 /* R2 */, 48 /* R3 */, 45 /* R4 */,
-    9 /* G0 */, 46 /* G1 */, 3 /* G2 */, 8 /* G3 */, 16 /* G4 */, 1 /* G5 */,
-    15 /* B0 */, 7 /* B1 */, 6 /* B2 */, 5 /* B3 */, 4 /* B4 */,
+    DISP_IO_DE, DISP_IO_VSYNC, DISP_IO_HSYNC, DISP_IO_PCLK,
+    DISP_IO_DATA11, DISP_IO_DATA12, DISP_IO_DATA13, DISP_IO_DATA14, DISP_IO_DATA15,
+    DISP_IO_DATA5, DISP_IO_DATA6, DISP_IO_DATA7, DISP_IO_DATA8, DISP_IO_DATA9, DISP_IO_DATA10,
+    DISP_IO_DATA0, DISP_IO_DATA1, DISP_IO_DATA2, DISP_IO_DATA3, DISP_IO_DATA4,
     0 /* hsync_polarity */, 180 /* hsync_front_porch */, 30 /* hsync_pulse_width */, 16 /* hsync_back_porch */,
     0 /* vsync_polarity */, 13 /* vsync_front_porch */, 4 /* vsync_pulse_width */, 31 /* vsync_back_porch */,
     1 /* pclk_active_neg */, 10000000 /* prefer_speed */, isIPS /* useBigEndian */,

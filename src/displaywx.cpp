@@ -916,8 +916,36 @@ bool DisplayWX::startSD(const SDConfig &config)
         return false;
     }
     if (!m_ownsInstance || m_ending.load()) return false;
-    const bool mounted = displaywx::storage::SdSession::shared().mount(config, this);
+    displaywx::storage::SdSession &session = displaywx::storage::SdSession::shared();
+    const bool mounted = session.mount(config, this);
     syncSdFlag();
+    if (mounted)
+    {
+        fs::File root = session.filesystem()->open("/", FILE_READ);
+        if (!root || !root.isDirectory())
+        {
+            Serial.println("SD: falha ao abrir a raiz para listagem");
+            root.close();
+            return mounted;
+        }
+
+        Serial.println("SD: conteudo da raiz /");
+        fs::File file = root.openNextFile();
+        while (file)
+        {
+            if (file.isDirectory())
+            {
+                Serial.printf("[PASTA] %s\n", file.name());
+            }
+            else
+            {
+                Serial.printf("[ARQUIVO] %s - %zu bytes\n", file.name(), file.size());
+            }
+            file.close();
+            file = root.openNextFile();
+        }
+        root.close();
+    }
     return mounted;
 }
 
@@ -2197,6 +2225,22 @@ void DisplayWX::startTouchGT911(uint16_t w, uint16_t h, uint8_t _rotation, int8_
     touchExterno->setSwapAxis(m_swapAxis);
     touchExterno->startAsGT911(w, h, _rotation, pinSDA, pinSCL, pinINT, pinRST);
     if (m_hndTaskEventoTouch) touchExterno->armInterruptNotify(m_hndTaskEventoTouch);
+}
+bool DisplayWX::startTouchGT911AfterReset(uint16_t w, uint16_t h, uint8_t _rotation, int8_t pinINT, uint8_t address, TwoWire *wire)
+{
+    WidgetStateGuard state;
+    if (!m_ownsInstance || m_ending.load()) return false;
+    m_widthScreen = w;
+    m_rotationScreen = _rotation;
+    m_heightScreen = h;
+    if (!touchExterno) touchExterno.reset(new (std::nothrow) TouchScreen());
+    if (!touchExterno) { ESP_LOGE(TAG, "Failed to allocate memory for TouchScreen"); return false; }
+    touchExterno->setTouchCorners(m_x0, m_x1, m_y0, m_y1);
+    touchExterno->setInvertAxis(m_invertXAxis, m_invertYAxis);
+    touchExterno->setSwapAxis(m_swapAxis);
+    if (!touchExterno->startAsGT911AfterReset(w, h, _rotation, pinINT, address, wire)) return false;
+    if (m_hndTaskEventoTouch) touchExterno->armInterruptNotify(m_hndTaskEventoTouch);
+    return true;
 }
 #elif defined(TOUCH_GT911_WAVESHARE)
 void DisplayWX::startTouchGT911Waveshare(uint16_t w, uint16_t h, uint8_t _rotation, int8_t pinSDA, int8_t pinSCL)

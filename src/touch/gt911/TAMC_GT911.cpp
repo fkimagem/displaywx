@@ -10,22 +10,40 @@
 //#define OLD_GT911 1
 
 TAMC_GT911::TAMC_GT911(uint8_t _sda, uint8_t _scl, uint8_t _int, uint8_t _rst, uint16_t _width, uint16_t _height) :
-  pinSda(_sda), pinScl(_scl), pinInt(_int), pinRst(_rst), width(_width), height(_height) {
+  m_wire(&Wire), pinSda(_sda), pinScl(_scl), pinInt(_int), pinRst(_rst), width(_width), height(_height) {
 
 }
 
+TAMC_GT911::TAMC_GT911(ResetMode, uint16_t _width, uint16_t _height)
+  : TAMC_GT911(ResetMode::External, _width, _height, Wire) {}
+
+TAMC_GT911::TAMC_GT911(ResetMode, uint16_t _width, uint16_t _height, TwoWire &wire)
+  : externalReset(true), m_wire(&wire), width(_width), height(_height) {}
+
+bool TAMC_GT911::beginAfterReset(uint8_t _addr) {
+  if (!externalReset) return false;
+  addr = _addr;
+  isTouched = false;
+  touches = 0;
+  m_savedX = m_savedY = 0;
+  writesOk = true;
+  return initializeConfig() && writesOk && m_savedX && m_savedY;
+}
+
 void TAMC_GT911::begin(uint8_t _addr) {
+  if (externalReset) { beginAfterReset(_addr); return; }
   addr = _addr;
 #if defined(HAS_CAMERA_MIPI)
-  if (!Wire.begin(pinSda, pinScl)) {
+  if (!m_wire->begin(pinSda, pinScl)) {
     return;
   }
 #else
-  Wire.begin(pinSda, pinScl);
+  m_wire->begin(pinSda, pinScl);
 #endif
   reset();
 }
 void TAMC_GT911::reset() {
+  if (externalReset) { beginAfterReset(addr); return; }
   isTouched = false;
   touches = 0;
   m_savedX = m_savedY = 0;
@@ -43,9 +61,12 @@ void TAMC_GT911::reset() {
   if(pinInt > 0){pinMode(pinInt, INPUT);}
   // attachInterrupt(pinInt, TAMC_GT911::onInterrupt, RISING);
   delay(50);
+  initializeConfig();
+}
+bool TAMC_GT911::initializeConfig() {
   if (!readBlockData(configBuf, GT911_CONFIG_START, GT911_CONFIG_SIZE)) {
     Serial.println("GT911 config read failed");
-    return;
+    return false;
   }
   m_savedX = configBuf[GT911_X_OUTPUT_MAX_LOW - GT911_CONFIG_START] |
                  (configBuf[GT911_X_OUTPUT_MAX_HIGH - GT911_CONFIG_START] << 8);
@@ -59,6 +80,7 @@ void TAMC_GT911::reset() {
 
 
   setResolution(width, height);
+  return true;
 }
 void TAMC_GT911::calculateChecksum() {
   uint8_t checksum = 0;
@@ -197,51 +219,51 @@ TP_Point TAMC_GT911::readPoint(uint8_t *data) {
   return TP_Point(id, x, y, size);
 }
 void TAMC_GT911::writeByteData(uint16_t reg, uint8_t val) {
-  Wire.beginTransmission(addr);
-  Wire.write(highByte(reg));
-  Wire.write(lowByte(reg));
-  Wire.write(val);
-  Wire.endTransmission();
+  m_wire->beginTransmission(addr);
+  m_wire->write(highByte(reg));
+  m_wire->write(lowByte(reg));
+  m_wire->write(val);
+  if (m_wire->endTransmission() != 0) writesOk = false;
 }
 int TAMC_GT911::readByteData(uint16_t reg) {
-  Wire.beginTransmission(addr);
-  Wire.write(highByte(reg));
-  Wire.write(lowByte(reg));
-  if (Wire.endTransmission() != 0) {
+  m_wire->beginTransmission(addr);
+  m_wire->write(highByte(reg));
+  m_wire->write(lowByte(reg));
+  if (m_wire->endTransmission() != 0) {
     return -1;
   }
-  if (Wire.requestFrom(addr, (uint8_t)1) != 1) {
+  if (m_wire->requestFrom(addr, (uint8_t)1) != 1) {
     return -1;
   }
-  int value = Wire.read();
+  int value = m_wire->read();
   if (value < 0) {
     return -1;
   }
   return value;
 }
 void TAMC_GT911::writeBlockData(uint16_t reg, uint8_t *val, uint8_t size) {
-  Wire.beginTransmission(addr);
-  Wire.write(highByte(reg));
-  Wire.write(lowByte(reg));
-  // Wire.write(val, size);
+  m_wire->beginTransmission(addr);
+  m_wire->write(highByte(reg));
+  m_wire->write(lowByte(reg));
+  // m_wire->write(val, size);
   for (uint8_t i=0; i<size; i++) {
-    Wire.write(val[i]);
+    m_wire->write(val[i]);
   }
-  Wire.endTransmission();
+  m_wire->endTransmission();
 }
 bool TAMC_GT911::readBlockData(uint8_t *buf, uint16_t reg, uint8_t size) {
   #if defined(OLD_GT911)
-  Wire.beginTransmission(addr);
-  Wire.write(highByte(reg));
-  Wire.write(lowByte(reg));
-  if (Wire.endTransmission() != 0) {
+  m_wire->beginTransmission(addr);
+  m_wire->write(highByte(reg));
+  m_wire->write(lowByte(reg));
+  if (m_wire->endTransmission() != 0) {
     return false;
   }
-  if (Wire.requestFrom(addr, size) != size) {
+  if (m_wire->requestFrom(addr, size) != size) {
     return false;
   }
   for (uint8_t i=0; i<size; i++) {
-    int value = Wire.read();
+    int value = m_wire->read();
     if (value < 0) {
       return false;
     }
@@ -257,18 +279,18 @@ bool TAMC_GT911::readBlockData(uint8_t *buf, uint16_t reg, uint8_t size) {
   while (remaining > 0) {
     uint8_t chunk = remaining > CHUNK_SIZE ? CHUNK_SIZE : remaining;
 
-    Wire.beginTransmission(addr);
-    Wire.write(highByte(currentReg));
-    Wire.write(lowByte(currentReg));
-    if (Wire.endTransmission(false) != 0) {
+    m_wire->beginTransmission(addr);
+    m_wire->write(highByte(currentReg));
+    m_wire->write(lowByte(currentReg));
+    if (m_wire->endTransmission(false) != 0) {
       return false;
     }
 
-    if (Wire.requestFrom((int)addr, (int)chunk) != chunk) {
+    if (m_wire->requestFrom((int)addr, (int)chunk) != chunk) {
       return false;
     }
     for (uint8_t i = 0; i < chunk; i++) {
-      int value = Wire.read();
+      int value = m_wire->read();
       if (value < 0) {
         return false;
       }

@@ -1,12 +1,17 @@
 param(
     [string]$ArduinoRoot = 'C:/arduino_edgewx',
     [string]$Fqbn = 'esp32:esp32:esp32s3:PSRAM=opi',
-    [int]$Jobs = 8
+    [int]$Jobs = 8,
+    [string]$SketchPath = '',
+    [string]$BuildName = 'arduino-smoke',
+    [switch]$CompactFonts
 )
 $ErrorActionPreference = 'Stop'
 $libraryRoot = Split-Path -Parent $PSScriptRoot
-$buildRoot = Join-Path $libraryRoot 'tmp/arduino-smoke-build'
-$buildLog = Join-Path $libraryRoot 'tmp/arduino-smoke.log'
+if (-not $SketchPath) { $SketchPath = "$PSScriptRoot/sketches/compile_smoke/compile_smoke.ino" }
+if ($BuildName -notmatch '^[a-zA-Z0-9_-]+$') { throw 'BuildName must be a simple directory name' }
+$buildRoot = Join-Path $libraryRoot "tmp/$BuildName-build"
+$buildLog = Join-Path $libraryRoot "tmp/$BuildName.log"
 New-Item -ItemType Directory -Force $buildRoot | Out-Null
 $arguments = @(
     '-compile', '-logger=human', "-jobs=$Jobs",
@@ -19,8 +24,9 @@ $arguments = @(
     '-libraries', (Split-Path -Parent $libraryRoot),
     "-fqbn=$Fqbn", '-ide-version=10819', '-warnings=default',
     '-build-path', $buildRoot,
-    "$PSScriptRoot/sketches/compile_smoke/compile_smoke.ino"
+    $SketchPath
 )
+if ($CompactFonts) { $arguments = @('-prefs=compiler.cpp.extra_flags=-DDFK_COMPACT_FONTS') + $arguments }
 $ErrorActionPreference = 'Continue' # Windows PowerShell treats native stderr as an error stream.
 & "$ArduinoRoot/arduino-builder.exe" @arguments *> $buildLog
 $buildExit = $LASTEXITCODE

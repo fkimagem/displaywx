@@ -1,0 +1,74 @@
+[
+  {
+    "id": 16,
+    "shortName": "Nokia PCD8544 s/touch 84x48",
+    "file": "images/NOKIA_PCD8544.png",
+    "width": 1774,
+    "height": 887,
+    "transparent": true,
+    "currentUrlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FNOKIA_PDC8544.png?alt=media&token=5f575484-8396-4ee5-bcbc-7983f5437d14",
+    "currentStorageObject": "devkit_boards/NOKIA_PDC8544.png",
+    "sha256": "3a355b7a1ab8117352867361a7f14378a71aaeec8a9b0103bda3cbb1329a4ccf",
+    "action": "Upload manually; update urlImage if the download URL changes."
+  },
+  {
+    "id": 17,
+    "shortName": "OLED SSD1306 s/touch 128x64 0.96\"",
+    "file": "images/OLED_0-96_SSD1306.png",
+    "width": 1774,
+    "height": 887,
+    "transparent": true,
+    "currentUrlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FI2C_0-96_GM009605.png?alt=media&token=41d9d505-759d-4a3f-8717-4cd77971cd1d",
+    "currentStorageObject": "devkit_boards/I2C_0-96_GM009605.png",
+    "sha256": "3d30fb63fbfbfae7a6c03b842f2cc289ecf0660f21109ed3403c92b9225ec2e1",
+    "action": "Upload manually; update urlImage if the download URL changes."
+  },
+  {
+    "id": 18,
+    "shortName": "LCD ST7565R s/touch 128x64",
+    "file": "images/GMG12864_ST7565R_SPI.png",
+    "width": 1774,
+    "height": 887,
+    "transparent": true,
+    "currentUrlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FGMG12864.png?alt=media&token=8f194a08-1b64-4539-a07c-6a3a33178a16",
+    "currentStorageObject": "devkit_boards/GMG12864.png",
+    "sha256": "63ca694b6b4b5e56a015a229a15b8f263f9e4c5cb34d60e20466fd545edac292",
+    "action": "Upload manually; update urlImage if the download URL changes."
+  },
+  {
+    "id": 20,
+    "shortName": "Guition JD9365 GSL3680 800x1280 10.1\"",
+    "file": "images/Guition_JC8012P4A1C_JD9365_GSL3680.png",
+    "width": 1774,
+    "height": 887,
+    "transparent": true,
+    "currentUrlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FEsp32P4_JD9365_GSL3680.png?alt=media&token=725d0f91-3f7c-432c-b932-70196936df89",
+    "currentStorageObject": "devkit_boards/Esp32P4_JD9365_GSL3680.png",
+    "sha256": "1e118ee2ac4e26eb5cb6ccf3227e44a9b5d3a130bd18c77df7e2008197505226",
+    "action": "Upload manually; update urlImage if the download URL changes."
+  },
+  {
+    "id": 24,
+    "shortName": "Guition ST7701 GT911 480x800 4.3\"",
+    "file": "images/Guition_JC4880P443C_ST7701_GT911.png",
+    "width": 1774,
+    "height": 887,
+    "transparent": true,
+    "currentUrlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FEsp32_P4_JC4880P443C.png?alt=media&token=9c91ad00-e7af-451b-b897-3082ba7868c5",
+    "currentStorageObject": "devkit_boards/Esp32_P4_JC4880P443C.png",
+    "sha256": "bcc0f42f190b023996024ab78fe216fb08785d1c5bcfbefc6878bc3773e11c1b",
+    "action": "Upload manually; update urlImage if the download URL changes."
+  },
+  {
+    "id": 27,
+    "shortName": "Espressif EYE ST7789 s/touch 240x240 1.54\"",
+    "file": "images/ESP32_P4_EYE_ST7789_1-54.png",
+    "width": 1254,
+    "height": 1254,
+    "transparent": false,
+    "currentUrlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2Fp4eye.png?alt=media&token=934b7d9f-7eca-4b2a-afc3-d4842889d11d",
+    "currentStorageObject": "devkit_boards/p4eye.png",
+    "sha256": "e6793bd6fe69831f862e99865c72e22fcc56ab7bac784172cd6cbfca951b5d9d",
+    "action": "Upload manually; update urlImage if the download URL changes."
+  }
+]

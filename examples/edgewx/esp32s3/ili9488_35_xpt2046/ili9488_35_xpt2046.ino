@@ -98,8 +98,8 @@ void setup() {
     myDisplay.setInvertAxis(TOUCH_INVERT_X, TOUCH_INVERT_Y);
     myDisplay.setSwapAxis(TOUCH_SWAP_XY);
     myDisplay.startTouchXPT2046(DISPLAY_W, DISPLAY_H, rotationScreen, TOUCH_CS, &spiPrimary, tft, TOUCH_FREQUENCY, DISP_FREQUENCY, DISP_CS);
-    //myDisplay.enableTouchLog();
-    //myDisplay.recalibrate();
+    myDisplay.enableTouchLog();
+    myDisplay.recalibrate();
     myDisplay.checkCalibration();
     loadWidgets();
     myDisplay.loadScreen(DisplayLab);

@@ -1,0 +1,1638 @@
+{
+    "devboards": [
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 96.0,
+                "heightMm": 54.0
+            },
+            "defaultSize": {
+                "height": 480,
+                "width": 800
+            },
+			"defaultTouch":{
+				"height": 480,
+				"width": 800
+			},
+            "fullName": "Guition ESP32-8048S043 - ESP32-S3 - TFT 4.3\" 800x480 RGB - ST7262 + touch capacitivo GT911",
+            "id": 1,
+            "idDisplay": 2,
+            "idTouch": 1,
+			"idCamera": 0,
+            "shortName": "Guition ST7262 GT911 800x480 4.3\"",
+			"isIPS": false,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": true,"invertX": false, "invertY": true},{"swapXY": false,"invertX": true, "invertY": true}, {"swapXY": true,"invertX": true, "invertY": false}],
+            "tags": [
+                "ESP32-8048S043",
+                "ESP32-S3",
+                "ESP32S3",
+                "S3",
+                "ST7262",
+                "GT911",
+                "4.3IN",
+                "800X480",
+                "RGB",
+                "TFT",
+                "TOUCH",
+                "CAPACITIVO",
+                "CAPACITIVE",
+                "GUITION",
+                "PLACA AMARELA"
+            ],
+			"defaultMCU": "ESP32S3_EMBEDDED",
+			"lockMCU": true,
+			"allowSDCard": true,
+			"defaultShareSPI": 0,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FESP32S3_TFT_4-3_GT911_AMARELO.png?alt=media&token=8794655d-22c9-4a65-a677-3bf6561552bb"
+        },
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 96.0,
+                "heightMm": 54.0
+            },
+            "defaultSize": {
+                "height": 272,
+                "width": 480
+            },"defaultTouch": {
+                "height": 272,
+                "width": 480
+            },
+            "fullName": "Guition ESP32-4827S043 - ESP32-S3 - TFT 4.3\" 480x272 RGB - ST7262 + touch resistivo XPT2046",
+            "id": 2,
+            "idDisplay": 4,
+            "idTouch": 2,
+			"idCamera": 0,
+			"isIPS": false,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": true,"invertX": false, "invertY": false},{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": true,"invertX": false, "invertY": false}],
+            "shortName": "Guition ST7262 XPT2046 480x272 4.3\"",
+            "tags": [
+                "ESP32-4827S043",
+                "ESP32-S3",
+                "ESP32S3",
+                "S3",
+                "ST7262",
+                "XPT2046",
+                "4.3IN",
+                "480X272",
+                "RGB",
+                "TFT",
+                "TOUCH",
+                "RESISTIVO",
+                "RESISTIVE",
+                "GUITION",
+                "PLACA AMARELA"
+            ],
+			"defaultMCU": "ESP32S3_EMBEDDED",
+			"lockMCU": true,
+			"allowSDCard": true,
+			"defaultShareSPI": 0,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FESP32S3_TFT_4-3_XPT2046_AMARELO.png?alt=media&token=6b59243c-448b-48e3-86b6-a5f41b0f2546"
+        },
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 155.0,
+                "heightMm": 87.0
+            },
+            "defaultSize": {
+                "height": 480,
+                "width": 800
+            },
+			"defaultTouch": {
+                "height": 480,
+                "width": 800
+            },
+            "fullName": "Guition ESP32-8048S070 - ESP32-S3 - TFT 7\" 800x480 RGB - ST7262 + touch capacitivo GT911",
+            "id": 3,
+            "idDisplay": 5,
+            "idTouch": 1,
+			"idCamera": 0,
+			"isIPS": false,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": true,"invertX": false, "invertY": true},{"swapXY": false,"invertX": true, "invertY": true}, {"swapXY": true,"invertX": true, "invertY": false}],
+            "shortName": "Guition ST7262 GT911 800x480 7\"",
+            "tags": [
+                "ESP32-8048S070",
+                "ESP32-S3",
+                "ESP32S3",
+                "S3",
+                "ST7262",
+                "GT911",
+                "7IN",
+                "800X480",
+                "RGB",
+                "TFT",
+                "TOUCH",
+                "CAPACITIVO",
+                "CAPACITIVE",
+                "GUITION",
+                "PLACA AMARELA"
+            ],
+			"defaultMCU": "ESP32S3_EMBEDDED",
+			"lockMCU": true,
+			"allowSDCard": true,
+			"defaultShareSPI": 0,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FESP32S3_TFT_7_GT911_AMARELO.png?alt=media&token=6d75ef16-d6a6-4121-ba45-01aa256a825f"
+        },
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 34.0,
+                "heightMm": 34.0
+            },
+            "defaultSize": {
+                "height": 240,
+                "width": 240
+            },
+			"defaultTouch": {
+                "height": 240,
+                "width": 240
+            },
+            "fullName": "Modulo TFT IPS redondo 1.28\" 240x240 SPI - GC9A01 - sem touch - placa vermelha",
+            "id": 4,
+            "idDisplay": 6,
+            "idTouch": 0,
+			"idCamera": 0,
+			"isIPS": true,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": false,"invertX": false, "invertY": false},{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": false,"invertX": false, "invertY": false}],
+            "shortName": "TFT GC9A01 s/touch 240x240 1.28\"",
+            "tags": [
+                "GC9A01",
+                "GC9A01 1.28",
+                "TFT",
+                "LCD",
+                "IPS",
+                "SPI",
+                "1.28IN",
+                "240X240",
+                "REDONDO",
+                "CIRCULAR",
+                "SEM TOUCH",
+                "PLACA VERMELHA",
+                "MODULO EXTERNO"
+            ],
+			"defaultMCU": "ESP32",
+			"lockMCU": false,
+			"allowSDCard": true,
+			"defaultShareSPI": 0,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FTFT_1-28_GC9A01.png?alt=media&token=dcb46a78-7c08-47d5-ab3d-ecad82359574"
+        },
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 29.0,
+                "heightMm": 29.0
+            },
+            "defaultSize": {
+                "height": 128,
+                "width": 128
+            },
+			"defaultTouch": {
+                "height": 128,
+                "width": 128
+            },
+            "fullName": "Modulo TFT 1.44\" 128x128 SPI - ST7735 - sem touch - placa vermelha",
+            "id": 5,
+            "idDisplay": 7,
+            "idTouch": 0,
+			"idCamera": 0,
+			"isIPS": true,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": false,"invertX": false, "invertY": false},{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": false,"invertX": false, "invertY": false}],
+            "shortName": "TFT ST7735 s/touch 128x128 1.44\"",
+            "tags": [
+                "ST7735",
+                "ST7735 1.44",
+                "TFT",
+                "LCD",
+                "SPI",
+                "1.44IN",
+                "128X128",
+                "QUADRADO",
+                "SEM TOUCH",
+                "PLACA VERMELHA",
+                "MODULO EXTERNO"
+            ],
+			"defaultMCU": "ESP32",
+			"lockMCU": false,
+			"allowSDCard": true,
+			"defaultShareSPI": 0,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FTFT_1-44_ST7735.png?alt=media&token=a273f318-4aa5-4f95-b4a1-f5a1f5ef6b2e"
+        },
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 29.0,
+                "heightMm": 29.0
+            },
+            "defaultSize": {
+                "height": 240,
+                "width": 240
+            },
+			"defaultTouch": {
+                "height": 240,
+                "width": 240
+            },
+            "fullName": "Modulo TFT 1.54\" 240x240 SPI - ST7789 - sem touch - placa azul",
+            "id": 6,
+            "idDisplay": 8,
+            "idTouch": 0,
+			"idCamera": 0,
+			"isIPS": false,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": false,"invertX": false, "invertY": false},{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": false,"invertX": false, "invertY": false}],
+            "shortName": "TFT ST7789 s/touch 240x240 1.54\"",
+            "tags": [
+                "ST7789",
+                "ST7789 1.54",
+                "TFT",
+                "LCD",
+                "SPI",
+                "1.54IN",
+                "240X240",
+                "QUADRADO",
+                "SEM TOUCH",
+                "PLACA AZUL",
+                "BLUE BOARD",
+                "MODULO EXTERNO"
+            ],
+			"defaultMCU": "ESP32",
+			"lockMCU": false,
+			"allowSDCard": true,
+			"defaultShareSPI": 0,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FTFT_1-54_ST7789_Blue.png?alt=media&token=034c324e-4cd7-4256-80e4-7dba63a44aae"
+        },
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 33.0,
+                "heightMm": 30.0
+            },
+            "defaultSize": {
+                "height": 160,
+                "width": 128
+            },
+			"defaultTouch": {
+                "height": 160,
+                "width": 128
+            },
+            "fullName": "Modulo TFT 1.8\" 128x160 SPI - ST7735 - sem touch - placa vermelha",
+            "id": 7,
+            "idDisplay": 7,
+            "idTouch": 0,
+			"idCamera": 0,
+			"isIPS": false,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": false,"invertX": false, "invertY": false},{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": false,"invertX": false, "invertY": false}],
+            "shortName": "TFT ST7735 s/touch 128x160 1.8\"",
+            "tags": [
+                "ST7735",
+                "ST7735 1.8",
+                "TFT",
+                "LCD",
+                "SPI",
+                "1.8IN",
+                "128X160",
+                "160X128",
+                "SEM TOUCH",
+                "PLACA VERMELHA",
+                "MICROSD",
+                "MODULO EXTERNO"
+            ],
+			"defaultMCU": "ESP32",
+			"lockMCU": false,
+			"allowSDCard": true,
+			"defaultShareSPI": 0,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FTFT_1-8_ST7735.png?alt=media&token=7c7a9937-b25f-4a89-b8cb-f8236cb9aa9e"
+        },
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 41.0,
+                "heightMm": 33.0
+            },
+            "defaultSize": {
+                "height": 220,
+                "width": 176
+            },
+			"defaultTouch": {
+                "height": 160,
+                "width": 128
+            },
+            "fullName": "Modulo TFT 2.2\" 176x220 SPI - ILI9225 - sem touch - placa vermelha",
+            "id": 8,
+            "idDisplay": 9,
+            "idTouch": 0,
+			"idCamera": 0,
+			"isIPS": false,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": false,"invertX": false, "invertY": false},{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": false,"invertX": false, "invertY": false}],
+            "shortName": "TFT ILI9225 s/touch 176x220 2.2\"",
+            "tags": [
+                "ILI9225",
+                "ILI9225 2.2",
+                "TFT",
+                "LCD",
+                "SPI",
+                "2.2IN",
+                "176X220",
+                "220X176",
+                "SEM TOUCH",
+                "PLACA VERMELHA",
+                "MICROSD",
+                "MODULO EXTERNO"
+            ],
+			"defaultMCU": "ESP32",
+			"lockMCU": false,
+			"allowSDCard": true,
+			"defaultShareSPI": 0,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FTFT_2-2_ILI9225.png?alt=media&token=7fce4936-007b-4611-bd46-56502df2c451"
+        },
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 58.0,
+                "heightMm": 48.0
+            },
+            "defaultSize": {
+                "height": 320,
+                "width": 240
+            },
+			"defaultTouch": {
+                "height": 320,
+                "width": 240
+            },
+            "fullName": "Modulo TFT 2.8\" 240x320 SPI - ILI9488 + touch resistivo XPT2046 - placa vermelha",
+            "id": 9,
+            "idDisplay": 1,
+            "idTouch": 2,
+			"idCamera": 0,
+			"isIPS": false,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": true,"invertX": false, "invertY": false},{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": true,"invertX": false, "invertY": false}],
+            "shortName": "TFT ILI9488 XPT2046 240x320 2.8\"",
+            "tags": [
+                "ILI9488",
+                "ILI9488 2.8 XPT2046",
+                "TFT 2.8 XPT2046",
+                "TFT",
+                "LCD",
+                "SPI",
+                "2.8IN",
+                "240X320",
+                "XPT2046",
+                "TOUCH",
+                "RESISTIVO",
+                "RESISTIVE",
+                "PLACA VERMELHA",
+                "MODULO EXTERNO"
+            ],
+			"defaultMCU": "ESP32",
+			"lockMCU": false,
+			"allowSDCard": true,
+			"defaultShareSPI": 1,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FTFT_2-8_ILI9488_XPT2046.png?alt=media&token=f89c0c7e-ec19-4bc8-8396-8a2256650625"
+        },
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 42.0,
+                "heightMm": 30.0
+            },
+            "defaultSize": {
+                "height": 320,
+                "width": 240
+            },
+			"defaultTouch": {
+                "height": 320,
+                "width": 240
+            },
+            "fullName": "Modulo TFT 2\" 240x320 SPI - ST7789 - sem touch - placa azul",
+            "id": 10,
+            "idDisplay": 8,
+            "idTouch": 0,
+			"idCamera": 0,
+			"isIPS": false,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": false,"invertX": false, "invertY": false},{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": false,"invertX": false, "invertY": false}],
+            "shortName": "TFT ST7789 s/touch 240x320 2\"",
+            "tags": [
+                "ST7789",
+                "ST7789 2.0",
+                "TFT",
+                "LCD",
+                "SPI",
+                "2IN",
+                "2.0IN",
+                "240X320",
+                "SEM TOUCH",
+                "PLACA AZUL",
+                "BLUE BOARD",
+                "MODULO EXTERNO"
+            ],
+			"defaultMCU": "ESP32",
+			"lockMCU": false,
+			"allowSDCard": true,
+			"defaultShareSPI": 0,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FTFT_2_ST7789_Blue.png?alt=media&token=738aed6b-c833-4b0e-a143-dcd07af2be42"
+        },
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 75.0,
+                "heightMm": 50.0
+            },
+            "defaultSize": {
+                "height": 480,
+                "width": 320
+            },
+			"defaultTouch": {
+                "height": 480,
+                "width": 320
+            },
+            "fullName": "Modulo TFT 3.5\" 320x480 SPI - ILI9488 + touch capacitivo FT6236U - placa vermelha",
+            "id": 11,
+            "idDisplay": 1,
+            "idTouch": 3,
+			"idCamera": 0,
+			"isIPS": false,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": true,"invertX": false, "invertY": true},{"swapXY": false,"invertX": true, "invertY": true}, {"swapXY": true,"invertX": true, "invertY": false}],
+            "shortName": "TFT ILI9488 FT6236U 320x480 3.5\"",
+            "tags": [
+                "ILI9488",
+                "ILI9488 3.5 FT6236",
+                "TFT",
+                "LCD",
+                "SPI",
+                "3.5IN",
+                "320X480",
+                "FT6236",
+                "FT6236U",
+                "TOUCH",
+                "CAPACITIVO",
+                "CAPACITIVE",
+                "I2C",
+                "PLACA VERMELHA",
+                "MODULO EXTERNO"
+            ],
+			"defaultMCU": "ESP32",
+			"lockMCU": false,
+			"allowSDCard": true,
+			"defaultShareSPI": 0,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FTFT_3-5_ILI9488_FT6236V_Capacitive.png?alt=media&token=f464d1f1-53ff-4f89-9590-f4f9ad8ce25d"
+        },
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 75.0,
+                "heightMm": 50.0
+            },
+            "defaultSize": {
+                "height": 480,
+                "width": 320
+            },
+			"defaultTouch": {
+                "height": 480,
+                "width": 320
+            },
+            "fullName": "Modulo TFT 3.5\" 320x480 SPI - ILI9488 + touch resistivo XPT2046 - placa vermelha",
+            "id": 12,
+            "idDisplay": 1,
+            "idTouch": 2,
+			"idCamera": 0,
+			"isIPS": false,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": true,"invertX": false, "invertY": false},{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": true,"invertX": false, "invertY": false}],
+            "shortName": "TFT ILI9488 XPT2046 320x480 3.5\"",
+            "tags": [
+                "ILI9488",
+                "ILI9488 3.5 XPT2046",
+                "TFT",
+                "LCD",
+                "SPI",
+                "3.5IN",
+                "320X480",
+                "XPT2046",
+                "TOUCH",
+                "RESISTIVO",
+                "RESISTIVE",
+                "PLACA VERMELHA",
+                "MODULO EXTERNO"
+            ],
+			"defaultMCU": "ESP32",
+			"lockMCU": false,
+			"allowSDCard": true,
+			"defaultShareSPI": 1,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FTFT_3-5_ILI9488_XPT2046.png?alt=media&token=009d89fd-e44d-4e67-8e54-4729606d1a40"
+        },
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 78.0,
+                "heightMm": 49.0
+            },
+            "defaultSize": {
+                "height": 480,
+                "width": 320
+            },
+			"defaultTouch": {
+                "height": 480,
+                "width": 320
+            },
+            "fullName": "Modulo TFT IPS 4\" 320x480 SPI - ILI9488 + touch capacitivo FT6336U - placa amarela",
+            "id": 13,
+            "idDisplay": 1,
+            "idTouch": 5,
+			"idCamera": 0,
+			"isIPS": true,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": true,"invertX": false, "invertY": true},{"swapXY": false,"invertX": true, "invertY": true}, {"swapXY": true,"invertX": true, "invertY": false}],
+            "shortName": "TFT ILI9488 FT6336U 320x480 4\"",
+            "tags": [
+                "ILI9488",
+                "ILI9488 4.0 FT6336",
+                "TFT",
+                "LCD",
+                "IPS",
+                "SPI",
+                "4IN",
+                "4.0IN",
+                "320X480",
+                "FT6336",
+                "FT6336U",
+                "TOUCH",
+                "CAPACITIVO",
+                "CAPACITIVE",
+                "I2C",
+                "PLACA AMARELA",
+                "MODULO EXTERNO"
+            ],
+			"defaultMCU": "ESP32",
+			"lockMCU": false,
+			"allowSDCard": true,
+			"defaultShareSPI": 2,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FTFT_4_ILI9488_FT6336U_AMARELO.png?alt=media&token=2f834f18-9061-4fab-b32f-20cc041930a7"
+        },
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 89.0,
+                "heightMm": 51.0
+            },
+            "defaultSize": {
+                "height": 480,
+                "width": 320
+            },
+			"defaultTouch": {
+                "height": 480,
+                "width": 320
+            },
+            "fullName": "Modulo TFT 4\" 320x480 SPI - ILI9488 + touch resistivo XPT2046 - placa vermelha",
+            "id": 14,
+            "idDisplay": 1,
+            "idTouch": 2,
+			"idCamera": 0,
+			"isIPS": false,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": true,"invertX": false, "invertY": false},{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": true,"invertX": false, "invertY": false}],
+            "shortName": "TFT ILI9488 XPT2046 320x480 4\"",
+            "tags": [
+                "ILI9488",
+                "ILI9488 4.0 XPT2046",
+                "TFT",
+                "LCD",
+                "SPI",
+                "4IN",
+                "4.0IN",
+                "320X480",
+                "XPT2046",
+                "TOUCH",
+                "RESISTIVO",
+                "RESISTIVE",
+                "PLACA VERMELHA",
+                "MODULO EXTERNO"
+            ],
+			"defaultMCU": "ESP32",
+			"lockMCU": false,
+			"allowSDCard": true,
+			"defaultShareSPI": 1,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FTFT_4_ILI9488_XPT2046.png?alt=media&token=c0bf7779-db11-4714-a253-cccc88070db0"
+        },
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 10.0,
+                "heightMm": 10.0
+            },
+            "defaultSize": {
+                "height": 320,
+                "width": 170
+            },
+			"defaultTouch": {
+                "height": 480,
+                "width": 320
+            },
+            "fullName": "LILYGO T-Display-S3 - ESP32-S3 - TFT 1.9\" 170x320 paralelo 8 bits - ST7789V - sem touch",
+            "id": 15,
+            "idDisplay": 14,
+            "idTouch": 0,
+			"idCamera": 0,
+			"isIPS": false,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": false,"invertX": false, "invertY": false},{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": false,"invertX": false, "invertY": false}],
+            "shortName": "LILYGO ST7789 s/touch 170x320 1.9\"",
+            "tags": [
+                "LILYGO",
+                "T-DISPLAY-S3",
+                "ESP32-S3",
+                "ESP32S3",
+                "S3",
+                "ST7789",
+                "ST7789V",
+                "1.9IN",
+                "170X320",
+                "320X170",
+                "I8080",
+                "PARALELO",
+                "8BIT",
+                "8BITS",
+                "TFT",
+                "SEM TOUCH"
+            ],
+			"defaultMCU": "ESP32S3_EMBEDDED",
+			"lockMCU": true,
+			"allowSDCard": true,
+			"defaultShareSPI": 0,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FLilygo_S3_ST7789.png?alt=media&token=b946aa57-a5ac-4bf5-836a-a29696fdb212"
+        },
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 30.0,
+                "heightMm": 20.0
+            },
+            "defaultSize": {
+                "height": 48,
+                "width": 84
+            },
+			"defaultTouch": {
+                "height": 48,
+                "width": 84
+            },
+            "fullName": "Modulo LCD Nokia 5110/3310 84x48 SPI - PCD8544 - monocromatico, sem touch",
+            "id": 16,
+            "idDisplay": 11,
+            "idTouch": 0,
+			"idCamera": 0,
+			"isIPS": false,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": false,"invertX": false, "invertY": false},{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": false,"invertX": false, "invertY": false}],
+            "shortName": "Nokia PCD8544 s/touch 84x48",
+            "tags": [
+                "PCD8544",
+                "NOKIA 5110",
+                "NOKIA5110",
+                "NOKIA 3310",
+                "84X48",
+                "LCD",
+                "SPI",
+                "MONOCROMATICO",
+                "DISPLAY GRAFICO",
+                "SEM TOUCH",
+                "PLACA VERMELHA",
+                "MODULO EXTERNO"
+            ],
+			"defaultMCU": "ESP32",
+			"lockMCU": false,
+			"allowSDCard": true,
+			"defaultShareSPI": 0,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FNOKIA_PCD8544.png?alt=media&token=81280210-7948-4ee2-b24f-af719361f409"
+        },
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 22.0,
+                "heightMm": 13.0
+            },
+            "defaultSize": {
+                "height": 64,
+                "width": 128
+            },
+			"defaultTouch": {
+			    "height": 64,
+			    "width": 128
+			},
+            "fullName": "Modulo OLED 0.96\" 128x64 I2C - SSD1306 - monocromatico, sem touch - placa azul",
+            "id": 17,
+            "idDisplay": 12,
+            "idTouch": 0,
+			"idCamera": 0,
+			"isIPS": false,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": false,"invertX": false, "invertY": false},{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": false,"invertX": false, "invertY": false}],
+            "shortName": "OLED SSD1306 s/touch 128x64 0.96\"",
+            "tags": [
+                "SSD1306",
+                "SSD1306 0.96",
+                "OLED",
+                "I2C",
+                "IIC",
+                "0.96IN",
+                "128X64",
+                "MONOCROMATICO",
+                "DISPLAY GRAFICO",
+                "SEM TOUCH",
+                "PLACA AZUL",
+                "MODULO EXTERNO"
+            ],
+			"defaultMCU": "ESP32",
+			"lockMCU": false,
+			"allowSDCard": true,
+			"defaultShareSPI": 0,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FOLED_0-96_SSD1306.png?alt=media&token=31b5b378-3fab-4e63-9627-6b530ab574c7"
+        },
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 60.0,
+                "heightMm": 60.0
+            },
+            "defaultSize": {
+                "height": 64,
+                "width": 128
+            },
+			"defaultTouch": {
+                "height": 64,
+                "width": 128
+            },
+            "fullName": "Modulo LCD GMG12864 128x64 SPI - ST7565R - monocromatico, sem touch",
+            "id": 18,
+            "idDisplay": 15,
+            "idTouch": 0,
+			"idCamera": 0,
+			"isIPS": false,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": false,"invertX": false, "invertY": false},{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": false,"invertX": false, "invertY": false}],
+            "shortName": "LCD ST7565R s/touch 128x64",
+            "tags": [
+                "ST7565",
+                "ST7565R",
+                "GMG12864",
+                "128X64",
+                "LCD",
+                "SPI",
+                "U8G2",
+                "MONOCROMATICO",
+                "DISPLAY GRAFICO",
+                "SEM TOUCH",
+                "MODULO EXTERNO"
+            ],
+			"defaultMCU": "ESP32",
+			"lockMCU": false,
+			"allowSDCard": true,
+			"defaultShareSPI": 0,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FGMG12864_ST7565R_SPI.png?alt=media&token=bdf6dc40-b626-4cb6-b42d-69a44b3afc90"
+        },
+        {
+            "useExpand": true,
+            "expandType": "CH422G",
+            "physicalSize": {
+                "widthMm": 95.0,
+                "heightMm": 44.0
+            },
+            "defaultSize": {
+                "height": 480,
+                "width": 800
+            },
+			"defaultTouch": {
+                "height": 480,
+                "width": 800
+            },
+            "fullName": "Waveshare ESP32-S3-Touch-LCD-4.3 - ESP32-S3 - IPS 4.3\" 800x480 RGB - ST7262 + touch capacitivo GT911",
+            "id": 19,
+            "idDisplay": 16,
+            "idTouch": 1,
+			"idCamera": 0,
+			"isIPS": true,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": false,"invertX": false, "invertY": false},{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": false,"invertX": false, "invertY": false}],
+            "shortName": "Waveshare ST7262 GT911 800x480 4.3\"",
+            "tags": [
+                "WAVESHARE",
+                "ESP32-S3-TOUCH-LCD-4.3",
+                "ESP32-S3",
+                "ESP32S3",
+                "ST7262",
+                "GT911",
+                "4.3IN",
+                "800X480",
+                "RGB",
+                "TFT",
+                "IPS",
+                "TOUCH",
+                "CAPACITIVO",
+                "CAPACITIVE"
+            ],
+			"defaultMCU": "ESP32S3_EMBEDDED",
+			"lockMCU": true,
+			"allowSDCard": true,
+			"defaultShareSPI": 0,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FWaveshare_S3_GT911.png?alt=media&token=3a975712-a96e-45a1-be3f-4bc07b26668b"
+        },
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 216.58,
+                "heightMm": 135.36
+            },
+            "defaultSize": {
+                "height": 1280,
+                "width": 800
+            },
+			"defaultTouch": {
+                "height": 1280,
+                "width": 800
+            },
+            "fullName": "Guition JC8012P4A1C - ESP32-P4 - IPS 10.1\" 800x1280 MIPI-DSI - JD9365 + touch capacitivo GSL3680 - camera OV02C10",
+            "id": 20,
+            "idDisplay": 17,
+            "idTouch": 6,
+			"idCamera": 2,
+			"isIPS": true,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": false,"invertX": false, "invertY": false},{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": false,"invertX": false, "invertY": false}],
+            "shortName": "Guition JD9365 GSL3680 800x1280 10.1\"",
+            "tags": [
+                "GUITION",
+                "JC8012P4A1",
+                "JC8012P4A1C",
+                "ESP32-P4",
+                "ESP32P4",
+                "P4",
+                "JD9365",
+                "GSL3680",
+                "10.1IN",
+                "800X1280",
+                "MIPI-DSI",
+                "DSI",
+                "TFT",
+                "IPS",
+                "TOUCH",
+                "CAPACITIVO",
+                "CAPACITIVE",
+                "CAMERA",
+                "OV02C10"
+            ],
+			"defaultMCU": "ESP32P4_EMBEDDED",
+			"lockMCU": true,
+			"allowSDCard": true,
+			"defaultShareSPI": 0,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FGuition_JC8012P4A1C_JD9365_GSL3680.png?alt=media&token=9645bdca-5248-47e5-8c3e-98df63aeb809"
+        },
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 75.0,
+                "heightMm": 50.0
+            },
+            "defaultSize": {
+                "height": 480,
+                "width": 320
+            },
+			"defaultTouch": {
+                "height": 480,
+                "width": 320
+            },
+            "fullName": "Modulo TFT IPS 3.5\" 320x480 SPI - ST7796 + touch capacitivo FT6336U - placa preta",
+            "id": 21,
+            "idDisplay": 13,
+            "idTouch": 5,
+			"idCamera": 0,
+			"isIPS": true,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": true,"invertX": false, "invertY": true},{"swapXY": false,"invertX": true, "invertY": true}, {"swapXY": true,"invertX": true, "invertY": false}],
+            "shortName": "TFT ST7796 FT6336U 320x480 3.5\"",
+            "tags": [
+                "ST7796",
+                "ST7796 3.5 FT6336",
+                "FT6336",
+                "FT6336U",
+                "3.5IN",
+                "320X480",
+                "SPI",
+                "TFT",
+                "IPS",
+                "TOUCH",
+                "CAPACITIVO",
+                "CAPACITIVE",
+                "I2C",
+                "PLACA PRETA",
+                "BLACK BOARD",
+                "MODULO EXTERNO"
+            ],
+			"defaultMCU": "ESP32",
+			"lockMCU": false,
+			"allowSDCard": true,
+			"defaultShareSPI": 0,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FTFT_3-5_ST7796_FT6336U_BLACK.png?alt=media&token=17e3a238-8116-447d-bcb9-46ab159370cc"
+        },
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 155.0,
+                "heightMm": 87.0
+            },
+            "defaultSize": {
+                "height": 600,
+                "width": 1024
+            },
+			"defaultTouch": {
+                "height": 600,
+                "width": 1024
+            },
+            "fullName": "Guition JC1060P470 - ESP32-P4 - TFT 7\" 1024x600 MIPI-DSI - JD9165 + touch capacitivo GT911 - placa amarela",
+            "id": 22,
+            "idDisplay": 18,
+            "idTouch": 1,
+			"idCamera": 0,
+			"isIPS": false,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": true,"invertX": false, "invertY": true},{"swapXY": false,"invertX": true, "invertY": true}, {"swapXY": true,"invertX": true, "invertY": false}],
+            "shortName": "Guition JD9165 GT911 1024x600 7\"",
+            "tags": [
+                "GUITION",
+                "JC1060P470",
+                "ESP32-P4",
+                "ESP32P4",
+                "P4",
+                "JD9165",
+                "GT911",
+                "7IN",
+                "1024X600",
+                "MIPI-DSI",
+                "DSI",
+                "TFT",
+                "TOUCH",
+                "CAPACITIVO",
+                "CAPACITIVE",
+                "PLACA AMARELA"
+            ],
+			"defaultMCU": "ESP32P4_EMBEDDED",
+			"lockMCU": true,
+			"allowSDCard": true,
+			"defaultShareSPI": 0,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FESP32PT_TFT_JD9165_7_GT911_AMARELO.png?alt=media&token=7b16aeaa-f3ab-4296-86e4-25854dbddc0a"
+        },
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 58.0,
+                "heightMm": 48.0
+            },
+            "defaultSize": {
+                "height": 320,
+                "width": 240
+            },
+			"defaultTouch": {
+                "height": 320,
+                "width": 240
+            },
+            "fullName": "Guition - ESP32 - TFT 2.8\" 240x320 SPI - ST7789 + touch capacitivo CST820 - placa amarela",
+            "id": 23,
+            "idDisplay": 20,
+            "idTouch": 7,
+			"idCamera": 0,
+			"isIPS": false,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": true,"invertX": false, "invertY": true},{"swapXY": false,"invertX": true, "invertY": true}, {"swapXY": true,"invertX": true, "invertY": false}],
+            "shortName": "Guition ST7789 CST820 240x320 2.8\"",
+            "tags": [
+                "GUITION",
+                "GUITION 2.8 CST820",
+                "ESP32",
+                "ST7789",
+                "CST820",
+                "2.8IN",
+                "240X320",
+                "SPI",
+                "TFT",
+                "TOUCH",
+                "CAPACITIVO",
+                "CAPACITIVE",
+                "PLACA AMARELA"
+            ],
+			"defaultMCU": "ESP32_EMBEDDED",
+			"lockMCU": true,
+			"allowSDCard": true,
+			"defaultShareSPI": 0,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FESP32_TFT_ST7789_2-8_CST820_AMARELO.png?alt=media&token=ff9eb45e-9ef8-4857-a39e-caf2074424d1"
+        },
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 93.6,
+                "heightMm": 56.16
+            },
+            "defaultSize": {
+                "height": 800,
+                "width": 480
+            },
+			"defaultTouch": {
+                "height": 800,
+                "width": 480
+            },
+            "fullName": "Guition JC4880P443C - ESP32-P4 - IPS 4.3\" 480x800 MIPI-DSI - ST7701S + touch capacitivo GT911 - camera OV02C10",
+            "id": 24,
+            "idDisplay": 19,
+            "idTouch": 1,
+			"idCamera": 2,
+			"isIPS": false,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": true,"invertX": false, "invertY": true},{"swapXY": false,"invertX": true, "invertY": true}, {"swapXY": true,"invertX": true, "invertY": false}],
+            "shortName": "Guition ST7701 GT911 480x800 4.3\"",
+            "tags": [
+                "GUITION",
+                "JC4880P443",
+                "JC4880P443C",
+                "ESP32-P4",
+                "ESP32P4",
+                "ST7701",
+                "ST7701S",
+                "GT911",
+                "4.3IN",
+                "480X800",
+                "MIPI-DSI",
+                "DSI",
+                "TFT",
+                "IPS",
+                "TOUCH",
+                "CAPACITIVO",
+                "CAPACITIVE",
+                "CAMERA",
+                "OV02C10"
+            ],
+			"defaultMCU": "ESP32P4_EMBEDDED",
+			"lockMCU": true,
+			"allowSDCard": true,
+			"defaultShareSPI": 0,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FGuition_JC4880P443C_ST7701_GT911.png?alt=media&token=ebb048ed-4a7f-415e-ab6c-8bb6cda7bd10"
+        },
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 155.0,
+                "heightMm": 87.0
+            },
+            "defaultSize": {
+                "height": 1280,
+                "width": 720
+            },
+			"defaultTouch": {
+                "height": 1280,
+                "width": 720
+            },
+            "fullName": "Waveshare - ESP32-P4 - TFT 7\" 720x1280 MIPI-DSI - ILI9881C + touch capacitivo GT911 - camera OV5647",
+            "id": 25,
+            "idDisplay": 22,
+            "idTouch": 8,
+			"idCamera": 1,
+			"isIPS": false,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": true,"invertX": false, "invertY": true},{"swapXY": false,"invertX": true, "invertY": true}, {"swapXY": true,"invertX": true, "invertY": false}],
+            "shortName": "Waveshare ILI9881C GT911 720x1280 7\"",
+            "tags": [
+                "WAVESHARE",
+                "ESP32-P4",
+                "ESP32P4",
+                "ILI9881C",
+                "GT911",
+                "7IN",
+                "720X1280",
+                "MIPI-DSI",
+                "DSI",
+                "TFT",
+                "TOUCH",
+                "CAPACITIVO",
+                "CAPACITIVE",
+                "CAMERA",
+                "OV5647"
+            ],
+			"defaultMCU": "ESP32P4",
+			"lockMCU": true,
+			"allowSDCard": true,
+			"defaultShareSPI": 0,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2Fwaveshare_display.png?alt=media&token=f871491a-ddfb-4cc2-8a1c-6dafea4851f5"
+        },
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 155.0,
+                "heightMm": 87.0
+            },
+            "defaultSize": {
+                "height": 600,
+                "width": 1024
+            },
+			"defaultTouch": {
+                "height": 600,
+                "width": 1024
+            },
+            "fullName": "Espressif ESP32-P4-Function-EV-Board - ESP32-P4 - TFT 7\" 1024x600 MIPI-DSI - EK79007 + touch capacitivo GT911 - camera SC2336",
+            "id": 26,
+            "idDisplay": 23,
+            "idTouch": 1,
+			"idCamera": 3,
+			"isIPS": false,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": true, "invertY": true}, {"swapXY": true,"invertX": false, "invertY": true},{"swapXY": false,"invertX": true, "invertY": true}, {"swapXY": true,"invertX": true, "invertY": false}],
+            "shortName": "Espressif EK79007 GT911 1024x600 7\"",
+            "tags": [
+                "ESPRESSIF",
+                "ESP32-P4-FUNCTION-EV-BOARD",
+                "FUNCTIONAL EV BOARD",
+                "EVBOARD",
+                "ESP32-P4",
+                "ESP32P4",
+                "EK79007",
+                "GT911",
+                "7IN",
+                "1024X600",
+                "MIPI-DSI",
+                "DSI",
+                "TOUCH",
+                "CAPACITIVO",
+                "CAPACITIVE",
+                "CAMERA",
+                "SC2336"
+            ],
+			"defaultMCU": "ESP32P4_EMBEDDED",
+			"lockMCU": true,
+			"allowSDCard": true,
+			"defaultShareSPI": 0,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2Fevboard.png?alt=media&token=1364044d-cf92-4170-a4ae-ce5d1a6c5210"
+        },
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 27.72,
+                "heightMm": 27.72
+            },
+            "defaultSize": {
+                "height": 240,
+                "width": 240
+            },
+			"defaultTouch": {
+                "height": 0,
+                "width": 0
+            },
+            "fullName": "Espressif ESP32-P4-EYE - ESP32-P4 - IPS 1.54\" 240x240 SPI DMA - ST7789 - sem touch - camera OV2710",
+            "id": 27,
+            "idDisplay": 24,
+            "idTouch": 0,
+			"idCamera": 4,
+			"isIPS": true,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": true,"invertX": false, "invertY": true},{"swapXY": false,"invertX": true, "invertY": true}, {"swapXY": true,"invertX": true, "invertY": false}],
+            "shortName": "Espressif EYE ST7789 s/touch 240x240 1.54\"",
+            "tags": [
+                "ESPRESSIF",
+                "ESP32-P4-EYE",
+                "EYE",
+                "ESP32-P4",
+                "ESP32P4",
+                "ST7789",
+                "1.54IN",
+                "240X240",
+                "SPI",
+                "DMA",
+                "TFT",
+                "IPS",
+                "SEM TOUCH",
+                "CAMERA",
+                "OV2710"
+            ],
+			"defaultMCU": "ESP32P4_EMBEDDED",
+			"lockMCU": true,
+			"allowSDCard": true,
+			"defaultShareSPI": 0,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FESP32_P4_EYE_ST7789_1-54.png?alt=media&token=06489c16-5866-4d70-9341-cc75b5842b4b"
+        },
+        {
+            "useExpand": false,
+            "expandType": "",
+            "physicalSize": {
+                "widthMm": 58.0,
+                "heightMm": 48.0
+            },
+            "defaultSize": {
+                "height": 480,
+                "width": 320
+            },
+			"defaultTouch": {
+                "height": 480,
+                "width": 320
+            },
+            "fullName": "Guition ESP32-3248S035R - ESP32-WROOM - TFT 3.5\" 320x480 SPI - ST7796 + touch resistivo XPT2046 - placa amarela",
+            "id": 28,
+            "idDisplay": 21,
+            "idTouch": 2,
+			"idCamera": 0,
+			"isIPS": false,
+			"isBGR": false,
+			"invertColors": false,
+			"rotations": [{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": true,"invertX": false, "invertY": false},{"swapXY": false,"invertX": false, "invertY": false}, {"swapXY": true,"invertX": false, "invertY": false}],
+            "shortName": "Guition ST7796 XPT2046 320x480 3.5\"",
+            "tags": [
+                "GUITION",
+                "ESP32-3248S035R",
+                "ESP32",
+                "ESP32-WROOM",
+                "ST7796",
+                "XPT2046",
+                "3.5IN",
+                "320X480",
+                "SPI",
+                "TFT",
+                "TOUCH",
+                "RESISTIVO",
+                "RESISTIVE",
+                "PLACA AMARELA"
+            ],
+			"defaultMCU": "ESP32_EMBEDDED",
+			"lockMCU": true,
+			"allowSDCard": true,
+			"defaultShareSPI": 1,
+            "urlImage": "https://firebasestorage.googleapis.com/v0/b/apishopify-e8511.firebasestorage.app/o/devkit_boards%2FESP32WROOM_TFT_3-5_XPT2046_AMARELO.png?alt=media&token=953c9701-e080-42ed-9801-80b7b804e9c5"
+        }
+    ],
+    "display": [
+        {
+            "connectionType": 0,
+            "id": 1,
+            "libModel": 1,
+            "name": "ILI9488",
+            "separator": "->",
+            "type": 1,
+			"pins": ["CS", "MISO", "MOSI", "DC", "CLK", "RST"]
+        },
+        {
+            "connectionType": 4,
+            "id": 2,
+            "libModel": 1,
+            "name": "ESP32-8048S043",
+            "separator": "->",
+            "type": 2,
+			"pins": []
+        },
+        {
+            "connectionType": 4,
+            "id": 4,
+            "libModel": 1,
+            "name": "ESP32-4827S043",
+            "separator": "->",
+            "type": 4,
+			"pins": []
+        },
+        {
+            "connectionType": 4,
+            "id": 5,
+            "libModel": 1,
+            "name": "ESP32-8048S070",
+            "separator": "->",
+            "type": 5,
+			"pins": []
+        },
+        {
+            "connectionType": 0,
+            "id": 6,
+            "libModel": 1,
+            "name": "GC9A01",
+            "separator": "->",
+            "type": 6,
+			"pins": ["CS", "MISO", "MOSI", "DC", "CLK", "RST"]
+        },
+        {
+            "connectionType": 0,
+            "id": 7,
+            "libModel": 1,
+            "name": "ST7735",
+            "separator": "->",
+            "type": 7,
+			"pins": ["CS", "MISO", "MOSI", "DC", "CLK", "RST"]
+        },
+        {
+            "connectionType": 0,
+            "id": 8,
+            "libModel": 1,
+            "name": "ST7789 - SPI",
+            "separator": "->",
+            "type": 8,
+			"pins": ["CS", "MISO", "MOSI", "DC", "CLK", "RST"]
+        },
+        {
+            "connectionType": 0,
+            "id": 9,
+            "libModel": 1,
+            "name": "ILI9225",
+            "separator": "->",
+            "type": 9,
+			"pins": ["CS", "MISO", "MOSI", "DC", "CLK", "RST"]
+        },
+        {
+            "connectionType": 0,
+            "id": 10,
+            "libModel": 5,
+            "name": "GM009605",
+            "separator": ".",
+            "type": 10
+        },
+        {
+            "connectionType": 0,
+            "id": 11,
+            "libModel": 4,
+            "name": "PCD8544",
+            "separator": "->",
+            "type": 11,
+			"pins": ["CS", "RST", "DC", "CLK", "DIN"]
+        },
+        {
+            "connectionType": 0,
+            "id": 12,
+            "libModel": 3,
+            "name": "SSD1306",
+            "separator": "->",
+            "type": 12,
+			"pins": ["SDA", "RST", "SCL", "ADDRESS"]
+        },
+        {
+            "connectionType": 0,
+            "id": 13,
+            "libModel": 1,
+            "name": "ST7796",
+            "separator": "->",
+            "type": 13,
+			"pins": ["CS", "MISO", "MOSI", "DC", "CLK", "RST"]
+        },
+        {
+            "connectionType": 2,
+            "id": 14,
+            "libModel": 1,
+            "name": "ST7789 - 8bit",
+            "separator": "->",
+            "type": 14,
+			"pins": []
+        },
+        {
+            "connectionType": 0,
+            "id": 15,
+            "libModel": 2,
+            "name": "ST7565 - U8G2",
+            "separator": "->",
+            "type": 15,
+			"pins": ["DT","CS","DC","RST"]
+        },
+        {
+            "connectionType": 0,
+            "id": 16,
+            "libModel": 1,
+            "name": "ST7262 - Waveshare",
+            "separator": "->",
+            "type": 16,
+			"pins": []
+        },
+        {
+            "connectionType": 5,
+            "id": 17,
+            "libModel": 1,
+            "name": "JD9365 - DSI",
+            "separator": "->",
+            "type": 17,
+			"pins": []
+        },
+        {
+            "connectionType": 5,
+            "id": 18,
+            "libModel": 1,
+            "name": "JD9165 - DSI",
+            "separator": "->",
+            "type": 18,
+			"pins": []
+        },
+        {
+            "connectionType": 5,
+            "id": 19,
+            "libModel": 1,
+            "name": "ST7701 - DSI",
+            "separator": "->",
+            "type": 19,
+			"pins": []
+        },
+        {
+            "connectionType": 0,
+            "id": 20,
+            "libModel": 1,
+            "name": "ST7789 - EMBED",
+            "separator": "->",
+            "type": 20,
+			"pins": []
+        },
+		{
+            "connectionType": 0,
+            "id": 21,
+            "libModel": 1,
+            "name": "ST7796 - EMBED",
+            "separator": "->",
+            "type": 21,
+			"pins": []
+        },
+		{
+            "connectionType": 5,
+            "id": 22,
+            "libModel": 1,
+            "name": "ILI9881C - DSI",
+            "separator": "->",
+            "type": 22,
+			"pins": []
+        },
+		{
+            "connectionType": 5,
+            "id": 23,
+            "libModel": 1,
+            "name": "EK79007 - DSI",
+            "separator": "->",
+            "type": 23,
+			"pins": []
+        },
+		{
+            "connectionType": 6,
+            "id": 24,
+            "libModel": 1,
+            "name": "ST7789 - SPIDMA",
+            "separator": "->",
+            "type": 24,
+			"pins": []
+        }
+    ],
+    "touch": [
+        {
+            "connectionType": 1,
+            "defineName": "TOUCH_GT911",
+            "id": 1,
+            "name": "GT911",
+            "needCalibration": false,
+            "type": 1,
+			"pins": ["SCL", "SDA", "INT", "RST"]
+        },
+        {
+            "connectionType": 0,
+            "defineName": "TOUCH_XPT2046",
+            "id": 2,
+            "name": "XPT2046",
+            "needCalibration": true,
+            "type": 2,
+			"pins": ["CS", "CLK", "MOSI", "MISO"]
+        },
+        {
+            "connectionType": 1,
+            "defineName": "TOUCH_FT6236U",
+            "id": 3,
+            "name": "FT6236U",
+            "needCalibration": false,
+            "type": 3,
+			"pins": ["SCL", "SDA"]
+        },
+        {
+            "connectionType": 1,
+            "defineName": "TOUCH_CST816",
+            "id": 4,
+            "name": "CST816",
+            "needCalibration": false,
+            "type": 5,
+			"pins": []
+        },
+        {
+            "connectionType": 1,
+            "defineName": "TOUCH_FT6336U",
+            "id": 5,
+            "name": "FT6336U",
+            "needCalibration": false,
+            "type": 4,
+			"pins": ["SCL", "SDA", "INT", "RST"]
+        },
+        {
+            "connectionType": 1,
+            "defineName": "TOUCH_GSL3680",
+            "id": 6,
+            "name": "GSL3680",
+            "needCalibration": false,
+            "type": 6,
+			"pins": ["SCL", "SDA", "INT", "RST"]
+        },
+        {
+            "connectionType": 1,
+            "defineName": "TOUCH_CST820",
+            "id": 7,
+            "name": "CST820",
+            "needCalibration": false,
+            "type": 7,
+			"pins": []
+        },
+		{
+            "connectionType": 1,
+            "defineName": "TOUCH_GT911_WAVESHARE",
+            "id": 8,
+            "name": "GT911_WAVESHARE",
+            "needCalibration": false,
+            "type": 8,
+			"pins": ["SCL", "SDA"]
+        }
+    ],
+	"camera":[
+		{
+			"id": 1,
+			"type": 1,
+			"defineName": "CAM_OV5647",
+			"name": "OV5647",
+			"resolution": {"width": 1920, "height": 1080}
+		},
+		{
+			"id": 2,
+			"type": 2,
+			"defineName": "CAM_OV02C10",
+			"name": "OV02C10",
+			"resolution": {"width": 0, "height": 0}
+		},
+		{
+			"id": 3,
+			"type": 3,
+			"defineName": "CAM_SC2336",
+			"name": "SC2336",
+			"resolution": {"width": 0, "height": 0}
+		},
+		{
+			"id": 4,
+			"type": 4,
+			"defineName": "CAM_OV2710",
+			"name": "OV2710",
+			"resolution": {"width": 0, "height": 0}
+		}
+	]
+}

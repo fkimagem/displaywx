@@ -1,0 +1,617 @@
+[
+  {
+    "id": 1,
+    "shortName": "Guition ST7262 GT911 800x480 4.3\"",
+    "fullName": "Guition ESP32-8048S043 - ESP32-S3 - TFT 4.3\" 800x480 RGB - ST7262 + touch capacitivo GT911",
+    "tags": [
+      "ESP32-8048S043",
+      "ESP32-S3",
+      "ESP32S3",
+      "S3",
+      "ST7262",
+      "GT911",
+      "4.3IN",
+      "800X480",
+      "RGB",
+      "TFT",
+      "TOUCH",
+      "CAPACITIVO",
+      "CAPACITIVE",
+      "GUITION",
+      "PLACA AMARELA"
+    ]
+  },
+  {
+    "id": 2,
+    "shortName": "Guition ST7262 XPT2046 480x272 4.3\"",
+    "fullName": "Guition ESP32-4827S043 - ESP32-S3 - TFT 4.3\" 480x272 RGB - ST7262 + touch resistivo XPT2046",
+    "tags": [
+      "ESP32-4827S043",
+      "ESP32-S3",
+      "ESP32S3",
+      "S3",
+      "ST7262",
+      "XPT2046",
+      "4.3IN",
+      "480X272",
+      "RGB",
+      "TFT",
+      "TOUCH",
+      "RESISTIVO",
+      "RESISTIVE",
+      "GUITION",
+      "PLACA AMARELA"
+    ]
+  },
+  {
+    "id": 3,
+    "shortName": "Guition ST7262 GT911 800x480 7\"",
+    "fullName": "Guition ESP32-8048S070 - ESP32-S3 - TFT 7\" 800x480 RGB - ST7262 + touch capacitivo GT911",
+    "tags": [
+      "ESP32-8048S070",
+      "ESP32-S3",
+      "ESP32S3",
+      "S3",
+      "ST7262",
+      "GT911",
+      "7IN",
+      "800X480",
+      "RGB",
+      "TFT",
+      "TOUCH",
+      "CAPACITIVO",
+      "CAPACITIVE",
+      "GUITION",
+      "PLACA AMARELA"
+    ]
+  },
+  {
+    "id": 4,
+    "shortName": "TFT GC9A01 s/touch 240x240 1.28\"",
+    "fullName": "Modulo TFT IPS redondo 1.28\" 240x240 SPI - GC9A01 - sem touch - placa vermelha",
+    "tags": [
+      "GC9A01",
+      "GC9A01 1.28",
+      "TFT",
+      "LCD",
+      "IPS",
+      "SPI",
+      "1.28IN",
+      "240X240",
+      "REDONDO",
+      "CIRCULAR",
+      "SEM TOUCH",
+      "PLACA VERMELHA",
+      "MODULO EXTERNO"
+    ]
+  },
+  {
+    "id": 5,
+    "shortName": "TFT ST7735 s/touch 128x128 1.44\"",
+    "fullName": "Modulo TFT 1.44\" 128x128 SPI - ST7735 - sem touch - placa vermelha",
+    "tags": [
+      "ST7735",
+      "ST7735 1.44",
+      "TFT",
+      "LCD",
+      "SPI",
+      "1.44IN",
+      "128X128",
+      "QUADRADO",
+      "SEM TOUCH",
+      "PLACA VERMELHA",
+      "MODULO EXTERNO"
+    ]
+  },
+  {
+    "id": 6,
+    "shortName": "TFT ST7789 s/touch 240x240 1.54\"",
+    "fullName": "Modulo TFT 1.54\" 240x240 SPI - ST7789 - sem touch - placa azul",
+    "tags": [
+      "ST7789",
+      "ST7789 1.54",
+      "TFT",
+      "LCD",
+      "SPI",
+      "1.54IN",
+      "240X240",
+      "QUADRADO",
+      "SEM TOUCH",
+      "PLACA AZUL",
+      "BLUE BOARD",
+      "MODULO EXTERNO"
+    ]
+  },
+  {
+    "id": 7,
+    "shortName": "TFT ST7735 s/touch 128x160 1.8\"",
+    "fullName": "Modulo TFT 1.8\" 128x160 SPI - ST7735 - sem touch - placa vermelha",
+    "tags": [
+      "ST7735",
+      "ST7735 1.8",
+      "TFT",
+      "LCD",
+      "SPI",
+      "1.8IN",
+      "128X160",
+      "160X128",
+      "SEM TOUCH",
+      "PLACA VERMELHA",
+      "MICROSD",
+      "MODULO EXTERNO"
+    ]
+  },
+  {
+    "id": 8,
+    "shortName": "TFT ILI9225 s/touch 176x220 2.2\"",
+    "fullName": "Modulo TFT 2.2\" 176x220 SPI - ILI9225 - sem touch - placa vermelha",
+    "tags": [
+      "ILI9225",
+      "ILI9225 2.2",
+      "TFT",
+      "LCD",
+      "SPI",
+      "2.2IN",
+      "176X220",
+      "220X176",
+      "SEM TOUCH",
+      "PLACA VERMELHA",
+      "MICROSD",
+      "MODULO EXTERNO"
+    ]
+  },
+  {
+    "id": 9,
+    "shortName": "TFT ILI9488 XPT2046 240x320 2.8\"",
+    "fullName": "Modulo TFT 2.8\" 240x320 SPI - ILI9488 + touch resistivo XPT2046 - placa vermelha",
+    "tags": [
+      "ILI9488",
+      "ILI9488 2.8 XPT2046",
+      "TFT 2.8 XPT2046",
+      "TFT",
+      "LCD",
+      "SPI",
+      "2.8IN",
+      "240X320",
+      "XPT2046",
+      "TOUCH",
+      "RESISTIVO",
+      "RESISTIVE",
+      "PLACA VERMELHA",
+      "MODULO EXTERNO"
+    ]
+  },
+  {
+    "id": 10,
+    "shortName": "TFT ST7789 s/touch 240x320 2\"",
+    "fullName": "Modulo TFT 2\" 240x320 SPI - ST7789 - sem touch - placa azul",
+    "tags": [
+      "ST7789",
+      "ST7789 2.0",
+      "TFT",
+      "LCD",
+      "SPI",
+      "2IN",
+      "2.0IN",
+      "240X320",
+      "SEM TOUCH",
+      "PLACA AZUL",
+      "BLUE BOARD",
+      "MODULO EXTERNO"
+    ]
+  },
+  {
+    "id": 11,
+    "shortName": "TFT ILI9488 FT6236U 320x480 3.5\"",
+    "fullName": "Modulo TFT 3.5\" 320x480 SPI - ILI9488 + touch capacitivo FT6236U - placa vermelha",
+    "tags": [
+      "ILI9488",
+      "ILI9488 3.5 FT6236",
+      "TFT",
+      "LCD",
+      "SPI",
+      "3.5IN",
+      "320X480",
+      "FT6236",
+      "FT6236U",
+      "TOUCH",
+      "CAPACITIVO",
+      "CAPACITIVE",
+      "I2C",
+      "PLACA VERMELHA",
+      "MODULO EXTERNO"
+    ]
+  },
+  {
+    "id": 12,
+    "shortName": "TFT ILI9488 XPT2046 320x480 3.5\"",
+    "fullName": "Modulo TFT 3.5\" 320x480 SPI - ILI9488 + touch resistivo XPT2046 - placa vermelha",
+    "tags": [
+      "ILI9488",
+      "ILI9488 3.5 XPT2046",
+      "TFT",
+      "LCD",
+      "SPI",
+      "3.5IN",
+      "320X480",
+      "XPT2046",
+      "TOUCH",
+      "RESISTIVO",
+      "RESISTIVE",
+      "PLACA VERMELHA",
+      "MODULO EXTERNO"
+    ]
+  },
+  {
+    "id": 13,
+    "shortName": "TFT ILI9488 FT6336U 320x480 4\"",
+    "fullName": "Modulo TFT IPS 4\" 320x480 SPI - ILI9488 + touch capacitivo FT6336U - placa amarela",
+    "tags": [
+      "ILI9488",
+      "ILI9488 4.0 FT6336",
+      "TFT",
+      "LCD",
+      "IPS",
+      "SPI",
+      "4IN",
+      "4.0IN",
+      "320X480",
+      "FT6336",
+      "FT6336U",
+      "TOUCH",
+      "CAPACITIVO",
+      "CAPACITIVE",
+      "I2C",
+      "PLACA AMARELA",
+      "MODULO EXTERNO"
+    ]
+  },
+  {
+    "id": 14,
+    "shortName": "TFT ILI9488 XPT2046 320x480 4\"",
+    "fullName": "Modulo TFT 4\" 320x480 SPI - ILI9488 + touch resistivo XPT2046 - placa vermelha",
+    "tags": [
+      "ILI9488",
+      "ILI9488 4.0 XPT2046",
+      "TFT",
+      "LCD",
+      "SPI",
+      "4IN",
+      "4.0IN",
+      "320X480",
+      "XPT2046",
+      "TOUCH",
+      "RESISTIVO",
+      "RESISTIVE",
+      "PLACA VERMELHA",
+      "MODULO EXTERNO"
+    ]
+  },
+  {
+    "id": 15,
+    "shortName": "LILYGO ST7789 s/touch 170x320 1.9\"",
+    "fullName": "LILYGO T-Display-S3 - ESP32-S3 - TFT 1.9\" 170x320 paralelo 8 bits - ST7789V - sem touch",
+    "tags": [
+      "LILYGO",
+      "T-DISPLAY-S3",
+      "ESP32-S3",
+      "ESP32S3",
+      "S3",
+      "ST7789",
+      "ST7789V",
+      "1.9IN",
+      "170X320",
+      "320X170",
+      "I8080",
+      "PARALELO",
+      "8BIT",
+      "8BITS",
+      "TFT",
+      "SEM TOUCH"
+    ]
+  },
+  {
+    "id": 16,
+    "shortName": "Nokia PCD8544 s/touch 84x48",
+    "fullName": "Modulo LCD Nokia 5110/3310 84x48 SPI - PCD8544 - monocromatico, sem touch",
+    "tags": [
+      "PCD8544",
+      "NOKIA 5110",
+      "NOKIA5110",
+      "NOKIA 3310",
+      "84X48",
+      "LCD",
+      "SPI",
+      "MONOCROMATICO",
+      "DISPLAY GRAFICO",
+      "SEM TOUCH",
+      "PLACA VERMELHA",
+      "MODULO EXTERNO"
+    ]
+  },
+  {
+    "id": 17,
+    "shortName": "OLED SSD1306 s/touch 128x64 0.96\"",
+    "fullName": "Modulo OLED 0.96\" 128x64 I2C - SSD1306 - monocromatico, sem touch - placa azul",
+    "tags": [
+      "SSD1306",
+      "SSD1306 0.96",
+      "OLED",
+      "I2C",
+      "IIC",
+      "0.96IN",
+      "128X64",
+      "MONOCROMATICO",
+      "DISPLAY GRAFICO",
+      "SEM TOUCH",
+      "PLACA AZUL",
+      "MODULO EXTERNO"
+    ],
+    "defaultSize": {
+      "height": 64,
+      "width": 128
+    },
+    "defaultTouch": {
+      "height": 64,
+      "width": 128
+    }
+  },
+  {
+    "id": 18,
+    "shortName": "LCD ST7565R s/touch 128x64",
+    "fullName": "Modulo LCD GMG12864 128x64 SPI - ST7565R - monocromatico, sem touch",
+    "tags": [
+      "ST7565",
+      "ST7565R",
+      "GMG12864",
+      "128X64",
+      "LCD",
+      "SPI",
+      "U8G2",
+      "MONOCROMATICO",
+      "DISPLAY GRAFICO",
+      "SEM TOUCH",
+      "MODULO EXTERNO"
+    ]
+  },
+  {
+    "id": 19,
+    "shortName": "Waveshare ST7262 GT911 800x480 4.3\"",
+    "fullName": "Waveshare ESP32-S3-Touch-LCD-4.3 - ESP32-S3 - IPS 4.3\" 800x480 RGB - ST7262 + touch capacitivo GT911",
+    "tags": [
+      "WAVESHARE",
+      "ESP32-S3-TOUCH-LCD-4.3",
+      "ESP32-S3",
+      "ESP32S3",
+      "ST7262",
+      "GT911",
+      "4.3IN",
+      "800X480",
+      "RGB",
+      "TFT",
+      "IPS",
+      "TOUCH",
+      "CAPACITIVO",
+      "CAPACITIVE"
+    ]
+  },
+  {
+    "id": 20,
+    "shortName": "Guition JD9365 GSL3680 800x1280 10.1\"",
+    "fullName": "Guition JC8012P4A1C - ESP32-P4 - IPS 10.1\" 800x1280 MIPI-DSI - JD9365 + touch capacitivo GSL3680 - camera OV02C10",
+    "tags": [
+      "GUITION",
+      "JC8012P4A1",
+      "JC8012P4A1C",
+      "ESP32-P4",
+      "ESP32P4",
+      "P4",
+      "JD9365",
+      "GSL3680",
+      "10.1IN",
+      "800X1280",
+      "MIPI-DSI",
+      "DSI",
+      "TFT",
+      "IPS",
+      "TOUCH",
+      "CAPACITIVO",
+      "CAPACITIVE",
+      "CAMERA",
+      "OV02C10"
+    ],
+    "physicalSize": {
+      "widthMm": 216.58,
+      "heightMm": 135.36
+    }
+  },
+  {
+    "id": 21,
+    "shortName": "TFT ST7796 FT6336U 320x480 3.5\"",
+    "fullName": "Modulo TFT IPS 3.5\" 320x480 SPI - ST7796 + touch capacitivo FT6336U - placa preta",
+    "tags": [
+      "ST7796",
+      "ST7796 3.5 FT6336",
+      "FT6336",
+      "FT6336U",
+      "3.5IN",
+      "320X480",
+      "SPI",
+      "TFT",
+      "IPS",
+      "TOUCH",
+      "CAPACITIVO",
+      "CAPACITIVE",
+      "I2C",
+      "PLACA PRETA",
+      "BLACK BOARD",
+      "MODULO EXTERNO"
+    ]
+  },
+  {
+    "id": 22,
+    "shortName": "Guition JD9165 GT911 1024x600 7\"",
+    "fullName": "Guition JC1060P470 - ESP32-P4 - TFT 7\" 1024x600 MIPI-DSI - JD9165 + touch capacitivo GT911 - placa amarela",
+    "tags": [
+      "GUITION",
+      "JC1060P470",
+      "ESP32-P4",
+      "ESP32P4",
+      "P4",
+      "JD9165",
+      "GT911",
+      "7IN",
+      "1024X600",
+      "MIPI-DSI",
+      "DSI",
+      "TFT",
+      "TOUCH",
+      "CAPACITIVO",
+      "CAPACITIVE",
+      "PLACA AMARELA"
+    ]
+  },
+  {
+    "id": 23,
+    "shortName": "Guition ST7789 CST820 240x320 2.8\"",
+    "fullName": "Guition - ESP32 - TFT 2.8\" 240x320 SPI - ST7789 + touch capacitivo CST820 - placa amarela",
+    "tags": [
+      "GUITION",
+      "GUITION 2.8 CST820",
+      "ESP32",
+      "ST7789",
+      "CST820",
+      "2.8IN",
+      "240X320",
+      "SPI",
+      "TFT",
+      "TOUCH",
+      "CAPACITIVO",
+      "CAPACITIVE",
+      "PLACA AMARELA"
+    ]
+  },
+  {
+    "id": 24,
+    "shortName": "Guition ST7701 GT911 480x800 4.3\"",
+    "fullName": "Guition JC4880P443C - ESP32-P4 - IPS 4.3\" 480x800 MIPI-DSI - ST7701S + touch capacitivo GT911 - camera OV02C10",
+    "tags": [
+      "GUITION",
+      "JC4880P443",
+      "JC4880P443C",
+      "ESP32-P4",
+      "ESP32P4",
+      "ST7701",
+      "ST7701S",
+      "GT911",
+      "4.3IN",
+      "480X800",
+      "MIPI-DSI",
+      "DSI",
+      "TFT",
+      "IPS",
+      "TOUCH",
+      "CAPACITIVO",
+      "CAPACITIVE",
+      "CAMERA",
+      "OV02C10"
+    ],
+    "physicalSize": {
+      "widthMm": 93.6,
+      "heightMm": 56.16
+    }
+  },
+  {
+    "id": 25,
+    "shortName": "Waveshare ILI9881C GT911 720x1280 7\"",
+    "fullName": "Waveshare - ESP32-P4 - TFT 7\" 720x1280 MIPI-DSI - ILI9881C + touch capacitivo GT911 - camera OV5647",
+    "tags": [
+      "WAVESHARE",
+      "ESP32-P4",
+      "ESP32P4",
+      "ILI9881C",
+      "GT911",
+      "7IN",
+      "720X1280",
+      "MIPI-DSI",
+      "DSI",
+      "TFT",
+      "TOUCH",
+      "CAPACITIVO",
+      "CAPACITIVE",
+      "CAMERA",
+      "OV5647"
+    ]
+  },
+  {
+    "id": 26,
+    "shortName": "Espressif EK79007 GT911 1024x600 7\"",
+    "fullName": "Espressif ESP32-P4-Function-EV-Board - ESP32-P4 - TFT 7\" 1024x600 MIPI-DSI - EK79007 + touch capacitivo GT911 - camera SC2336",
+    "tags": [
+      "ESPRESSIF",
+      "ESP32-P4-FUNCTION-EV-BOARD",
+      "FUNCTIONAL EV BOARD",
+      "EVBOARD",
+      "ESP32-P4",
+      "ESP32P4",
+      "EK79007",
+      "GT911",
+      "7IN",
+      "1024X600",
+      "MIPI-DSI",
+      "DSI",
+      "TOUCH",
+      "CAPACITIVO",
+      "CAPACITIVE",
+      "CAMERA",
+      "SC2336"
+    ]
+  },
+  {
+    "id": 27,
+    "shortName": "Espressif EYE ST7789 s/touch 240x240 1.54\"",
+    "fullName": "Espressif ESP32-P4-EYE - ESP32-P4 - IPS 1.54\" 240x240 SPI DMA - ST7789 - sem touch - camera OV2710",
+    "tags": [
+      "ESPRESSIF",
+      "ESP32-P4-EYE",
+      "EYE",
+      "ESP32-P4",
+      "ESP32P4",
+      "ST7789",
+      "1.54IN",
+      "240X240",
+      "SPI",
+      "DMA",
+      "TFT",
+      "IPS",
+      "SEM TOUCH",
+      "CAMERA",
+      "OV2710"
+    ],
+    "physicalSize": {
+      "widthMm": 27.72,
+      "heightMm": 27.72
+    }
+  },
+  {
+    "id": 28,
+    "shortName": "Guition ST7796 XPT2046 320x480 3.5\"",
+    "fullName": "Guition ESP32-3248S035R - ESP32-WROOM - TFT 3.5\" 320x480 SPI - ST7796 + touch resistivo XPT2046 - placa amarela",
+    "tags": [
+      "GUITION",
+      "ESP32-3248S035R",
+      "ESP32",
+      "ESP32-WROOM",
+      "ST7796",
+      "XPT2046",
+      "3.5IN",
+      "320X480",
+      "SPI",
+      "TFT",
+      "TOUCH",
+      "RESISTIVO",
+      "RESISTIVE",
+      "PLACA AMARELA"
+    ]
+  }
+]

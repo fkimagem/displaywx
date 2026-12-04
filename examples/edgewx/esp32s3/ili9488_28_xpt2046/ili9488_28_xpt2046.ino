@@ -1,41 +1,3 @@
-/*
- * EDGEwx display example / exemplo de tela
- * Device ID: 9
- * Placa: TFT ILI9488 2.8in
- * Chip: ESP32S3
- * Display: ILI9488
- * Tela efetiva: 240 x 320; rotacao: 0 graus
- * Touch: XPT2046
- * Camera: None
- * Barramento: SPI hardware
- * SPI: Display + Touch no mesmo objeto SPI
- *
- * Antes de compilar no seu ESP32:
- * 1. Selecione a placa/chip indicado e confira as ligacoes abaixo.
- * 2. Guarde uma copia do user_setup.h atual da biblioteca displaywx.
- * 3. Aplique o user_setup.h desta pasta na raiz da biblioteca displaywx.
- *    A biblioteca le seu proprio user_setup.h; a copia no sketch nao e aplicada automaticamente.
- * 4. Consulte relatorio-divergencias.md na raiz examples/edgewx.
- * Este exemplo foi gerado pelo MCP; nao foi compilado, carregado ou testado em hardware nesta entrega.
- *
- * Pinos configurados no projeto:
- * Cartao SD: desativado neste exemplo; os sinais SD_ abaixo nao sao inicializados.
- * DISP_MOSI = 11
- * DISP_MISO = 18
- * DISP_SCLK = 12
- * DISP_CS = 10
- * DISP_DC = 8
- * DISP_RST = 9
- * TOUCH_CS = 14
- * TOUCH_SCL = 12
- * TOUCH_MOSI = 11
- * TOUCH_MISO = 18
- * SD_MISO = -1
- * SD_MOSI = -1
- * SD_SCLK = -1
- * SD_CS = -1
- */
-
 #if CONFIG_IDF_TARGET_ESP32S2 || CONFIG_IDF_TARGET_ESP32S3
 #define VSPI FSPI
 #endif
@@ -70,7 +32,7 @@ const int TOUCH_SCL = 12;
 const int TOUCH_MOSI = 11;
 const int TOUCH_MISO = 18;
 const uint8_t rotationScreen = 0;
-const bool isIPS = false;
+const bool isIPS = true;
 
 void loadWidgets();
 void DisplayLab();
@@ -124,9 +86,9 @@ void DisplayLab() {
     tft->fillRect(120, 71, 38, 4, CFK_COLOR038);
     tft->fillRect(157, 71, 38, 4, CFK_COLOR050);
     tft->fillRect(193, 71, 38, 4, CFK_COLOR062);
-    tft->fillCircle(42, 121, 26, CFK_COLOR074);
-    tft->fillCircle(82, 121, 26, CFK_COLOR038);
-    tft->fillCircle(62, 135, 19, CFK_COLOR014);
+    tft->fillCircle(42, 121, 26, CFK_COLOR007);
+    tft->fillCircle(82, 121, 26, CFK_COLOR031);
+    tft->fillCircle(62, 135, 19, CFK_COLOR055);
     tft->fillCircle(179, 125, 31, CFK_COLOR050);
     tft->fillCircle(179, 125, 21, CFK_GREY2);
     tft->fillCircle(179, 125, 11, CFK_COLOR062);

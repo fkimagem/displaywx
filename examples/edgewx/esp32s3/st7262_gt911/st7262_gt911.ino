@@ -1,62 +1,7 @@
-/*
- * EDGEwx display example / exemplo de tela
- * PENDENTE DE INTEGRACAO DE HARDWARE PELO MCP: ST7262 / GT911.
- * O gerador atribui GPIO 10 ao RGB DATA4 e TOUCH_INT, GPIO 21 ao RGB DATA10 e TOUCH_RST,
- * e GPIO 2 ao RGB DATA12 e DISP_LED. Nao utilizar como exemplo de hardware concluido.
- * A integracao do expansor da placa e a pinagem exigem revisao autorizada. Consulte o relatorio.
- * Device ID: 19
- * Placa: Waveshare 4.3in Touch capacitive ST7262
- * Chip: ESP32S3_EMBEDDED
- * Display: ST7262 - Waveshare
- * Tela efetiva: 800 x 480; rotacao: 0 graus
- * Touch: GT911
- * Camera: None
- * Barramento: RGB paralelo
- * SPI: Conforme inicializacao gerada
- *
- * Antes de compilar no seu ESP32:
- * 1. Selecione a placa/chip indicado e confira as ligacoes abaixo.
- * 2. Guarde uma copia do user_setup.h atual da biblioteca displaywx.
- * 3. Aplique o user_setup.h desta pasta na raiz da biblioteca displaywx.
- *    A biblioteca le seu proprio user_setup.h; a copia no sketch nao e aplicada automaticamente.
- * 4. Consulte relatorio-divergencias.md na raiz examples/edgewx.
- * Este exemplo foi gerado pelo MCP; nao foi compilado, carregado ou testado em hardware nesta entrega.
- *
- * Pinos configurados no projeto:
- * Cartao SD: desativado neste exemplo; os sinais SD_ abaixo nao sao inicializados.
- * DISP_IO_DE = 5
- * DISP_IO_VSYNC = 3
- * DISP_IO_HSYNC = 46
- * DISP_IO_PCLK = 7
- * DISP_IO_DATA0 = 14
- * DISP_IO_DATA1 = 38
- * DISP_IO_DATA2 = 18
- * DISP_IO_DATA3 = 17
- * DISP_IO_DATA4 = 10
- * DISP_IO_DATA5 = 39
- * DISP_IO_DATA6 = 0
- * DISP_IO_DATA7 = 45
- * DISP_IO_DATA8 = 48
- * DISP_IO_DATA9 = 47
- * DISP_IO_DATA10 = 21
- * DISP_IO_DATA11 = 1
- * DISP_IO_DATA12 = 2
- * DISP_IO_DATA13 = 42
- * DISP_IO_DATA14 = 41
- * DISP_IO_DATA15 = 40
- * TOUCH_SCL = 8
- * TOUCH_SDA = 9
- * TOUCH_INT = 10
- * TOUCH_RST = 21
- * SD_MISO = -1
- * SD_MOSI = -1
- * SD_SCLK = -1
- * SD_CS = -1
- */
-
 #include <SPI.h>
 #include <Arduino_GFX_Library.h>
 #include <displaywx.h>
+#include <io/ch422g.h>
 #include <fonts/RobotoBold/RobotoBold12pt7b.h>
 #include <fonts/RobotoBold/RobotoBold30pt7b.h>
 #include <fonts/RobotoBold/RobotoBold15pt7b.h>
@@ -93,10 +38,14 @@ const int DISP_IO_DATA12 = 2;
 const int DISP_IO_DATA13 = 42;
 const int DISP_IO_DATA14 = 41;
 const int DISP_IO_DATA15 = 40;
-const int TOUCH_SCL = 8;
-const int TOUCH_SDA = 9;
-const int TOUCH_INT = 10;
-const int TOUCH_RST = 21;
+const int TOUCH_SCL = 9;
+const int TOUCH_SDA = 8;
+const int TOUCH_INT = 4;
+const int TOUCH_RST = -1;
+const int SD_MISO = 13;
+const int SD_MOSI = 11;
+const int SD_SCLK = 12;
+const int SD_CS = 4;
 const uint8_t rotationScreen = 0;
 const bool isIPS = true;
 
@@ -104,9 +53,13 @@ void loadWidgets();
 void DisplayLab();
 void w_21_touch_switch_cb();
 
+CH422GExpander boardControls;
+const GpioPin lcdReset = GpioPin::expanded(boardControls, 3);
+const GpioPin boardBacklight = GpioPin::expanded(boardControls, 2);
+const GpioPin touchReset = GpioPin::expanded(boardControls, 1);
+SPIClass spiPrimary(FSPI);
 constexpr int LCD_RGB_TIMING_FREQ_HZ = 16 * 1000 * 1000; // RGB timing frequency
-constexpr int LCD_RGB_BOUNCE_BUFFER_SIZE = DISPLAY_W * 10;
-#define DISP_LED 2
+constexpr int LCD_RGB_BOUNCE_BUFFER_SIZE = 800 * 10;
 constexpr int LCD_RGB_TIMING_HPW = 4;   // Horizontal pulse width
 constexpr int LCD_RGB_TIMING_HBP = 8;   // Horizontal back porch
 constexpr int LCD_RGB_TIMING_HFP = 8;   // Horizontal front porch
@@ -124,27 +77,54 @@ ToggleButton *widgets_ToggleButton[] = {&w_21_touch_switch};
 
 void setup() {
     Serial.begin(115200);
+    // LCD backlight off, SD deselected, resets released, USB selected.
+    if (!boardControls.begin(Wire, 8, 9, 400000, 0x0FFB)) { Serial.println("Falha ao iniciar CH422G"); while (true) delay(1000); }
+    if (!boardBacklight.output(false) || !lcdReset.output(false)) { Serial.println("Falha no reset LCD"); while (true) delay(1000); }
+    delay(10);
+    if (!lcdReset.write(true)) { Serial.println("Falha no reset LCD"); while (true) delay(1000); }
+    delay(100);
+    pinMode(TOUCH_INT, OUTPUT);
+    digitalWrite(TOUCH_INT, LOW); // GT911 address 0x5D
+    delay(10);
+    bool touchReady = touchReset.output(false);
+    if (touchReady) { delay(100); touchReady = touchReset.write(true); }
+    if (touchReady) delay(200);
+    pinMode(TOUCH_INT, INPUT);
+    if (!touchReady) { Serial.println("Falha no reset GT911"); while (true) delay(1000); }
+    delay(50);
     bus = new Arduino_ESP32RGBPanel(
     DISP_IO_DE, DISP_IO_VSYNC, DISP_IO_HSYNC, DISP_IO_PCLK,
-    DISP_IO_DATA0, DISP_IO_DATA1, DISP_IO_DATA2, DISP_IO_DATA3, DISP_IO_DATA4,
-    DISP_IO_DATA5, DISP_IO_DATA6, DISP_IO_DATA7, DISP_IO_DATA8, DISP_IO_DATA9, DISP_IO_DATA10,
     DISP_IO_DATA11, DISP_IO_DATA12, DISP_IO_DATA13, DISP_IO_DATA14, DISP_IO_DATA15,
+    DISP_IO_DATA5, DISP_IO_DATA6, DISP_IO_DATA7, DISP_IO_DATA8, DISP_IO_DATA9, DISP_IO_DATA10,
+    DISP_IO_DATA0, DISP_IO_DATA1, DISP_IO_DATA2, DISP_IO_DATA3, DISP_IO_DATA4,
     0, LCD_RGB_TIMING_HFP, LCD_RGB_TIMING_HPW, LCD_RGB_TIMING_HBP,
     0, LCD_RGB_TIMING_VFP, LCD_RGB_TIMING_VPW, LCD_RGB_TIMING_VBP,
     1, LCD_RGB_TIMING_FREQ_HZ, false,
     0, 0, LCD_RGB_BOUNCE_BUFFER_SIZE);
     tft = new Arduino_RGB_Display(800, 480, bus, rotationScreen, true);
-    tft->begin();
-    #if defined(DISP_LED)
-    pinMode(DISP_LED, OUTPUT);
-    digitalWrite(DISP_LED, HIGH);
-    #endif
+    if (!tft->begin()) { Serial.println("Falha ao iniciar RGB ST7262"); while (true) delay(1000); }
+    if (!boardBacklight.write(true)) { Serial.println("Falha no backlight CH422G"); while (true) delay(1000); }
     myDisplay.setDrawObject(tft);
     myDisplay.setTouchCorners(TOUCH_MAP_X0, TOUCH_MAP_X1, TOUCH_MAP_Y0, TOUCH_MAP_Y1);
     myDisplay.setInvertAxis(TOUCH_INVERT_X, TOUCH_INVERT_Y);
     myDisplay.setSwapAxis(TOUCH_SWAP_XY);
-    myDisplay.startTouchGT911(DISPLAY_W, DISPLAY_H, rotationScreen, TOUCH_SDA, TOUCH_SCL, TOUCH_INT, TOUCH_RST);
+    if (!myDisplay.startTouchGT911AfterReset(DISPLAY_W, DISPLAY_H, rotationScreen, TOUCH_INT, 0x5D, &Wire)) { Serial.println("Falha ao iniciar GT911"); while (true) delay(1000); }
     //myDisplay.enableTouchLog();
+    SDConfig configSD;
+    configSD.cs = SD_CS;
+    configSD.csType = GPIO_EXPANDER;
+    configSD.expander = &boardControls;
+    configSD.sck = SD_SCLK;
+    configSD.miso = SD_MISO;
+    configSD.mosi = SD_MOSI;
+    configSD.spi = &spiPrimary;
+    configSD.initializeSPI = true;
+    configSD.frequencyHz = 4000000;
+    if (!myDisplay.startSD(configSD)) {
+        Serial.println("Falha ao iniciar SD no CH422G");
+        while (!myDisplay.endSD()) delay(1000);
+        while (true) delay(1000);
+    }
     loadWidgets();
     myDisplay.loadScreen(DisplayLab);
     myDisplay.createTask(false, 3);
@@ -175,12 +155,12 @@ void DisplayLab() {
     myDisplay.printText("RGB COLOR", 153, 411, C_BASELINE, CFK_GREY10, CFK_GREY2, &RobotoBold12pt7b, {88, 388, 130, 29}, true);
     myDisplay.printText("GEOMETRY", 400, 411, C_BASELINE, CFK_GREY10, CFK_GREY2, &RobotoBold12pt7b, {337, 388, 126, 29}, true);
     myDisplay.printText("TOUCH / TAP", 647, 411, C_BASELINE, CFK_GREY10, CFK_GREY2, &RobotoBold12pt7b, {575, 388, 145, 29}, true);
-    tft->fillCircle(116, 262, 48, CFK_COLOR074);
-    tft->fillCircle(191, 262, 48, CFK_COLOR038);
-    tft->fillCircle(153, 287, 35, CFK_COLOR014);
-    tft->fillCircle(400, 273, 71, CFK_COLOR050);
-    tft->fillCircle(400, 273, 49, CFK_GREY2);
-    tft->fillCircle(400, 273, 25, CFK_COLOR062);
+    tft->fillCircle(116, 262, 48, CFK_COLOR007);
+    tft->fillCircle(191, 262, 48, CFK_COLOR031);
+    tft->fillCircle(153, 287, 35, CFK_COLOR055);
+    tft->fillCircle(400, 273, 71, CFK_COLOR067);
+    tft->fillCircle(400, 273, 49, CFK_COLOR019);
+    tft->fillCircle(400, 273, 25, CFK_COLOR044);
     myDisplay.printText("ESP32S3 / GT911", 36, 459, L_BASELINE, CFK_GREY10, CFK_GREY1, &RobotoBold9pt7b, {36, 442, 145, 22}, true);
     myDisplay.drawWidgetsOnScreen(0);
 }

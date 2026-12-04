@@ -1,0 +1,50 @@
+[
+  {
+    "id": 16,
+    "file": "NOKIA_PCD8544.png",
+    "sourceFile": "C:\\Users\\Anglo\\.codex\\generated_images\\01a236e0-23f8-7f11-a335-0d1431d0174c\\exec-c65a3c68-1685-4dd0-8930-573056041f8b.png",
+    "transparent": true,
+    "prompt": "Use case: text-localization. Edit target: the attached 200x100 PNG catalog thumbnail of a red Nokia LCD module. This is a precise technical-label correction, not a redesign. Preserve the physical red PCB, silver display frame, mounting holes, existing product proportions, muted green LCD background, neon green pictograms, white text, and transparent empty space on both sides. Keep the original wide 2:1 canvas and centered narrow board. Fix the incorrect controller text \"PDC8544\" to exactly \"PCD8544\". Remove the incorrect diagonal-size text \"0,84\"; do not substitute any size. Display exactly \"84x48px\" beside the upper green size icon and exactly \"PCD8544\" beside the lower green chip icon. These are the only two text labels. Make both crisp and readable when reduced to a small UI thumbnail. No extra label, no watermark, no invented hardware. Return a single PNG asset with transparency.",
+    "mode": "built-in image_gen"
+  },
+  {
+    "id": 17,
+    "file": "OLED_0-96_SSD1306.png",
+    "sourceFile": "C:\\Users\\Anglo\\.codex\\generated_images\\01a236e0-23f8-7f11-a335-0d1431d0174c\\exec-c9432c9f-b07f-4dfc-ac44-a7c8c35f1889.png",
+    "transparent": true,
+    "prompt": "Use case: text-localization. Edit target: the attached 200x100 PNG catalog thumbnail of a blue OLED display module with four pins across its top. Preserve the physical PCB, pin labels, mounting holes, black screen, green size and chip pictograms, white text, original front-view proportions, and transparent empty space to the left and right. Keep a wide 2:1 canvas with the narrow module centered. Change the incorrect screen label \"GM009605\" to exactly \"SSD1306\". The first information row must read exactly \"0.96\\\" 128x64px\", the second row must read exactly \"SSD1306 I2C\". This is a monochrome OLED, not an RGB TFT. Do not add graphics to the screen beyond those two labels and the existing green pictograms. Make the text crisp and readable in small UI thumbnails. No watermark or extra hardware. Return one PNG with genuine transparency.",
+    "mode": "built-in image_gen"
+  },
+  {
+    "id": 18,
+    "file": "GMG12864_ST7565R_SPI.png",
+    "sourceFile": "C:\\Users\\Anglo\\.codex\\generated_images\\01a236e0-23f8-7f11-a335-0d1431d0174c\\exec-136e4dfe-6a7d-4dc7-a964-f2993f0e9547.png",
+    "transparent": true,
+    "prompt": "Use case: text-localization. Edit target: attached 200x100 PNG catalog thumbnail of a green-PCB pale-blue monochrome graphic LCD. Preserve the physical PCB, screen, connector, module proportions, green size and chip pictograms, white lettering and transparent empty side margins. Keep a wide 2:1 canvas and centered product. Preserve the top line size and resolution, rendered exactly as \"2.6\\\" 128x64px\". Update the second row to exactly \"ST7565R SPI\". The display interface is SPI, never I2C. Only correct the labels; do not add a touch panel or any new hardware. All lettering must be crisp and readable at small thumbnail size. Return a single PNG with transparent outside background, no watermark.",
+    "mode": "built-in image_gen"
+  },
+  {
+    "id": 20,
+    "file": "Guition_JC8012P4A1C_JD9365_GSL3680.png",
+    "sourceFile": "C:\\Users\\Anglo\\.codex\\generated_images\\01a236e0-23f8-7f11-a335-0d1431d0174c\\exec-1f014e9c-e714-47c1-a9c7-b4263c161f39.png",
+    "transparent": true,
+    "prompt": "Use case: text-localization. Edit target: attached 200x100 PNG catalog thumbnail of a dark-framed 10.1-inch LCD with dark navy screen. Preserve product outline, frame, screen background, front view and original product aspect, and preserve transparent side margins on a 2:1 canvas. Make a corrected technical catalog thumbnail using the same neon green pictograms and white simple readable text. Arrange these exact five compact lines within the screen: \"GUITION 10.1\\\"\"; \"800x1280px\"; \"ESP32-P4 / JD9365\"; \"GSL3680\"; \"SD: YES\". Green size icon belongs to dimensions, green chip icon belongs to ESP32-P4/JD9365, green finger icon belongs to GSL3680 and green SD icon belongs to SD: YES. Manufacturer is GUITION, not Waveshare. Keep the layout clean enough for a 200x100 UI thumbnail, without overflow. Do not invent ports, camera hardware or product badges. Return one corrected PNG with real transparency outside the frame, no watermark.",
+    "mode": "built-in image_gen"
+  },
+  {
+    "id": 24,
+    "file": "Guition_JC4880P443C_ST7701_GT911.png",
+    "sourceFile": "C:\\Users\\Anglo\\.codex\\generated_images\\01a236e0-23f8-7f11-a335-0d1431d0174c\\exec-d279660a-2c17-4cc6-b269-1ff3e50084df.png",
+    "transparent": true,
+    "prompt": "Use case: text-localization. Edit target: attached 200x100 PNG catalog thumbnail of a gray-framed GUITION display with a vivid dark blue screen. Preserve the physical frame, front view, small side control and product silhouette. Keep transparent side margins on the original wide 2:1 canvas. Correct the technical labels, keeping neon green pictograms and white clear lettering. The diagonal is 4.3 inches and the catalog resolution is 480x800. Use these exact five compact text lines inside the screen: \"GUITION 4.3\\\"\"; \"480x800px\"; \"ESP32-P4 / ST7701\"; \"GT911\"; \"SD: YES\". Preserve the original green size/chip/finger/SD icon style. The screen illustration stays landscape; the written resolution is the catalog native resolution, do not rotate the hardware. Do not render 4.0, 4 inches, 800x480 or Waveshare. Ensure the tiny thumbnail remains readable. No new ports or watermark. Return one PNG with genuine transparent outside background.",
+    "mode": "built-in image_gen"
+  },
+  {
+    "id": 27,
+    "file": "ESP32_P4_EYE_ST7789_1-54.png",
+    "sourceFile": "C:\\Users\\Anglo\\.codex\\generated_images\\01a236e0-23f8-7f11-a335-0d1431d0174c\\exec-7f98fd5e-2ca8-42eb-be64-6185a20fb8c7.png",
+    "transparent": false,
+    "prompt": "Use case: text-localization. Edit target: attached square 100x100 technical catalog thumbnail for ESP32-P4-EYE. Preserve the gray square frame, four dark corner mounting holes, black screen, existing neon green pictograms, white lettering, gray finger with red prohibition icon for no touch, and green SD icon. Correct the wrong size \"2.4\\\"\" to exactly \"1.54\\\"\". Keep exact resolution \"240x240px\" and exact driver/interface \"ST7789 SPI\". Add a compact first header \"ESP32-P4 EYE\" if it fits cleanly. The information rows must read \"1.54\\\" 240x240px\", \"ST7789 SPI\", \"NO\", \"YES\", corresponding to diagonal/resolution, chip/interface, no touch, and SD support. Keep the same square crop, opaque black/gray product background, and front-on shape. Do not invent camera graphics or extra hardware. Make every character crisp and legible when scaled down to a UI thumbnail. Return a single corrected PNG, no watermark.",
+    "mode": "built-in image_gen"
+  }
+]

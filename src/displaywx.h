@@ -159,6 +159,7 @@ static const lcd_init_cmd_t st7701_init_operations[] = {
     {0x29, (uint8_t[]){0x00}, 1, 20},   // Display On - delay de 20ms
 };
 
+/* Definida pela Arduino_GFX em Arduino_DSI_Display.h.
 static const lcd_init_cmd_t ek79007_init_operations[] = {
     {0xB2, (uint8_t[]){0x10}, 1, 0},
     {0x80, (uint8_t[]){0x8B}, 1, 0},
@@ -171,6 +172,7 @@ static const lcd_init_cmd_t ek79007_init_operations[] = {
     {0x11, (uint8_t[]){0x00}, 0, 120},
     {0x29, (uint8_t[]){0x00}, 0, 20},
 };
+*/
 
 #include "displays/ili9881c_waveshare_7in.h"
 #endif
@@ -517,6 +519,7 @@ public:
 #elif defined(TOUCH_CST816)
     void startTouchCST816(uint16_t w, uint16_t h, uint8_t _rotation, int8_t pinSDA, int8_t pinSCL, int8_t pinINT, int8_t pinRST);
 #elif defined(TOUCH_GT911)
+    bool startTouchGT911AfterReset(uint16_t w, uint16_t h, uint8_t rotation, int8_t pinINT, uint8_t address = 0x5D, TwoWire *wire = nullptr);
     void startTouchGT911(uint16_t w, uint16_t h, uint8_t _rotation, int8_t pinSDA, int8_t pinSCL, int8_t pinINT, int8_t pinRST);
 #elif defined(TOUCH_GT911_WAVESHARE)
     void startTouchGT911Waveshare(uint16_t w, uint16_t h, uint8_t _rotation, int8_t pinSDA, int8_t pinSCL);
@@ -624,6 +627,7 @@ public:
 #ifdef DFK_SD
     /// Monta o cartão. A instância SPI pertence ao chamador e permanece iniciada após endSD().
     /// Repetir a mesma configuração válida retorna true sem remontar. Outra configuração retorna false e conserva a sessão.
+    /// Em cada sucesso, lista a raiz no Serial: arquivos com tamanho em bytes e pastas apenas com nome, sem recursão.
     bool startSD(const SDConfig &config);
     /// SPI já iniciado pelo chamador. hz == 0 seleciona 4 MHz. Frequência negativa ou fora de 100 kHz–20 MHz falha.
     bool startSD(uint8_t pinCS, SPIClass *spiShared);

@@ -1,4 +1,15 @@
-param([string]$CompilerDirectory = 'C:/Program Files/LLVM/bin')
+param([string]$CompilerDirectory = '')
+if (-not $CompilerDirectory) {
+    $CompilerDirectory = 'C:/Program Files/LLVM/bin'
+    $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
+    if (Test-Path -LiteralPath $vswhere) {
+        $vsInstall = & $vswhere -latest -products '*' -property installationPath
+        if ($vsInstall) {
+            $llvmCandidate = Join-Path $vsInstall 'VC/Tools/Llvm/x64/bin'
+            if (Test-Path -LiteralPath (Join-Path $llvmCandidate 'clang++.exe')) { $CompilerDirectory = $llvmCandidate }
+        }
+    }
+}
 $ErrorActionPreference = 'Stop'
 $testRoot = Split-Path -Parent $PSScriptRoot
 $testBuild = Join-Path $testRoot 'tmp/correcoes-validation'
@@ -16,3 +27,12 @@ Invoke-Checked $cxx @('-std=c++20', '-Wall', '-Wextra', '-Werror', "$PSScriptRoo
 Invoke-Checked "$testBuild/safe_algorithms_test.exe" @()
 Invoke-Checked $cxx @('-std=c++20', '-Wall', '-Wextra', '-Werror', "$PSScriptRoot/sd_contract_test.cpp", '-o', "$testBuild/sd_contract_test.exe")
 Invoke-Checked "$testBuild/sd_contract_test.exe" @()
+
+Invoke-Checked $cxx @('-std=c++17', '-Wall', '-Wextra', '-Wno-unused-variable', '-Wno-unused-parameter', "-I$PSScriptRoot/hardware_stubs", "$PSScriptRoot/rgb_ch422g_test.cpp", "$testRoot/src/boards/waveshare_rgb_ch422g.cpp", "$testRoot/src/io/ch422g.cpp", "$testRoot/src/io/gpio_expander.cpp", "$testRoot/src/touch/gt911/TAMC_GT911.cpp", '-o', "$testBuild/rgb_ch422g_test.exe")
+Invoke-Checked "$testBuild/rgb_ch422g_test.exe" @()
+
+Invoke-Checked $cxx @('-std=c++17', '-Wall', '-Wextra', '-Wno-unused-variable', '-Wno-unused-parameter', "-I$PSScriptRoot/hardware_stubs", "$PSScriptRoot/gpio_expander_test.cpp", "$testRoot/src/io/ch422g.cpp", "$testRoot/src/io/gpio_expander.cpp", "$testRoot/src/touch/gt911/TAMC_GT911.cpp", '-o', "$testBuild/gpio_expander_test.exe")
+Invoke-Checked "$testBuild/gpio_expander_test.exe" @()
+
+Invoke-Checked $cxx @('-std=c++17', '-funsigned-char', '-Wall', '-Wextra', '-Wno-unused-variable', '-Wno-unused-function', '-Wno-unused-parameter', '-Wno-unknown-pragmas', '-D_CRT_NONSTDC_NO_WARNINGS', "-I$PSScriptRoot/hardware_stubs", "$PSScriptRoot/expander_sd_test.cpp", "$testRoot/src/io/gpio_expander.cpp", '-o', "$testBuild/expander_sd_test.exe")
+Invoke-Checked "$testBuild/expander_sd_test.exe" @()

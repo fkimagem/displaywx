@@ -2,7 +2,9 @@
 
 O cartão é opcional. Sem `startSD()`, a tela, o toque e os widgets continuam funcionando. A biblioteca não monta o SD no construtor e não escolhe pinos da placa.
 
-A implementação usa `SD.h`, `FS.h` e `SPI.h` do pacote Arduino-ESP32. Há uma única sessão, ligada ao objeto global `SD`. A instância `SPIClass` pertence ao sketch: `endSD()` desmonta o filesystem e não chama `SPI.end()` nem `delete`.
+A implementação usa `FS.h` e `SPI.h` do pacote Arduino-ESP32. Há uma única sessão: com CS nativo usa o objeto global `SD`; com CS no expansor usa o transporte interno da DisplayWX. A instância `SPIClass` pertence ao sketch: `endSD()` desmonta o filesystem e não chama `SPI.end()` nem `delete`.
+
+Para CS no expansor, use `SDConfig.csType = GPIO_EXPANDER`, `cs` com o índice da saída e `expander` com a instância criada e inicializada pelo sketch. Consulte [Expansores e geração de código](../../docs/EXPANSORES_E_GERACAO.md) para exemplos com display/touch e tratamento de falhas. `GPIO_DEFAULT` preserva o caminho dos sketches anteriores. Para acesso direto a arquivos, use `getSD()`: o objeto global `SD` não representa a montagem com expansor.
 
 ## Montagem
 
@@ -17,6 +19,8 @@ config.frequencyHz = 4000000;
 config.initializeSPI = true;
 bool pronto = myDisplay.startSD(config);
 ```
+
+Após cada chamada bem-sucedida de `startSD()`, a raiz do cartão é listada no `Serial`, sem entrar nas subpastas. Arquivos aparecem como `[ARQUIVO] config.txt - 128 bytes`; pastas como `[PASTA] imagens`, sem tamanho. Isso vale para todas as sobrecargas e para CS nativo ou no expansor, inclusive ao repetir uma configuração já montada. Inicialize `Serial.begin(...)` no sketch antes da chamada; a saída independe do nível de debug. Uma falha ao abrir a raiz é informada no Serial e não altera o resultado da montagem.
 
 - Com `initializeSPI == true`, o `SPIClass` ainda não pode ter sido iniciado. `SPI.begin()` em uma instância ativa ignora os pinos novos, e a DisplayWX não chama `SPI.end()` para forçar o remapeamento.
 - Com `initializeSPI == false`, o sketch já iniciou o mesmo `SPIClass` usado pela tela `Arduino_HWSPI` e pelo touch. SCK, MISO e MOSI podem ficar em `-1`.

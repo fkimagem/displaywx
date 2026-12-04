@@ -464,7 +464,7 @@ public:
 #endif
 
 #if defined(DFK_SD)
-  static fs::SDFS *mySD; ///< Ponteiro para o sistema de arquivos SD.
+  static fs::FS *mySD; ///< Filesystem ativo (SD nativo ou SD com CS no expansor).
 #endif
 
   WidgetBase(uint16_t _x, uint16_t _y, uint8_t _screen);

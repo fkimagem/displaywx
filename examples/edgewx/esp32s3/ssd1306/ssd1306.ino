@@ -74,9 +74,9 @@ void loop() {
 }
 
 void DisplayLab() {
-    myDisplay.setBackgroundColor(CFK_BLACK);
-    myDisplay.printText("SSD1306", 3, 15, L_BASELINE, CFK_WHITE, CFK_BLACK, &RobotoBold7pt7b, {3, 2, 59, 17}, true);
-    myDisplay.printText("128x32", 125, 12, R_BASELINE, CFK_WHITE, CFK_BLACK, &RobotoBold4pt7b, {98, 4, 27, 10}, true);
+    myDisplay.setBackgroundColor(CFK_WHITE);
+    myDisplay.printText("SSD1306", 3, 15, L_BASELINE, CFK_BLACK, CFK_WHITE, &RobotoBold7pt7b, {3, 2, 59, 17}, true);
+    myDisplay.printText("128x32", 125, 12, R_BASELINE, CFK_BLACK, CFK_WHITE, &RobotoBold4pt7b, {98, 4, 27, 10}, true);
     tft->fillRect(4, 22, 10, 6, CFK_BLACK);
     tft->fillRect(19, 22, 10, 6, CFK_WHITE);
     tft->fillRect(34, 22, 10, 6, CFK_BLACK);
